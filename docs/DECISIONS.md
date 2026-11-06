@@ -18385,6 +18385,35 @@ beforehand on a scratch copy with a stand-in word. The commit changes
 that one line and keeps the file's LF endings; `check:approvals` passes
 with 12 treatment files.
 
+**Addendum, 2026-11-06 — the shipped record.** The section went from
+plan to live the same day, under the faster release routine (one full
+local verify per change; merges without waiting for the preview deploy
+or the release PR's own pipeline).
+- **PR #307 into `phase-c`:** nine commits, the operator's flip
+  (`5bd5c23`) among them. `npm run verify` exited 0 locally on each of
+  the three content changes. It merged on the operator's word ("Ship
+  it") as `f7b47eb`, a tree identical to the verified head `8dfbb2e`.
+  Before Amy's OK, six consecutive passes of its preview served the
+  final page.
+- **Release PR #308** (`phase-c` into `main`): merged at once as
+  `ca520b1`, a tree identical to `phase-c`'s. Production run
+  42290808281: verify succeeded; its deploy job was still purging when
+  the live page converged.
+- **Checked on the live site:** /services/body-contouring served the
+  section ("Coming soon to Mobile Aesthetics." linked, the micro-cannula
+  paragraph, the price table and `commercial-attiva.mp4`) on six
+  consecutive cache-busted passes, and to a plain request. The film
+  answers 206 `video/mp4` from the media host; the caption file answers
+  200 with the second-placement NOTE (served as
+  `application/octet-stream`, as every caption file is today); the home
+  page and /go/body-contouring answer 200.
+- **Afterwards:** `phase-c` was fast-forwarded to `main` (`ca520b1`).
+  The environment list held two leftovers, 306 (the morning's release
+  PR) and 308 (this one): a release PR merged before its preview run
+  finishes re-creates its environment. Both were deleted with
+  `--environment-name`. What remains: production, 97 and 149.
+- This record rides in the next PR, the Re-Q section's, per the routine.
+
 ## 2026-11-06 — skincare: a Re-Q Health section with the carousel's Re-Q reel, in house-style text (operator decisions after the compliance flags)
 
 **Context.** The operator asked for the Re-Q Health reel, the home
@@ -18556,3 +18585,29 @@ The plan shown with the questions, and built as shown:
   looping when scrolled to, its captions track showing.
 - The in-view players now number twelve on ten pages (eleven on nine
   before).
+
+**Addendum, 2026-11-06 — merged with the ATTIVA release.** While this
+branch waited unpushed, `phase-c` moved: the ATTIVA section on
+/services/body-contouring shipped (PR #307, release #308, the entry
+above this one). At the operator's word ("Yes, merge it in") the release
+was merged into this branch.
+- **Conflicts:** four record files (CHANGELOG, DECISIONS, REDESIGN,
+  RELAUNCH), resolved keep-both by a script that refused to write unless
+  each file held the expected conflict blocks. In CHANGELOG this entry
+  sits on top, as it ships second; in DECISIONS the ATTIVA entry comes
+  first. CLAUDE.md, BUILD_SPEC, compliance/README, the sign-off sheet
+  and the `VideoCarousel.astro` header merged on their own; each side's
+  passages are intact.
+- **Duplicate check:** 289 headings (287 on the common base plus one
+  per side), and the diff against `phase-c` is this branch's own: 172
+  lines of DECISIONS and the same files as before the merge.
+- **Counts renumbered:** RELAUNCH now reads thirteen in-view players on
+  ten pages (two on body-contouring, one on skincare). This entry's
+  "twelve on ten pages" and the verification's "80 links" above were
+  measured before the merge and stand as history; the ATTIVA line added
+  the 81st practice link. The autoplay rule's numbering is unchanged:
+  the ATTIVA placement is in-class, so the Re-Q placement stays its
+  seventh scoped exception.
+- **Shipped record:** the ATTIVA entry's shipped-record addendum rides
+  in this PR, per the faster release routine.
+- **Verification on the merged tree:** `npm run verify` exit 0 (`astro check` 0 errors; `lint:claims`, `lint:voice`, `lint:practice-link` with 38 pages and 81 links, and `check:search-index` green; pa11y 39 of 39 URLs; Lighthouse assertions on 10 URLs, 30 runs; `test:search` ok). Both shared stylesheets are byte-identical to those on `phase-c`, and the build has thirteen `data-autoplay="inview"` players on ten pages.

@@ -138,6 +138,8 @@ check will refuse it. On a branch off `main`:
   hormone-optimization Biote film `biote-why.mp4` (2026-10-02) + the
   laser page's IPL-session film `ipl-visit.mp4` (2026-10-02) + the
   skin-rejuvenation page's EXO|E reel `exoie-reel.mp4` (2026-11-05) + the
+  body-contouring page's ATTIVA reel `commercial-attiva.mp4` (2026-11-06;
+  the carousel's own ATTIVA rendition, in a second placement) + the
   skincare page's Re-Q reel `commercial-req.mp4` (2026-11-06; the
   carousel's own Re-Q rendition, in a second placement — the carousel
   list above was not brought up to date for the ATTIVA and Re-Q films,
@@ -155,11 +157,15 @@ check will refuse it. On a branch off `main`:
   /services/laser-treatments, /services/iv-therapy,
   /services/skin-rejuvenation, and /services/skincare also probe
   `/js/treatment-video.js` (200, `text/javascript`) and confirm the
-  twelve players on those ten pages carry `data-autoplay="inview"`
-  (counted on the build 2026-11-06; eleven on nine pages from 2026-11-05,
+  thirteen players on those ten pages carry `data-autoplay="inview"`
+  (counted on the merged build 2026-11-06, the Re-Q section on top of
+  the ATTIVA release; twelve on nine pages from that release earlier
+  the same day, eleven on nine pages from 2026-11-05,
   ten on eight pages from 2026-10-05,
   and nine on seven before that, missing the IV lounge film: two on biostimulators,
-  one on body-contouring, two on /about: the ICON film — its scoped
+  two on body-contouring: the Evolve reel and, since 2026-11-06, the
+  carousel's ATTIVA reel in its second placement, Amy's own film with
+  music and no speech, in-class — DECISIONS 2026-11-06; two on /about: the ICON film — its scoped
   override, DECISIONS 2026-08-25 — and the team film; one on
   /injector-training, the training reel; one on
   /services/regenerative, the PRP-visit reel; one on

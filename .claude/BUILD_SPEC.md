@@ -439,7 +439,7 @@ constraint 6, DECISIONS 2026-09-03), no layout shift from fonts or images.
 | `/services/laser-treatments` | Laser Treatments & Hair Removal (client wording 2026-10-29; the menu card and seo.title carry the same name) | §7 brief (added 2026-07-22, Venus Versa; renamed Venus Versa Pro 2026-08-04; priced + Venus Epileve laser hair removal added 2026-08-21) | Request a consultation (hair removal: Book with Amy) *(copy amended 2026-09-19, operator override: the page's booking FAQ now says all services can be booked — the §8.7 scoped exception; DECISIONS same date)* |
 | `/services/iv-therapy` | IV Therapy & Vitamin Support | §7 brief | Book an appointment |
 | `/services/hormone-optimization` | Hormone Optimization (Biote) | §7 brief — FDA disclaimer required | Request a consultation |
-| `/services/skincare` | Skincare (Skinbetter Science) | Overview + storefront link-out | Shop (link-out) |
+| `/services/skincare` | Skincare (Skinbetter Science) | Overview + storefront link-out; since 2026-11-06 a Re-Q Health section with the carousel's Re-Q reel (§7.9; DECISIONS same date) | Shop (link-out) |
 | `/go/[slug]` | Ad landing pages (2026-10-12, operator-directed; DECISIONS same date; spec docs/superpowers/specs/2026-10-12-landing-pages-design.md and its §13 addendum of 2026-10-13 and §14 of 2026-11-05) | One page per slug enabled in `src/lib/landing.ts`, rendering the treatment entry's approved frontmatter through `LandingLayout`: place line, title, the lead (`schemaDescription ?? summary`, or the summary where a `lead` rule says so — regenerative, the constraint-3 extension of 2026-10-13), chip Book + chip Call, the home hero portrait in the arch, the Evolus plaque on wrinkle-relaxers and dermal-fillers only (the constraint-3 extension), the product cards, the flag-driven notices, DE|RIVE's award graphic on regenerative only (the `awardCard` rule, the constraint-3 scope of 2026-11-05), the visit steps, the FAQ minus page-scoped exceptions (the laser booking answer, by rule), the router card, the disclaimer, the noir close, a landing footer (address block + legal links) and a sticky Book/Call bar on phones. No deck, MDX body, film, entry photo (the one exception: that graphic, at the operator's direction after the flag), breadcrumbs, nav or badge, so page-scoped overrides stay on their pages. `noindex, nofollow` in every build (meta + `X-Robots-Tag` on `/go/*`), out of the sitemap, robots.txt untouched; zero JS. Enabled: all twelve lines — wrinkle-relaxers, dermal-fillers, biostimulators, laser-treatments, skin-rejuvenation, body-contouring, skincare, iv-therapy (2026-10-12), then regenerative, weight-loss-glp-1, peptide-therapy, hormone-optimization (2026-10-13, at Amy's request; DECISIONS same date). Google's ad rules are unchanged and Amy's to settle: PRP is not an ad destination on Google, and the other three carry the prescription-drug certification question (Amy holds no LegitScript certification). The peptide page's time-span price lines and the regenerative lead are constraint-3 extensions of 2026-10-13; the skin-rejuvenation page's EXO|E card (the stem-cell name and Amy's first sentence) is a constraint-3 scope of 2026-11-05, kept on the landing page after the flag that Google's experimental-treatment ad policy names stem-cell therapy; the regenerative page's DE|RIVE card (its name and Amy's first sentence) and award graphic are constraint-3 scopes of 2026-11-05, on a page Google does not take as an ad destination; the weight-loss page publishes no Retatrutide (card, notice and FAQ item kept off by rule at Amy's direction, the notice being mandatory wherever the product is published) | The entry's own CTA (Book / Shop / consult) + Call |
 | `/about` | About / Credentials | Amy's story + credentials (facts from `{{AMY_BIO}}`); the opening section's two pictures since 2026-09-27 (operator direction; DECISIONS same date) — the lead portrait of Amy on her studio counter to the right of the text, shown whole, and her family portrait (client-requested 2026-07-23) at two-thirds of its old size under the section's last paragraph, above the Book button; on phones the lead portrait follows the opening line; factual note that she practices within a multi-provider location; the EvolusLaurel ranking plaque + the ICON film (the film and the old recognition plate moved from wrinkle-relaxers at the client's direction 2026-08-18, superseding the 2026-07-21 ranking-free placement; the plate gave way to the Laurel 2026-08-25 — the same swap dermal-fillers made 2026-08-21 — retiring the resolved `{{EVOLUS_CLAIM}}` sentence sitewide, its `allowedStrings` entry withdrawn; §8.4); the Girl Team still + "Girl Team!" keystone plate (the site's first text-over-photo) + the "Visit Mobile Aesthetics" button — the second sanctioned yourmobileaesthetics.com link (constraint-2 fourth scoped exception, direct from Amy 2026-08-25; DECISIONS same date); below the button, the Mobile Aesthetics team film in a sounded rendition (`girl-team-film-wide.mp4` since 2026-08-26 — a 16:9 center crop of the master at operator direction, replacing the portrait `girl-team-film.mp4`; the carousel team film's constraint-2 second exception widened to this placement 2026-08-25; site-authored and speech-free, so its `autoplay="inview"` is in-contract, unlike the ICON film's override; DECISIONS both dates) | Request a consultation |
 | `/injector-training` | Private Injector Training | Professional-audience page (added 2026-08-04, operator-directed; DECISIONS same date): four hands-on, one-on-one courses for licensed medical professionals, prices flyer-verbatim (three at $5,000, Radiesse $7,500; three hours each, product included); curriculum topics under the fifth `allowedStrings` authorization (§8.1); outside the treatments collection and the clinician flag gate — Amy reviews via the sign-off doc's non-gated section; "Training" nav item. Since 2026-08-25 (DECISIONS same date): the dedicated hero portrait `amy-evolysse-cart.jpg` — a second Jeuveau-banner frame, headline/indication/partial ISI legible, its own pixel override — and Amy's training reel (`training-reel`, 19.8s, music bed) under the "Four courses" heading, carried as-is under operator override (burned-in curriculum cards + a legible per-vial quantity + the on-screen practice-site URL, constraint-2 fifth exception; all on-camera releases confirmed), autoplay in-class | Call (phone/Instagram routed — neither booking nor consultation language) |
@@ -758,6 +758,19 @@ DECISIONS 2026-10-02.)*
    only. DECISIONS 2026-09-19.)*
 9. **Skincare (Skinbetter Science)** — medical-grade skincare available
    through Amy's partner storefront; shop link-out (`{{SKINBETTER_URL}}`).
+   *(Since 2026-11-06, operator decisions after the compliance flags —
+   DECISIONS same date: a second brand, in one section only. A "Re-Q
+   Health" section after the storefront plate carries the home
+   carousel's Re-Q reel and Amy's text in house form: "Available at the
+   medspa."; fibroblasts named as the cells that make collagen and
+   elastin, the formulas "designed to support" them and the skin's own
+   production; the three supporting ingredients; and "Designed for the
+   appearance of firmness, elasticity, texture and radiance, and to
+   support the skin's barrier." Her own wording, with mechanism and
+   result sentences stated as fact, was flagged and the operator chose
+   the rewrite. The lead, search description, product cards and
+   /go/skincare stay Skinbetter-only; the "Which products suit your
+   skin" consultation route follows the section.)*
 10. **Skin Rejuvenation** *(added 2026-07-19, Vagaro alignment; expanded
     2026-07-22 from the operator-supplied Rohrer brief — a constraint-8-class
     view-only source, never committed)* — **PiXel8-RF** (Rohrer Aesthetics):
@@ -961,7 +974,10 @@ DECISIONS 2026-10-02.)*
    as edited: the bottle's net-contents line is legible (package size,
    not a dose, filed with the quantity classes as the Evolysse cartons'
    fill volume was); the value is never restated in site text, the
-   slide's label and the captions file included; same terms. And AMP's
+   slide's label and the captions file included; same terms. Since
+   2026-11-06 the same film and poster also play in the Re-Q section of
+   /services/skincare (DECISIONS same date), under the same terms, the
+   player's label included. And AMP's
    DE|RIVE award graphic on /services/regenerative and /go/regenerative
    (DECISIONS 2026-11-05, DE|RIVE): the bottle's package-size line is
    legible (package size, not a dose, filed with the quantity classes as
@@ -1076,8 +1092,12 @@ DECISIONS 2026-10-02.)*
    with no AI; Re-Q's or its rep's OK on record): the maker's packaging,
    whose product name implies a result, and a brand the site's copy had
    never named. Amy sells it at the medspa, so the slide's label names
-   the brand, and no other site text does; no other text from the
-   bottle, the product's name included, is ever restated in site text.
+   the brand. Since 2026-11-06 (operator decisions after the compliance
+   flags, DECISIONS same date) the same rendition also plays in a "Re-Q
+   Health" section of /services/skincare, whose heading, text and
+   player label name the brand too (§7.9); no other site text does. No
+   other text from the bottle, the product's name included, is ever
+   restated in site text.
    And — operator override after the compliance flag,
    DECISIONS 2026-08-21 — the client photo-pairs section ("They showed
    up for themselves") on /services/weight-loss-glp-1: three
@@ -1380,7 +1400,11 @@ action.
   reel on /services/skin-rejuvenation, a manufacturer film carried as
   edited, with music and no words or speech, autoplays muted, sound one
   tap away (the rule's sixth, and the first maker film without
-  narration on this list).
+  narration on this list). A sixth on this player (operator decision
+  after the flag — DECISIONS 2026-11-06): the carousel's Re-Q reel in a
+  second placement, the Re-Q section of /services/skincare, a
+  manufacturer film carried as edited, with music and no words or
+  speech, autoplays muted, sound one tap away (the rule's seventh).
   The rule stands for every other film. In-contract consumers added
   2026-08-25: the team film's sounded rendition on /about
   (`girl-team-film-wide.mp4` since the 2026-08-26 widescreen re-render
@@ -1511,8 +1535,10 @@ action.
   /services/laser-treatments (the IPL-session film, 2026-10-02) — two
   films with speech, the §9 exceptions — /services/iv-therapy (the IV
   lounge film, 2026-10-02, a song with sung words; added to this list
-  2026-11-05 as record repair) and /services/skin-rejuvenation (EXO|E's
-  reel, 2026-11-05, a maker film with music — both §9 exceptions); the
+  2026-11-05 as record repair), /services/skin-rejuvenation (EXO|E's
+  reel, 2026-11-05, a maker film with music) and /services/skincare
+  (the Re-Q reel's second placement, 2026-11-06, a maker film with
+  music) — all three §9 exceptions; the
   second consumer is the dark Plausible tracker, §11. Fourth consumer,
   2026-09-04 — the operator-adopted home concept (DECISIONS 2026-09-03,
   the home entry): the home page's motion layer, self-hosted GSAP 3.15

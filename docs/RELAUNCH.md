@@ -137,7 +137,11 @@ check will refuse it. On a branch off `main`:
   addendum, not click-to-play as this line said until 2026-10-05) + the
   hormone-optimization Biote film `biote-why.mp4` (2026-10-02) + the
   laser page's IPL-session film `ipl-visit.mp4` (2026-10-02) + the
-  skin-rejuvenation page's EXO|E reel `exoie-reel.mp4` (2026-11-05) — the viewfinder film
+  skin-rejuvenation page's EXO|E reel `exoie-reel.mp4` (2026-11-05) + the
+  skincare page's Re-Q reel `commercial-req.mp4` (2026-11-06; the
+  carousel's own Re-Q rendition, in a second placement — the carousel
+  list above was not brought up to date for the ATTIVA and Re-Q films,
+  and stays as it is) — the viewfinder film
   `van-viewfinder-treatment-trim.mp4` (2026-09-03) retired with /mobile
   on 2026-09-26 and its Blob object stays, unreferenced, so it is not a
   probe target, nor is `van-chair-treatment.mp4`, which it had replaced
@@ -148,11 +152,12 @@ check will refuse it. On a branch off `main`:
   2026-09-25 as the carousel's first film under the new name above). On /services/biostimulators,
   /services/body-contouring, /about, /injector-training,
   /services/regenerative, /services/hormone-optimization,
-  /services/laser-treatments, /services/iv-therapy, and
-  /services/skin-rejuvenation also probe
+  /services/laser-treatments, /services/iv-therapy,
+  /services/skin-rejuvenation, and /services/skincare also probe
   `/js/treatment-video.js` (200, `text/javascript`) and confirm the
-  eleven players on those nine pages carry `data-autoplay="inview"`
-  (counted on the build 2026-11-05; ten on eight pages from 2026-10-05,
+  twelve players on those ten pages carry `data-autoplay="inview"`
+  (counted on the build 2026-11-06; eleven on nine pages from 2026-11-05,
+  ten on eight pages from 2026-10-05,
   and nine on seven before that, missing the IV lounge film: two on biostimulators,
   one on body-contouring, two on /about: the ICON film — its scoped
   override, DECISIONS 2026-08-25 — and the team film; one on
@@ -164,7 +169,10 @@ check will refuse it. On a branch off `main`:
   same date; one on /services/iv-therapy, the lounge film — its scoped
   override, DECISIONS 2026-10-02, the addendum; one on
   /services/skin-rejuvenation, EXO|E's reel — its scoped override,
-  DECISIONS 2026-11-05; /mobile's viewfinder
+  DECISIONS 2026-11-05; one on /services/skincare, the carousel's Re-Q
+  reel in its second placement — its scoped override, DECISIONS
+  2026-11-06;
+  /mobile's viewfinder
   film, an earlier eighth, retired with
   that page 2026-09-26 — DECISIONS same date) — the films
   autoplay muted on approach. On the home page also

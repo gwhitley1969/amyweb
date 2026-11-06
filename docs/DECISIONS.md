@@ -18180,3 +18180,175 @@ The operator flipped `clinicianApproved` in the same PR (`8b84632`,
 constraint 4). Before the OK, six converged passes of the preview showed
 the line gone and the section and the peel cards' routing sentence
 present.
+
+## 2026-11-06 — skincare: a Re-Q Health section with the carousel's Re-Q reel, in house-style text (operator decisions after the compliance flags)
+
+**Context.** The operator asked for the Re-Q Health reel, the home
+carousel's fourth film since 2026-11-03, in a new section on
+/services/skincare, with this text (sent in two messages, quoted here
+as given):
+
+> Rather than just treating surface wrinkles, RE-Q gives overworked,
+> "exhausted" fibroblasts a temporary cellular "rest" or reset. This
+> allows them to recover, repair, and more effectively produce collagen
+> and elastin.
+>
+> Supporting Ingredients: Purified turmeric root extract, a
+> resveratrol-derived antioxidant, and Swiss garden cress sprouts
+> extract. Benefits: Improves firmness, elasticity, texture, radiance,
+> and overall skin barrier resilience.
+
+**Flagged before the choices, once each.**
+- **The film's own terms.** The 2026-11-03 entry and CLAUDE.md fixed the
+  film to the carousel, said Skinbetter Science stays the skincare
+  page's brand, and reserved naming Re-Q on that page for the human
+  operator. A second placement also carries the film's net-contents
+  pixels (the dosing bullet's fourteenth pixel-level override) and its
+  unlicensed music to a second place.
+- **The autoplay rule** bars maker films; EXO|E's reel is its sixth
+  scoped exception.
+- **The text.** None of the 52 `lint:claims` patterns matches it (tested
+  before the plan), so no green linter could authorize it. It states a
+  mechanism and its results as fact ("recover, repair, and more
+  effectively produce collagen and elastin"; "Improves firmness…"),
+  without the appearance hedge (BUILD_SPEC §8 rules 2–3, §7's bar on
+  mechanism hype). "Repair" sits in the healing class, and "treating" in
+  the treat-verb class (the linter sees only "treats"). "Rather than just
+  treating surface wrinkles" implies a comparison with other products
+  (§8.4). The SOW promises treatments described without promising
+  specific results.
+- **The SOW** names Skinbetter Science as the skincare line; a second
+  brand on this page widens a departure the home carousel began.
+- **The approval flag** resets with the edit (constraint 4).
+
+**The film**, checked against the text: the bottle reads "Re-Q HEALTH"
+over a product name that implies a result, and its net-contents line.
+The text restates neither. No people are on camera, so constraint 2 is
+not engaged. The rendition, poster and caption cues are the carousel's,
+unchanged: `commercial-req.mp4` (sha256 `5e46fa25…ebeba`, 3,447,110 B,
+already on the media host), `commercial-req-poster.jpg` (sha256
+`2fcf481f…1b1a`) and the two bounded `[Music]` cues. Nothing was
+uploaded, re-encoded or re-cut.
+
+**Decision.** Three questions were put to the operator, with the plan:
+1. **The text.** Choices: a house-style rewrite (recommended), the
+   operator's words with three fixes, or the text exactly. Answer: **the
+   house-style rewrite**, as previewed:
+   - "Re-Q Health's skincare looks past surface lines to fibroblasts, the
+     skin cells that make collagen and elastin. Its formulas are designed
+     to support those cells and the skin's own collagen and elastin
+     production."
+   - "**Supporting ingredients:** purified turmeric root extract, a
+     resveratrol-derived antioxidant, and Swiss garden cress sprouts
+     extract."
+   - "Designed for the appearance of firmness, elasticity, texture and
+     radiance, and to support the skin's barrier."
+
+   This is the page family's house form (PiXel8-RF's "designed to prompt
+   the skin's own collagen and elastin production" is the model), so it
+   needs no claims entry of its own.
+2. **Where did the text come from?** Answer: **"Amy wrote it"**, so
+   constraint 8 is not engaged.
+3. **Playback.** Answer: **like the EXO|E film** (recommended, the
+   operator's choice of the day before for the same film class): muted
+   in view, sound one tap away. It is the autoplay rule's seventh scoped
+   exception.
+
+The plan shown with the questions, and built as shown:
+- **Placement:** a two-column row after the Skinbetter storefront plate
+  and before "Which products suit your skin", so the page's consultation
+  route reads after both brands. Film left, text right; stacked on
+  phones.
+- **The heading** "Re-Q Health", and one line of mine, "Available at the
+  medspa." It rests on the operator's 2026-11-03 answer that Amy sells
+  Re-Q at the medspa. It is there because the page's shop button opens
+  the Skinbetter storefront, and a visitor should not read that as the
+  way to buy Re-Q.
+- **The brand written "Re-Q"**, as on the bottle and in the carousel's
+  label (the operator typed "RE-Q").
+- **Unchanged:** the page's lead, search description, JSON-LD, product
+  cards and /go/skincare (which renders no body) name only Skinbetter.
+
+**What was built** (branch `content/skincare-req`).
+- **`skincare.mdx`:** the row (`TreatmentVideo` with
+  `autoplay="inview"`, the carousel's poster and caption file, the
+  player's default mat as for EXO|E's reel), and `clinicianApproved`
+  reset to false.
+- **The player's label:** "Re-Q Health's short film of its skincare, a
+  bottle in water and bubbles, with music and no words, ending on Amy's
+  Instagram handle." It names nothing from the bottle beyond the brand.
+- **The caption file** gains one NOTE sentence on the second placement.
+  Its cues are unchanged. On this player the track shows by default, so
+  the two `[Music]` cues are seen as well as in the carousel's CC.
+- **Code comments only:** the headers of `TreatmentVideo.astro` (the film
+  classes and the seventh exception) and `VideoCarousel.astro` (the
+  second placement: a change to the rendition, poster or caption file
+  changes both).
+- The page's poster is the 720 px WebP derivative (20,544 B); the page
+  now loads `/js/treatment-video.js` (3,648 B). The film loads only when
+  scrolled to.
+
+**Alternatives rejected.**
+- The three-fix version and the text exactly (point 1).
+- Tap to play (point 3).
+- A separate caption file, a new rendition or a re-encode: the cues and
+  the approved pixels are the same.
+- Naming Re-Q in the lead, search description or /go/skincare: it would
+  change the ad page and the search line for one body section.
+
+**Consequences.**
+- **A second brand on the skincare page**, in one section only. The SOW's
+  skincare line is Skinbetter Science; the amendment is the operator's.
+- **The music** is no new song. It is a second placement of the Re-Q
+  reel's music, under the music override.
+- **The page's approval flag is reset.** Amy reads the section and the
+  film on the PR preview, and the operator flips the flag in the same PR
+  before it merges. `phase-c` never holds the page unapproved.
+- **No gate keeps the brand on this section.** CLAUDE.md and this record
+  do.
+- **If Amy stops carrying Re-Q**, the section, the carousel slide and the
+  film are the operator's to change.
+
+**Records changed.**
+- **CLAUDE.md:** constraint 3's Re-Q clause, the dosing bullet's
+  fourteenth pixel-level override, the music clause, and the opted-in
+  pages list.
+- **BUILD_SPEC:** the §6 sitemap row, §7.9, §8 rules 1 and 3, the §9
+  autoplay list and the script-page list.
+- **RUNBOOK:** the autoplay override list (six overrides).
+- **RELAUNCH:** the film list and the probe page list, with the player
+  count (twelve on ten pages). Its carousel line was not brought up to
+  date for the ATTIVA and Re-Q films, and stays as it is.
+- **compliance/README:** the film paragraph.
+- **REDESIGN:** the music-licences item.
+- **CHANGELOG.**
+- **CLINICIAN-SIGN-OFF:** the skincare row.
+
+**Left as they are.** HOME-CONCEPT (the carousel is unchanged), the
+2026-11-03 entry (history), and the page's deck, FAQ and two photo rows.
+
+**Verification** (branch `content/skincare-req`, local build).
+- **`npm run verify` exits 0:**
+  - `astro check` 0 errors, 0 warnings, 0 hints;
+  - `lint:claims`, `lint:voice`, `lint:practice-link` (38 pages, 80
+    links) and `check:search-index`;
+  - a11y, 39 of 39 URLs with 0 errors, /services/skincare and
+    /go/skincare included;
+  - Lighthouse assertions on 10 URLs (30 runs);
+  - `test:search` ok.
+- `check:approvals` fails on `skincare.mdx`, as it must until the flip.
+- **Built HTML:** the page carries the section and the player
+  (`data-autoplay="inview"`, `loop`, the source at
+  https://media.needlegirlie.com/commercial-req.mp4, the vtt track,
+  `default`) and loads `/js/treatment-video.js`. The meta description
+  and JSON-LD description are unchanged.
+- **A text and metadata diff** of all 38 built pages against a build of
+  `phase-c` (`03baadc`) changes one: /services/skincare.
+- **Stylesheets:** identical to `phase-c`'s after the content change and
+  after the records (Tailwind scans docs/).
+- **In a browser** (local `astro preview`): at 1280 px the film sits left
+  of the text; at 375 px above it, with no sideways scroll. With no tap
+  (`userActivation.hasBeenActive` false), the film started muted and
+  looping when scrolled to, its captions track showing.
+- The in-view players now number twelve on ten pages (eleven on nine
+  before).

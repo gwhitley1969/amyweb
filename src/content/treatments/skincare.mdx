@@ -24,7 +24,7 @@ productDetails:
     detail: "Mineral, broad-spectrum sunscreens that close out the morning routine."
 ctaType: shop
 pricingDisplay: none
-clinicianApproved: true
+clinicianApproved: false
 draft: false
 faq:
   - q: "Where do skincare purchases happen?"
@@ -43,8 +43,10 @@ seo:
 import { Image } from 'astro:assets';
 import StorefrontCallout from '../../components/StorefrontCallout.astro';
 import PracticeLink from '../../components/PracticeLink.astro';
+import TreatmentVideo from '../../components/TreatmentVideo.astro';
 import amyHoldingSkinbetter from '../../assets/photos/amy-holding-skinbetter.jpg';
 import skinbetterOverCards from '../../assets/photos/skinbetter-over-cards.jpg';
+import reqPoster from '../../assets/photos/commercial-req-poster.jpg';
 
 <section class="media-row">
   {/* Photo adjusted 2026-08-25 (operator direction; DECISIONS same date):
@@ -92,6 +94,42 @@ Skinbetter account tied to the practice, and orders ship directly to
 your door.
 
 <StorefrontCallout />
+
+<section class="media-row">
+  {/* The Re-Q section (2026-11-06). The home carousel's Re-Q Health reel,
+    * the same rendition, poster and caption file, carried as edited (the
+    * maker's rep's handle swapped for Amy's; the OK is on record). Placed
+    * here at the operator's direction after the compliance flags: the
+    * brand named on this page, the film's legible packaging and its music
+    * on a second placement, and the autoplay rule's seventh scoped
+    * exception: CLAUDE.md constraint 3, DECISIONS 2026-11-06. The text is
+    * Amy's, in the house form the operator chose. No text from the bottle
+    * is restated in site text. */}
+  <TreatmentVideo
+    autoplay="inview"
+    src="/media/commercial-req.mp4"
+    poster={reqPoster}
+    captionsSrc="/media/commercial-req.vtt"
+    label="Re-Q Health's short film of its skincare, a bottle in water and bubbles, with music and no words, ending on Amy's Instagram handle."
+  />
+  <div class="media-copy">
+
+## Re-Q Health
+
+Available at the medspa.
+
+Re-Q Health's skincare looks past surface lines to fibroblasts, the skin
+cells that make collagen and elastin. Its formulas are designed to
+support those cells and the skin's own collagen and elastin production.
+
+**Supporting ingredients:** purified turmeric root extract, a
+resveratrol-derived antioxidant, and Swiss garden cress sprouts extract.
+
+Designed for the appearance of firmness, elasticity, texture and
+radiance, and to support the skin's barrier.
+
+  </div>
+</section>
 
 ## Which products suit your skin
 

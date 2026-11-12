@@ -18612,6 +18612,47 @@ was merged into this branch.
   in this PR, per the faster release routine.
 - **Verification on the merged tree:** `npm run verify` exit 0 (`astro check` 0 errors; `lint:claims`, `lint:voice`, `lint:practice-link` with 38 pages and 81 links, and `check:search-index` green; pa11y 39 of 39 URLs; Lighthouse assertions on 10 URLs, 30 runs; `test:search` ok). Both shared stylesheets are byte-identical to those on `phase-c`, and the build has thirteen `data-autoplay="inview"` players on ten pages.
 
+**Addendum, 2026-11-12 — merged with the PRP release.** `phase-c` moved
+again while this branch waited unpushed: the two PRP area cards and
+DE|RIVE's new price line on /services/regenerative shipped (PR #309,
+release #310, the entry below this one). At the operator's word ("Now
+merge phase-c into the Re-Q skincare branch") `phase-c` (`480f0cf`) was
+merged into this branch as `757ebb5`.
+- **Conflicts:** two record files (CHANGELOG, DECISIONS), one block
+  each, resolved keep-both by a script that refused to write unless each
+  file held exactly one conflict. Both files stay in date order: in
+  CHANGELOG the PRP entry (2026-11-11) sits above this one, and in
+  DECISIONS this entry comes first. CLAUDE.md, BUILD_SPEC,
+  compliance/README and the sign-off sheet merged on their own; each
+  side's change is intact, and the two sides touch different passages.
+- **Duplicate check:** 290 headings (288 on the common base plus one
+  per side). The merged DECISIONS is this branch's file, line for line,
+  followed by `phase-c`'s 170 added lines. The diff against `phase-c`
+  is this branch's own: 227 lines of DECISIONS and the same thirteen
+  files as before the merge.
+- **Counts:** nothing to renumber. The PRP release adds no film, no
+  practice link and no numbered exception: 38 pages, 81 practice links
+  and thirteen in-view players on ten pages, as before.
+- **Approval flags:** `regenerative.mdx` arrives approved, the
+  operator's flip of 2026-11-11 (`0acb8e8`) carried by the merge.
+  `skincare.mdx` is still false, so `check:approvals` fails on that one
+  file, as it must until Amy has read the section and the operator
+  flips it.
+- **Shipped record:** the PRP entry's shipped-record addendum rides in
+  this PR, per the faster release routine.
+- **Verification on the merged tree:** `npm run verify` exit 0 on the
+  second run (`astro check` 0 errors; `lint:claims`, `lint:voice`,
+  `lint:practice-link` with 38 pages and 81 links, and
+  `check:search-index` green; pa11y 39 of 39 URLs; Lighthouse assertions
+  on 10 URLs, 30 runs; `test:search` ok). The first run exited 1 and
+  nothing was committed on it: every gate up to pa11y had passed, then
+  the performance test stopped on its sixth URL when Chrome's launcher
+  could not delete its own temporary profile folder (`EPERM`, after
+  that audit had finished). No assertion had failed, and no file
+  changed between the two runs. Both stylesheets keep their names. In
+  the build, /services/regenerative and /go/regenerative each show five
+  cards and /services/skincare carries the Re-Q section and its film.
+
 ## 2026-11-11 — regenerative: two more PRP cards, under the eyes and full face and neck (operator decisions after the compliance flags)
 
 **Context.** The operator asked for two more "What Amy offers" cards on
@@ -18781,3 +18822,48 @@ the operator the same afternoon ("Amy OK'd it").
   beforehand against a scratch copy of the file in a throwaway repo.
   The commit changes that one line and keeps the file's LF endings;
   `check:approvals` passes with 12 treatment files.
+
+**Addendum, 2026-11-11 — the shipped record.** The cards went live the
+same day, about an hour later than they should have: GitHub's Actions
+service failed minutes after the release was merged. Times are UTC.
+- **PR #309 into `phase-c`:** six commits, the operator's flip
+  (`0acb8e8`) among them. `npm run verify` exited 0 locally on each of
+  the two content changes. It merged on the operator's word ("Merge and
+  release") at 20:33 as `39ba1f0`, pinned to the verified head
+  `31f942f`.
+- **Release PR #310** (`phase-c` into `main`): merged at 20:34 as
+  `480f0cf`. Both merge commits carry the verified head's tree.
+- **GitHub's outage.** The seven runs created from 20:32 to 20:36
+  froze: "queued", with no job, refusing cancel and re-run alike. The
+  Production run the release's push created (43096853223) was one of
+  them, so nothing deployed. GitHub's status page showed a Webhooks
+  incident at 20:22–20:26, then a major outage of Actions from 20:48,
+  recovering at 21:07. Nothing was started during the outage. Once the
+  status page had shown Actions working for twelve minutes and the
+  frozen runs were still frozen, Production was started by hand on
+  `main` (`workflow_dispatch`, run 43102104658): verify
+  21:20:00–21:27:54 and deploy 21:27:57–21:34:58, both green, the
+  approval gate passing in each job.
+- **Checked on the live site:** /services/regenerative and
+  /go/regenerative answered 64 requests in a row, plain and
+  cache-busted, with five cards and the new text. Both pages were then
+  read for the exact card lines, the prices and DE|RIVE's price line.
+  The award graphic still comes directly after the cards on the landing
+  page, which stays noindex; the stylesheet is the same file as before;
+  the 21 main routes answer 200.
+- **Afterwards:** `phase-c` was fast-forwarded to `main` (`480f0cf`).
+  The two standing previews were refreshed by merge (#97 `bb740e6`,
+  #149 `a6f1407`) and, their build runs being frozen too, each given an
+  empty commit to start a new one (`a701389`, `79807a0`). Both then
+  served the released page on four clean rounds of twelve requests
+  each. PR #309's preview environment, whose teardown run was frozen,
+  was deleted with `--environment-name`. What remains: production, 97
+  and 149.
+- **Still open on 2026-11-12:** the seven frozen runs are still
+  "queued": the Production run, two preview runs each for #309 and
+  #310, and one each for #97 and #149. If GitHub ever starts them,
+  Production redeploys the same commit, which is harmless, and
+  environments 309 or 310 may be re-created and need deleting by name.
+  The list still held production, 97 and 149 that morning.
+- This record rides in the next PR, the Re-Q section's, per the
+  routine.

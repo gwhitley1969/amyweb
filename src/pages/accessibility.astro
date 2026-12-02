@@ -16,7 +16,14 @@ import { siteConfig } from '../lib/siteConfig';
  *
  * The phone number comes from siteConfig, never typed here. The
  * effective date is the day this text went live (the LegalLayout rule).
+ *
+ * The section on the accessibility menu (part 2, same date) is rendered
+ * only while siteConfig.accessibilityMenu.enabled: with the menu
+ * switched off the page reads as it did after part 1. It describes the
+ * menu's tools in plain words and never uses the names the widget gives
+ * its profiles (CLAUDE.md constraint 3, the widget's scoped exception).
  */
+const menuOn = siteConfig.accessibilityMenu.enabled;
 ---
 
 <LegalLayout
@@ -56,6 +63,27 @@ import { siteConfig } from '../lib/siteConfig';
       plays sound until you turn it on.
     </li>
   </ul>
+
+  {
+    menuOn && (
+      <>
+        <h2>The accessibility menu</h2>
+        <p>
+          The button in the lower-left corner of every page opens a menu
+          of display tools: larger text, higher contrast, a different
+          font, a reading guide, and a switch that stops animations and
+          pauses the films. The menu saves your choices in your own
+          browser so they carry from page to page. Your choices are not
+          sent anywhere. Its language setting changes the menu's own
+          words, not the pages.
+        </p>
+        <p>
+          The menu is an extra. This site is built to work with your own
+          screen reader, magnifier and browser settings without it.
+        </p>
+      </>
+    )
+  }
 
   <h2>Known limits</h2>
   <ul>

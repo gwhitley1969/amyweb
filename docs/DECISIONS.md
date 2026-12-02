@@ -18762,3 +18762,262 @@ preview workflow's header.
 
 **Records.** CHANGELOG; CLINICIAN-SIGN-OFF (the page's section, the
 presentation-approval record).
+
+## 2026-12-01 — accessibility, part 2: the accessibility menu (a third party's widget, vendored, repaired from outside, on every page) (operator decisions after the flags)
+
+**Context.** Part 1 (the entry above) closed the site's own gaps. This
+is what Amy asked for in the first place: the accessibility widget a
+peer practice installed on its counsel's advice, the one that sits in
+the lower-left corner (Sienna). The operator's brief was to add it and
+to go past the standard. No law requires a widget, and the widget does
+not make a site accessible; the site has to be accessible without it,
+which is what part 1 and the gates are for. The menu is an extra for
+visitors who want display tools the browser does not hand them.
+
+**The operator's decisions (2026-12-01, each after its flag).**
+1. *The button's look:* the widget's own blue (`#0848ca`), a white
+   figure, a white ring. Not a §5 token pair; chosen so that people
+   recognise the control they have met elsewhere.
+2. *The menu's wording:* kept as the widget ships it, all 53 languages,
+   recorded as a scoped exception (plain names in English only were
+   offered and declined).
+3. *Written descriptions of the films:* not in this change.
+4. *The version:* Sienna 2.1.0, the last release under the MIT licence.
+
+**Flagged, once each.**
+1. **Licence.** The package registry shows 13 versions. 2.1.0
+   (2026-03-23) is the only 2.1 release; its LICENSE file is the MIT
+   text, copyright Benny Luk, and so is its banner. From 2.2.0
+   (2026-04-07) the LICENSE file says proprietary (no copying, changing
+   or commercial use without a key per domain) while `package.json`
+   still says MIT, and the address that licence gives for buying a key
+   answers with a redirect to a domain-for-sale page. The peer's site
+   loads the current release from a public CDN. 2.1.0 gets no vendor
+   updates: one file is pinned and tested.
+2. **What 2.1.0 is not.** I told the operator it had the same menu and
+   tools as the release Amy saw. Measured side by side it has the same
+   six profiles, the same 53 languages and 20 of the current release's
+   21 switches. The one it lacks is "PDF Reader", which hands a PDF to
+   an outside service. It also has no built-in "Accessibility
+   Statement" link (ours is added) and no "learn more" links to the
+   vendor's site. The operator had this correction before approving.
+3. **The stock widget does not pass this site's gates.** Measured on
+   2.1.0:
+   - Space does not open it; Escape does not close it; its Close, Reset
+     and text-size controls ignore the keyboard, and the text-size
+     controls have no accessible name.
+   - It writes `aria-expanded` and `aria-pressed` once and never updates
+     them, so a screen reader hears every switch as off.
+   - Its menu sits outside every landmark (axe `region`, 10 nodes) and
+     its translations carry no `lang`.
+   - "Stop Animations" writes a rule with a doubled `!important`, which
+     the browser discards, so it stops nothing. Two profiles depend on
+     that switch.
+   - On load it writes an inline pixel font size on every text element
+     of the page (138 on the home page, 238 on a treatment page), at
+     100% too.
+   - Its dyslexia font loads from another host, which this site's
+     Content-Security-Policy refuses, and it falls back to a cookie when
+     browser storage is unavailable.
+   - It raises blocking `alert()` dialogs (three places, two messages);
+     on a touch device one profile raises one every time.
+   - Its own launcher and its credit line are links to the vendor's
+     site, and "Page Structure" is a second dialog whose rows are
+     mouse-only.
+   It ships **repaired**, from outside its own code (below).
+4. **The first thing kept on a visitor's device.** The menu saves
+   display choices in `localStorage` under one key. The 2026-09-30
+   carousel decision rested on "the site sets no cookie and keeps no
+   storage"; a search confirmed that no script of the site's own used
+   storage until now. Nothing is transmitted, and the cookie write is
+   removed from the served file. A saved choice can show a display need
+   to someone who shares the browser. /privacy says so, in the same
+   build.
+5. **Condition names in a file no linter reads.** BUILD_SPEC §8 governs
+   every string in the repo, and the six profiles are named for
+   conditions, each with a line saying what the tools do for a person
+   who has one. `lint:claims` reads `src/`; `lint:voice` reads the built
+   HTML; neither reads a script in `public/`. The other 52 languages
+   ship unread by anyone on this project. "Seizure Safe" is a promise:
+   it is kept only together with a test that the profile pauses every
+   film, on all four players. With "Screen Reader" on, the widget
+   speaks its maker's name aloud.
+6. **A second font family, and not from `@fontsource`.** BUILD_SPEC §5
+   said "never a second family" and §13 "Fonts: 1 family"; CLAUDE.md
+   allowed two and named `@fontsource` as the source. OpenDyslexic is
+   under the SIL Open Font Licence, which reserves the font's name, and
+   that licence's own FAQ treats a subset as a modified version that
+   may not keep a reserved name. `@fontsource` ships a re-built subset
+   (115,280 B, different bytes). The author's own compiled file
+   (103,336 B) carries no such question, so the file comes from the
+   author's repository at a pinned commit and is accepted only by its
+   sha256.
+7. **A seventh sanctioned script consumer, on every page.** The loader
+   is on every page, the ad landing pages included, which were zero-JS
+   until now (BUILD_SPEC §6). Lighthouse measures a first-time visitor,
+   and no budget row changes. What the gate cannot see: a visitor with a
+   saved choice loads the widget on every page (63,743 B gzipped, 51,540
+   as production sends it). The alternative is that saved choices stop
+   carrying from page to page. My call, flagged: accept and record.
+8. **A fixed corner control** is the persistent chrome rejected on
+   2026-07-08 for its "focus-not-obscured burden". The burden is
+   carried: the page's foot clearance rises to 5rem while the control
+   is on the page, and the gate walks every page type.
+9. **Not in the signed SOW**, like the page in part 1. No change to the
+   Azure run-rate.
+
+**What was built.**
+- *The vendored copy.* `sienna-accessibility@2.1.0` is a devDependency
+  pinned to the exact version (the gsap and lenis precedent).
+  `scripts/vendor-sienna.mjs` accepts the upstream file only by its
+  sha256 and changes exactly two things, each of which must be found
+  exactly once: the font rule now points at the copy beside it, and the
+  cookie write is gone. One cookie *read* remains and finds nothing.
+  `check:vendor`, first in `verify:fast`, rebuilds the file in memory
+  and compares it byte for byte with the committed one, and checks the
+  font and both licence texts against their hashes.
+- *The corner control* (`AccessibilityLauncher.astro`, in BaseLayout
+  after the skip link). In the HTML it is a link to /accessibility, so
+  with no script it still leads somewhere useful.
+- *The loader* (`public/js/a11y-loader.js`, every page, deferred, ahead
+  of every other script). It makes the link a button. It loads the menu
+  on a press, or by itself when the visitor has a saved choice. A
+  choice is a profile, or any state that is truthy and is not the
+  number 1: switched-off items stay in storage as `false` and text at
+  100% as `1`, and a saved language alone needs nothing loaded. A press
+  that has opened nothing after ten seconds, or fails, goes to
+  /accessibility.
+- *The bridge* (`public/js/a11y-menu.js`, on demand). It loads the
+  vendor file, hides the vendor's launcher and removes its address,
+  and repairs the menu: a dialog with a name, the rest of the page
+  inert while it is open, Escape and the keyboard for the four controls
+  that are not real buttons, names for them taken from the vendor's own
+  translated titles, `aria-pressed` kept equal to what is shown, the
+  chosen language's `lang` (and `dir`) on the menu and never on the
+  page, the credit as text without its link, a link to the site's own
+  statement, the `alert()` messages as a line of text in the menu, and
+  no inline font sizes while text is at 100%.
+- *"Page Structure".* The plan left one step open: putting keyboard
+  focus on the chosen heading. It is done by watching the vendor's one
+  scroll call, which names the element; the same watch drops its smooth
+  scroll when animations are stopped.
+- *"Stop Animations", made real.* The bridge mirrors the vendor's state
+  to `data-a11y-motion="off"` on `<html>` and announces a change as an
+  `ng:motion` event. `global.css` stops every animation and transition
+  under the flag. The four film scripts do not start a film by
+  themselves while it is on, pause what is playing when the switch is
+  thrown (not counted as the visitor's own pause) and resume when it is
+  switched back; the visitor's own press always plays. The loader sets
+  the flag at load for a saved choice, before any film script runs, and
+  the home page's pre-paint script reads the saved choice itself,
+  because it runs before the loader.
+- *The phone bar.* Two of the widget's own settings make the ad landing
+  pages' Book and Call bar taller than its declared allowance (79 px
+  becomes 102 with line height, 85 to 91 with text at 120%). While the
+  widget is loaded the bridge tells the page the bar's real height.
+- *The pages.* /accessibility gains "The accessibility menu";
+  /privacy gains one item on what is kept and where.
+- *The off switch.* `siteConfig.accessibilityMenu.enabled`. With it off
+  the build has no control, no loader, no menu section and no privacy
+  item, and the privacy page's date goes back.
+
+**The CSS build.** Tailwind reads every file in the project for class
+names, `public/js` included. Left in the scan, the vendor file added a
+rule to the site's stylesheet. `@source not` keeps that folder out. The
+stylesheet's rules were compared with part 1's: seven added, all written
+here.
+
+**Measured.**
+- The repaired menu, in the real build under the production headers:
+  no policy violation, no console error, no request to another host
+  across all 20 switches and 6 profiles; axe (pa11y's build, the
+  touch-target rule on) with the menu open, 0 violations at 1280 and
+  at 390; pa11y opens the menu by its own actions and reports 0 errors.
+- The whole gate, run by hand in Firefox 158 against the build: every
+  step passes, the menu's and the four film players' included (the one
+  check that needs a touch device is Chrome's alone). Its first Firefox
+  run failed one check of part 1's, the hero button's focus ring, and
+  the fault was the check: it focused the button by script, which
+  Firefox does not count as keyboard focus and draws no ring for. The
+  check now reaches the button with Tab, as a keyboard user does.
+- Each new check was shown to fail. The built copy was broken in
+  fourteen places (the four film scripts and the pre-paint script made
+  blind to the flag, the loader made to treat anything as a choice, six
+  repairs taken out of the bridge, the stylesheet's rule removed, the
+  font file removed) and the gate reported each by name; a fifteenth
+  break proved the "resumes" check.
+- The off switch: `verify:fast` green with it off, and nothing of the
+  menu on any built page.
+- Lighthouse on the finished build (medians of three). The loader costs
+  2,104 B on every page as Lighthouse counts it. Home page: 77,893 B of
+  script against its 81,920 (74,231 after part 1), a 10,277 B
+  stylesheet against 16,384, 349,131 B in all against 358,400, no
+  layout shift. Every other collected page: 2,104 to 5,046 B of script
+  against 30,720. All four scores 0.98 or better on all eleven pages.
+  **The home page has 4,027 B of script budget left**: the next thing
+  added to its scripts has to find room, or come with a flag.
+- The rule checker passes 52 of 52 entries, the two that open the menu
+  among them.
+
+**Rejected.**
+- The current release from the vendor's CDN, as the peer has it: the
+  licence; a host the policy refuses; every defect above, unrepaired.
+- Loading the widget for everyone on every page: 63 KB against about
+  6 KB of free script budget on the home page.
+- Editing the vendor's code beyond the two patches. A repair made from
+  outside can be read, tested and removed; a patched minified file
+  cannot.
+- A cookie as the fallback store.
+- Re-capturing font sizes when the window is resized. Two attempts made
+  sizes compound. Recorded as a known limit: after text has been
+  enlarged, resizing leaves sizes as captured until the next page load.
+
+**Consequences.**
+- Every page carries one more script and one more landmark; the ad
+  landing pages carry their first script.
+- A returning visitor with a saved choice downloads the widget on each
+  page. Lighthouse does not see it; this entry is where it is recorded.
+- The widget is frozen at 2.1.0. A fix upstream will not arrive by
+  itself, and any other version is the operator's decision.
+- Both /accessibility and /privacy take a new effective date on the day
+  this goes live.
+- Still untested by anyone: Safari, iOS, and a real screen reader. The
+  operator's pass from RUNBOOK's checklist is the cover for those.
+
+**Records.** CLAUDE.md (the seventh sanctioned consumer; constraint 3's
+exception for the widget's wording; constraint 5's first scoped
+exception; constraint 6; the fonts line; a key command); BUILD_SPEC §5,
+§6, §8, §11, §12, §13, §14; RUNBOOK; ARCHITECTURE; compliance/README;
+CLINICIAN-SIGN-OFF; README; HOME-CONCEPT; REDESIGN; CHANGELOG; the
+headers of the film scripts, `motion-flag.js`, `VideoCarousel.astro`,
+`TreatmentVideo.astro`, `ConceptHome.astro`, `LandingLayout.astro`,
+`privacy.astro`.
+
+**Addendum, 2026-12-02 — the stacked draft and its preview, Amy's OK, the release day, and what stays open.**
+- *The PR was opened stacked.* At the operator's word, draft PR #312
+  was opened on top of part 1's branch on 2026-12-02, so that the menu
+  had a preview before part 1 merged. Its pipeline was green (run
+  46877588443, 13 minutes 49 seconds). The preview was checked before
+  the link went out: sixteen addresses answered 200 on six passes in a
+  row; the menu's six files were byte for byte the committed ones; and
+  in headless Chrome, at 1280 wide on the home page and at phone size
+  on a landing page, the menu opened, switched, saved, carried to the
+  next page and closed with no console error, no security-policy
+  violation and no failed request.
+- *Amy's OK.* On the operator's statement of 2026-12-02 (his words are
+  in part 1's addendum: "Amy read and OK'd all of it"), Amy read
+  everything on that preview and OK'd it: the corner button, the menu
+  and its own wording, the menu section of /accessibility and the new
+  item on /privacy. CLINICIAN-SIGN-OFF carries the entry and a second
+  row in the presentation-approval record. No approval flag moves.
+- *The release day.* December 2, 2026, together with part 1 ("Both live
+  today"). Both pages print that date: /accessibility through part 1's
+  commit, /privacy through this PR's.
+- *Still open, by the operator's word.* His screen-reader pass has not
+  been done ("Not yet"), so Safari, an iPhone and a real screen reader
+  remain untested by anyone, and the release goes ahead on that
+  footing. If the menu misbehaves there, RUNBOOK's switch takes it off
+  the site in one release, and the corner control is then gone with it.
+
+**Records.** CHANGELOG; CLINICIAN-SIGN-OFF (part 2's paragraph, the
+presentation-approval record).

@@ -92,4 +92,17 @@ export const siteConfig = {
     enabled: false as boolean,
     provider: 'none' as 'none' | 'plausible',
   },
+  // The accessibility menu (DECISIONS 2026-12-01, accessibility part 2):
+  // the corner control on every page, the loader behind it, the menu's
+  // section on /accessibility and its item on /privacy. `false` takes
+  // all of that off the site in one build, and the pages read as they
+  // did after part 1. The film scripts keep their stop-animations
+  // hooks; with no loader on the page, nothing ever sets the flag they
+  // read. Switching it off also means deleting the two menu-open
+  // entries from .pa11yci.json in the same commit (they would have
+  // nothing to open); docs/RUNBOOK.md has the procedure. (The wide
+  // type keeps a flip from being a type error.)
+  accessibilityMenu: {
+    enabled: true as boolean,
+  },
 } as const;

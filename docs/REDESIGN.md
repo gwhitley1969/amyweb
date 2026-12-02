@@ -287,7 +287,10 @@ pink."** Seven gaps, each a test every design decision must move:
   them on 2026-12-01 and makes promises in Amy's name), manual
   keyboard/screen-reader a11y pass (laser pricing landed 2026-08-21;
   since 2026-12-01 the keyboard half is a gate and the screen-reader
-  half has a checklist in RUNBOOK, still to be done by a person).
+  half has a checklist in RUNBOOK, still to be done by a person; the
+  accessibility menu added that day has been tested in Chrome and
+  Firefox only, so that pass is also its first on Safari and with a
+  real screen reader).
 - **Descriptions of the films for people who cannot see them**
   (2026-12-01, the accessibility audit): the films have captions and
   no audio description, which WCAG 2.2 asks for at Level AA. The

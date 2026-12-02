@@ -5,7 +5,7 @@ on:
     types: [opened, synchronize, reopened, closed]
     # Documentation-only changes skip the pipeline. The gates below are ~5.5
     # minutes of fixed work (pa11y over 25 URLs, Lighthouse 3x over 8, as measured
-    # that day; on 2026-12-01 pa11y reads 50 entries, Lighthouse 11 pages, and a
+    # that day; on 2026-12-01 pa11y reads 52 entries, Lighthouse 11 pages, and a
     # keyboard test and the search test run beside them) and none
     # of them read docs/ or *.md — a markdown edit cannot change a built byte.
     # This is NOT a weakened gate: paths-ignore skips only when EVERY changed

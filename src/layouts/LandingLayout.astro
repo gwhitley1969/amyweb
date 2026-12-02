@@ -48,8 +48,11 @@ import portrait from '../assets/photos/needlegirlie-hero.jpg';
  * constraint 3; DECISIONS 2026-11-05).
  * The page is noindex in every build (BaseLayout -> SeoHead) and out of
  * the sitemap (astro.config.mjs); the SWA templates add the header.
- * Zero client JS; one responsive image (two on /go/regenerative, the
- * second lazy-loaded below the cards).
+ * No script of its own. Since 2026-12-01 (DECISIONS same date,
+ * accessibility part 2) it carries the one script every page carries,
+ * the accessibility menu's loader, about 1.7KB compressed; until then
+ * these pages shipped no JavaScript at all. One responsive image (two
+ * on /go/regenerative, the second lazy-loaded below the cards).
  */
 type Treatment = CollectionEntry<'treatments'>['data'];
 

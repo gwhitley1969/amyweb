@@ -82,8 +82,9 @@ Ordinary work never goes straight into `main`.
    in DECISIONS and NOT in `allowedStrings` (compliance/README
    "Authorizations the registry does not hold").
 2. Open a PR **into `phase-c`**. CI runs the fast gates (build, `check`, `lint:claims`,
-   `lint:voice`, since 2026-09-27 `lint:practice-link`, and since
-   2026-10-12 `check:search-index` — about 20 seconds together), deploys
+   `lint:voice`, since 2026-09-27 `lint:practice-link`, since
+   2026-10-12 `check:search-index`, and since 2026-12-01 `check:vendor`,
+   which runs first — about 20 seconds together), deploys
    a **preview environment**, and only then runs the slow gates (pa11y,
    Lighthouse, since 2026-10-12 `test:search`, and since 2026-12-01
    `test:a11y-interaction`, which walks the pages with a keyboard).
@@ -1040,6 +1041,72 @@ prove it: decode the committed SVG AND a screenshot of the built page
 with the URL, the probe, and both decode results. A QR that scans to
 the wrong place fails silently — the decode proof is the gate.
 
+## The accessibility menu
+
+Added 2026-12-01 (DECISIONS same date, accessibility part 2). The round
+button in the lower-left corner of every page (a tab against the left
+edge on phones) opens a menu of display tools. The menu is a third
+party's widget, Sienna 2.1.0, served from this site and repaired from
+outside its own code.
+
+**The pieces.**
+
+| File | What it is |
+|---|---|
+| `src/components/AccessibilityLauncher.astro` | the corner control; in the HTML it is a link to /accessibility |
+| `public/js/a11y-loader.js` | on every page: makes the link a button; loads the rest on a press, or by itself for a visitor with a saved choice |
+| `public/js/a11y-menu.js` | loaded on demand: loads the widget and repairs it (keyboard, names, state, focus, language, the stop-animations flag) |
+| `public/js/vendor/sienna/` | the widget, its font and both licence texts; **never edited by hand** |
+| `scripts/vendor-sienna.mjs` | builds that folder and checks it (`npm run check:vendor`) |
+| `siteConfig.accessibilityMenu.enabled` | the off switch |
+
+**Switching it off.** Set `siteConfig.accessibilityMenu.enabled` to
+`false` and, in the same commit, delete the two `?menu=open` entries
+from `.pa11yci.json` (they would have nothing to open and the gate
+would fail). The build then has no corner control, no loader, no menu
+section on /accessibility and no menu item on /privacy, and /privacy
+prints its earlier date. `test:a11y-interaction` notices and skips its
+menu checks, saying so. Visitors who had saved choices keep the item in
+their browser; nothing reads it. It is an ordinary PR into `phase-c`.
+
+**The widget's version is frozen.** 2.1.0 is the last release under the
+MIT licence. From 2.2.0 the package ships a proprietary LICENSE file
+while its `package.json` still says MIT. Do not bump it: any other
+version, and any other widget, is the operator's decision (CLAUDE.md,
+the seventh sanctioned consumer). `npm audit` or a dependency bot
+proposing a newer version is proposing a licence change.
+
+**Rebuilding the vendored folder** (only if `check:vendor` fails, or the
+folder was damaged): `npm ci`, then
+`node scripts/vendor-sienna.mjs --rebuild`, then `npm run check:vendor`.
+The rebuild takes the script from `node_modules` and fetches the font
+and its licence from the author's repository at a pinned commit; each is
+refused unless its sha256 is the pinned one. The script changes the
+upstream file in exactly two places (the font's address, the cookie
+write) and stops if either is not found exactly once.
+
+**What it keeps on a visitor's device.** One `localStorage` item,
+`asw-user-settings`. No cookie, nothing sent anywhere (CLAUDE.md
+constraint 5, its scoped exception; /privacy). Opening the menu stores
+nothing; choosing something does.
+
+**"Stop animations"** sets `data-a11y-motion="off"` on `<html>`.
+`global.css` stops every animation and transition under it, and the
+film scripts (`home-motion.js`, `video-carousel.js`, `band-film.js`,
+`treatment-video.js`) do not start a film by themselves while it is on.
+**Anything new that moves, or starts a film, has to obey that flag**,
+and `test:a11y-interaction` checks the four players that exist. One of
+the widget's profiles is named for seizures; the name is kept only
+because that test passes.
+
+**If the menu does not open on the live site:** the button then leads
+to /accessibility after ten seconds, or at once if a file fails to
+load. Check that `/js/a11y-menu.js` and
+`/js/vendor/sienna/sienna-accessibility-2.1.0.umd.js` answer 200, and
+read the browser console for a Content-Security-Policy message: the
+widget needs nothing beyond `'self'`, so a message means something
+changed in it or in the policy.
+
 ## The manual screen-reader pass (about 20 minutes)
 
 Added 2026-12-01 (DECISIONS same date). The gates cover what a program
@@ -1072,7 +1139,13 @@ twisted) set to Headings lets a swipe down jump from heading to heading.
    to another company and are not part of this pass.)
 7. **The footer.** The phone number is a link; the legal links are read
    by name, /accessibility among them.
-8. **/accessibility.** Read it through once by swiping: nothing is
+8. **The accessibility menu.** The corner control is the second item
+   on every page and is read as a button, "Accessibility menu".
+   Pressing it moves VoiceOver into the menu, which is announced as a
+   dialog with its title. Each switch says whether it is on. Close
+   returns to the button. With the menu open, nothing of the page
+   behind it can be reached.
+9. **/accessibility.** Read it through once by swiping: nothing is
    skipped, and the phone number is a link.
 
 Write down anything that is read wrongly, read twice, or not read at

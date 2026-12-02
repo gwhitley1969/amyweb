@@ -29,6 +29,39 @@ change lives in `docs/DECISIONS.md`; design specs live in
 
 ## After the relaunch (`phase-c`, then released into `main`)
 
+### 2026-12-01 — Accessibility, part 2: the accessibility menu
+
+- Every page has a blue round button in its lower-left corner (a small
+  tab against the left edge on phones). It opens a menu of display
+  tools: larger text, contrast and colour modes, a dyslexia font, letter
+  and line spacing, a reading guide, a bigger cursor, a page outline,
+  a switch that stops animations, and six ready-made combinations.
+- The menu is the Sienna widget a peer practice uses, version 2.1.0,
+  the last one under a free licence. It is served from this site, not
+  from its maker's servers, and nothing in it contacts anyone.
+- It was repaired before it shipped. As its maker wrote it, it could
+  not be opened or closed from the keyboard, told screen readers every
+  switch was off, and its "stop animations" switch stopped nothing.
+  Here it works from the keyboard, reports its state, and "stop
+  animations" stops every animation and pauses every film.
+- A first-time visitor downloads none of it until they press the
+  button. A visitor who has chosen something gets it on every page, so
+  the choice carries from page to page.
+- Choices are kept in the visitor's own browser and sent nowhere. No
+  cookie. /privacy says so, and /accessibility describes the menu.
+- With scripts switched off the button is a link to /accessibility.
+- The menu is an extra. The site is built to work without it.
+- The menu's own wording is the widget's (six profiles named for
+  conditions). It ships as written, at the operator's direction.
+- One switch turns all of it off.
+- Amy read the menu, its wording, the new paragraph on /accessibility
+  and the new item on /privacy on the pull request's preview and OK'd
+  all of it, as the operator relayed on 2026-12-02. Both pages carry
+  that day's date, December 2, 2026.
+- Not yet tried on Safari or with a real screen reader: released
+  without that pass, at the operator's word.
+- DECISIONS 2026-12-01, part 2, and its addendum of 2026-12-02.
+
 ### 2026-12-01 — Accessibility, part 1: a statement page, a pause button on the home film, and stronger checks
 
 - New page: /accessibility, linked from every page's footer. It says

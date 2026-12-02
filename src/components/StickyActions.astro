@@ -63,7 +63,10 @@ const primary = ctaType === 'shop' ? 'shop' : 'book';
    * the keyboard lands on is scrolled clear of the bar instead of
    * coming to rest under it (measured before the fix: 3 and 4 fully
    * hidden focus stops on two landing pages at 390px). The spacer's
-   * own height plus the safe area; phones only, like the bar. */
+   * own height plus the safe area; phones only, like the bar. While
+   * the accessibility menu's widget is loaded, its bridge script
+   * overrides this with the bar's measured height: two of the widget's
+   * settings (line height, text size) make the bar taller than this. */
   @media (max-width: 47.99rem) {
     :root {
       --ng-bottom-bar: calc(5.25rem + env(safe-area-inset-bottom));

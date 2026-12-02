@@ -127,7 +127,10 @@ const landing = variant === 'landing';
       )
     }
   </div>
-  <div class="mx-auto max-w-6xl px-6 pb-8 text-sm">
+  {/* The closing lines clear the accessibility menu's corner control
+      (2026-12-01): 6rem of foot room while the menu is switched on,
+      the old 2rem when it is off. */}
+  <div class:list={['mx-auto max-w-6xl px-6 text-sm', siteConfig.accessibilityMenu.enabled ? 'pb-24' : 'pb-8']}>
     <p>© {year} Needle Girlie. All rights reserved.</p>
     <p class="mt-2 text-xs">
       Created by: <a

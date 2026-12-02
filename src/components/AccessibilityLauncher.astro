@@ -1,0 +1,97 @@
+---
+/**
+ * The accessibility menu's corner control (DECISIONS 2026-12-01,
+ * accessibility part 2). Rendered by BaseLayout on every page, right
+ * after the skip link, while siteConfig.accessibilityMenu.enabled.
+ *
+ * WHAT SHIPS IN THE HTML is a plain link to /accessibility. With no
+ * script at all it is still a working control that leads somewhere
+ * useful. /js/a11y-loader.js swaps it for a <button> carrying the same
+ * class, the same data attribute and the same inner markup, and that
+ * button opens the menu. So everything here is styled by CLASS in a
+ * global style block: a scoped block would mark the link and miss the
+ * button the script makes.
+ *
+ * THE MENU is a third party's widget, vendored and repaired
+ * (scripts/vendor-sienna.mjs; public/js/a11y-menu.js). This component
+ * knows nothing about it. Its own launcher stays hidden; this one is the
+ * site's.
+ *
+ * LOOK (operator's choice, 2026-12-01): the widget's own blue, a white
+ * figure, a white ring. Not a §5 token pair: it is meant to be
+ * recognised as the control people have seen elsewhere. White on that
+ * blue is 7.5:1. The figure is drawn in currentColor, so the widget's
+ * dark and light contrast modes, which recolour every button, leave it
+ * visible (measured: white on black, black on white).
+ *
+ * PLACE. From 768px a 52px circle, 1rem from the left and the foot of
+ * the screen. Below 768px a 36 by 48 tab against the left edge, where
+ * it covers the least of a line of text. --ng-bottom-bar lifts it above
+ * the ad landing pages' Book and Call bar. z-index 45: above that bar
+ * (40), below the skip link (50); the phone menu is a popover in the
+ * top layer and covers it while open. Not printed.
+ *
+ * FOCUS. The control raises the page's foot clearance to 5rem
+ * (--ng-bottom-clear, read by global.css), so a control the keyboard
+ * lands on is scrolled clear of this one as well. Its own ring is white
+ * inside black, visible on every surface the site has.
+ */
+---
+
+<aside class="a11y-tools" aria-label="Accessibility tools">
+  <a class="a11y-launcher" href="/accessibility" data-a11y-launcher>
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="currentColor">
+      <circle cx="12" cy="4.5" r="2.25"></circle>
+      <path d="M4 8.25h16v2.25h-5.25V21h-2.25v-5.5h-1V21H9.25V10.5H4z"></path>
+    </svg>
+    <span class="sr-only">Accessibility menu</span>
+  </a>
+</aside>
+
+<style is:global>
+  :root {
+    --ng-bottom-clear: 5rem;
+  }
+  .a11y-launcher {
+    position: fixed;
+    left: 1rem;
+    bottom: calc(var(--ng-bottom-bar, 0px) + 1rem);
+    z-index: 45;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #0848ca;
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .a11y-launcher:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 0;
+    box-shadow: 0 0 0 6px #000000;
+  }
+  .a11y-launcher[aria-busy='true'] {
+    cursor: progress;
+  }
+  @media (max-width: 47.99rem) {
+    .a11y-launcher {
+      left: 0;
+      width: 2.25rem;
+      height: 3rem;
+      border-left: 0;
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+    .a11y-launcher svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+  @media print {
+    .a11y-tools {
+      display: none;
+    }
+  }
+</style>

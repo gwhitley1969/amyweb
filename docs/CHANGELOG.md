@@ -45,10 +45,14 @@ change lives in `docs/DECISIONS.md`; design specs live in
 - The checks every change has to pass now press the corner button again
   after every single setting, and use the page with that tool on.
 - Nothing a visitor sees in the menu changed, and none of its wording.
-- Not tried on an iPhone before release other than by the operator on
-  the pull request's preview. On iPhones the tool may make no sound
-  while the phone's ring switch is on silent; a web page cannot change
-  that.
+- The widget also piled up copies of that tool every time another
+  setting was pressed, and never removed the older ones. The operator's
+  iPhone test of a first repair showed it (links still dead after a
+  second setting). The tool can now exist only once, and switching it
+  off leaves nothing behind.
+- On an iPhone the tool speaks only while the phone's ringer is on.
+  That is the phone, not the site, and it was why the tool first seemed
+  not to speak at all on the operator's iPhone.
 - DECISIONS 2026-12-02, the read-aloud entry.
 
 ### 2026-12-02 — The booking page was screened again; the links stay as they are

@@ -19237,6 +19237,12 @@ size and at phone size with touch, read-only:
   menu could not be opened to switch the tool off. Taking that one
   listener off on a test visit made the button work again, which is the
   proof.
+- *A second defect in the widget, found on the way.* Every press on
+  any setting makes the widget apply all its settings again, and with
+  the tool on that adds one more copy of the same listener. It only
+  ever removes the newest. So after "Blind Profile" and one more switch
+  there are two, after another three, and the older ones go on
+  cancelling presses even after the tool is switched off.
 - *Why the gate missed it.* It switched every setting on and checked
   the menu's state, but it pressed the corner button a second time only
   once, with nothing switched on. The deliberate breaks made for part 2
@@ -19246,37 +19252,55 @@ size and at phone size with touch, read-only:
 links and buttons still working while Screen Reader is on?", with
 "Button only" as the other answer: "Yes, build it".
 
-**The repair** (`public/js/a11y-menu.js`; the vendored file is not
-touched, and `check:vendor` is as it was):
-- One listener of the site's own, on the window, so it runs ahead of
-  the widget's.
-- When the tool is on and the press is on something a visitor operates
-  (a link, a button, a form control, an FAQ question, a film's controls,
-  anything else that takes keyboard focus), the widget's listener is
-  taken off for that one press and put back straight after it. The
-  press does what it always did.
-- A press on anything else is still read aloud, as the widget does it.
-- Presses inside the widget's own menu are left to the widget, which
-  already spares them.
+**The first repair, and what the operator's iPhone showed.** The first
+version left the widget's listener on the page and took it off for the
+length of one press whenever that press was on something a visitor
+operates. It passed the gate and the preview in Chrome. On the
+operator's iPhone the corner button answered again, but links still did
+nothing, and nothing was spoken. The links were the second defect
+above: his sequence had more than one press in the menu, the first
+repair lifted only the newest copy, and the older ones cancelled the
+press. Reproduced in Chrome as "Blind Profile, then one more switch":
+link dead, corner button dead again.
+
+**The repair as it stands** (`public/js/a11y-menu.js`; the vendored
+file is not touched, and `check:vendor` is as it was):
+- The widget's listener never reaches the page. The widget names it in
+  a global of its own just before adding it to the document; that add
+  is caught, and the function is kept in this file, the newest
+  replacing the one before. The widget's own remove clears it. There
+  can be no older copies.
+- One listener of the site's own, on the window, gives a press to that
+  function only when the press is not on something a visitor operates
+  (a link, a button, a form control, an FAQ question, a film's
+  controls, anything else that takes keyboard focus). Those presses do
+  what they always did.
+- A press on anything else is still read aloud, by the widget's own
+  function, unchanged.
+- Switching the tool off leaves nothing behind, which the stock widget
+  does not manage once a second setting has been pressed.
 
 **The gate** (`test:a11y-interaction`, two new steps):
 - Every profile and switch, one at a time: on, close the menu, press
   the corner button, and the menu has to open.
-- With the tool on: a heading that is pressed is read; the phone menu's
-  button opens the phone menu; an FAQ question opens; text is still
-  read after those; a link is followed; on the next page the saved
-  choice switches the tool on by itself and the corner button opens the
-  menu, by press and by Enter; switched off again, nothing is read.
-- Both steps were watched failing on the unrepaired build (the two
-  settings by name; the button, the question, the link and the corner
-  button twice), then passing on the repaired one.
-- The built copy was then broken three ways, and each was reported:
+- With the tool on, **and another switch pressed on and off after it**:
+  a heading that is pressed is read; the phone menu's button opens the
+  phone menu; an FAQ question opens; text is still read after those; a
+  link is followed; on the next page the saved choice switches the tool
+  on by itself and the corner button opens the menu, by press and by
+  Enter; switched off again, nothing is read and no press is cancelled.
+- Both steps were watched failing on the unrepaired build. The second,
+  with its extra presses, was then watched failing against the first
+  repair (the button, the question and the link), and passing against
+  this one.
+- The built copy was broken four ways, and each was reported:
   everything counted as operated (nothing is read); the widget's
-  listener never put back (reading stops after the first button); the
-  repair not installed (the original failures).
+  listener let through to the page again (the original failures); the
+  repair not installed (the same); the kept function not cleared when
+  the tool is switched off (still read, still cancelled).
 - Both steps pass in the installed Firefox as well, run by hand.
 
-**Measured.** The file goes from 13,767 B to 15,608 B (5,819 B
+**Measured.** The file goes from 13,767 B to 16,468 B (6,097 B
 compressed). It is loaded on demand, so no Lighthouse row sees it. The
 built stylesheets are byte for byte those of `phase-c`.
 
@@ -19290,25 +19314,27 @@ built stylesheets are byte for byte those of `phase-c`.
   release too, and the repair was about as quick.
 - *A third patch to the vendored file.* A repair from outside can be
   read, tested and removed.
+- *Leaving the widget's listener on the page and lifting it for one
+  press.* That was the first repair. It cannot see the older copies.
 - *Wrapping the widget's handler through a property on the window.* The
   widget deletes and re-creates that property, in one press when a
   profile replaces a switch, and a wrapper would be lost there.
 
 **Not known, and said so.**
-- No iPhone and no Safari were available. The cause is ordinary press
-  handling and the repair uses nothing particular to one browser, but
-  the operator's own try on the preview is the only proof for iPhones.
-- Reports on Apple's developer forum and elsewhere say that Safari's
-  speech makes no sound while an iPhone's ring switch is set to silent.
-  If so the tool is silent for many iPhone visitors, and nothing on a
-  web page can change that. This is the likeliest reading of "the voice
-  over does not work".
-- Whether iPhone Safari passes a tap on plain text to the tool at all
-  was not checked. If it does not, the tool reads little there even
-  with sound on.
-- The operator was asked whether the settings he changed included this
-  tool and had not answered when the repair was built. If they did not,
-  a second cause exists that this entry does not cover.
+- No iPhone and no Safari were available here. The operator's iPhone
+  is the only proof for iPhones, and his tries were on the first
+  repair. The reworked one has not been on an iPhone when this is
+  written.
+- **The silence on his iPhone was the phone's ringer.** He first
+  reported that the tool spoke nothing at all, not even the words the
+  widget says when it is switched on, and answered that the ring switch
+  was on. It was off. His words an hour later: "The ringer was off on
+  the iPhone and now it seems to work." With the ringer on, the tool
+  speaks on his iPhone. An iPhone whose ringer is off speaks nothing
+  from a web page, as reports on Apple's developer forum also say, and
+  nothing on a web page can change that. A test page for the phone had
+  been written to find the cause; it was not needed and was never
+  committed.
 - A visitor who switched the tool on between the release and this
   repair is stuck until it ships. Their saved choice then stays on, the
   corner button answers again, and they can switch it off. A stuck

@@ -1111,13 +1111,17 @@ As its maker wrote it, it also cancelled every press on the page, the
 corner button's included, so on the day the menu shipped a visitor who
 switched it on could follow no link and could not open the menu to
 switch it off (DECISIONS 2026-12-02, the read-aloud entry). Since that
-day `a11y-menu.js` lets a press on a link, a button, a form control, an
-FAQ question or the corner button through, and `test:a11y-interaction`
-presses the corner button again after every single setting. **Any new
+day `a11y-menu.js` keeps the widget's listener to itself, hands it only
+the presses that are not on a link, a button, a form control, an FAQ
+question or the corner button, and holds one copy of it where the
+widget would pile up a new one at every press in the menu.
+`test:a11y-interaction` presses the corner button again after every
+single setting, and uses a page with the tool on. **Any new
 tool or widget version is held to the same rule: nothing in the menu
-may leave the corner button unable to open it.** On an iPhone the tool
-may make no sound while the phone's ring switch is set to silent; that
-is the phone, not the site.
+may leave the corner button unable to open it.** An iPhone speaks
+nothing from a web page while its ringer is off. That was the cause
+when the operator's iPhone stayed silent on 2026-12-02, so it is the
+first thing to ask a visitor who says the tool does not speak.
 
 **If a visitor says the pages or the blue button stopped answering:**
 ask whether they changed something in the accessibility menu. Their
@@ -1349,8 +1353,8 @@ Secrets/variables are documented in `OPERATOR-SETUP.md` (all configured
   play, pause and load in the page), so a film can never be the cause.
   "The corner control no longer opens the menu" with a setting's name
   means one of the widget's tools is catching that press: see
-  `sparePress` in `public/js/a11y-menu.js` and the read-aloud paragraph
-  under "The accessibility menu".
+  `ownReadAloud` in `public/js/a11y-menu.js` and the read-aloud
+  paragraph under "The accessibility menu".
   Run it in Firefox by hand with
   `node scripts/test-a11y-interaction.mjs --firefox`.
 - **A Firefox test in which Enter or Space "does nothing":** print

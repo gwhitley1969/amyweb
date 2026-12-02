@@ -19169,16 +19169,25 @@ the site's text. The terms gain one clause, which only says aloud what
 
 **Not chosen.** Talking to Amy before recording anything.
 
-**Left open, for Amy.** None of these is decided, and no page text
-changed:
-- whether the staff card stays on her booking page;
-- whether "one clinician, every appointment" is still how the site
-  should read;
-- whether the EXO|E and DE|RIVE sections need the kind of line the
-  laser page took on 2026-10-02 (that wording belongs to the laser
-  page alone; using it anywhere else is the operator's call);
-- the empty "explore services" card, which is hers to raise with the
-  vendor.
+**Asked, and answered the same day.** Four things were put to the
+operator as open for Amy: whether the staff card stays on her booking
+page; whether "one clinician, every appointment" is still how the site
+should read; whether the EXO|E and DE|RIVE sections need a line about
+who performs them, as the laser page took on 2026-10-02; and the empty
+"explore services" card. His answer: "We aren't to name any other
+people servicing. The other site for Mobile Aesthetics does that but
+that is out of our scope."
+- needlegirlie.com names nobody else who performs a service, and gains
+  no wording about anyone else. No line about who performs them is
+  added to the EXO|E or DE|RIVE sections.
+- What the practice's own pages show is outside this project: the
+  booking page's staff card and its empty card, and the practice
+  site's list of providers. The booking page is screened, as the
+  exception requires, and nothing more is done about it.
+- The "one clinician, every appointment" lines stay as they were left
+  on 2026-10-02. He did not name those lines; this is how his answer
+  is read here.
+- Nothing on this entry is left open.
 
 **Consequences.**
 - No page, link or label changed, and no approval flag moves.

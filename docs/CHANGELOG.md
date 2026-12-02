@@ -42,9 +42,10 @@ change lives in `docs/DECISIONS.md`; design specs live in
   was six.
 - This was flagged, and the operator kept the links as they are. The
   site's own text still names nobody else.
-- Open, for Amy: whether that staff page stays on her booking page,
-  and whether "one clinician, every appointment" is still how the home
-  page and /about should read.
+- The operator's rule, restated the same day: this site names nobody
+  else who performs a service, and gains no wording about anyone else.
+  What the practice's own booking page and site show is outside this
+  project.
 - DECISIONS 2026-12-02.
 
 ### 2026-12-01 — Accessibility, part 2: the accessibility menu

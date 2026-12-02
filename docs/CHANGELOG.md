@@ -29,6 +29,33 @@ change lives in `docs/DECISIONS.md`; design specs live in
 
 ## After the relaunch (`phase-c`, then released into `main`)
 
+### 2026-12-01 — Accessibility, part 1: a statement page, a pause button on the home film, and stronger checks
+
+- New page: /accessibility, linked from every page's footer. It says
+  how the site is built for accessibility, lists what is still missing
+  (the films have no audio description; booking opens on another
+  company's pages), and gives the phone number to call when something
+  does not work or the information is needed another way. It does not
+  claim that the site conforms to a standard.
+- The home page's film has a pause button. It appears when the film
+  starts, at the lower corner of the photo on phones and near the top
+  of the screen on wider screens, where it stays for as long as the
+  hero does. A film a visitor has paused stays paused. Until now this
+  was the one film on the site with no pause control.
+- On the ad landing pages on phones, a control reached with the
+  keyboard no longer comes to rest under the Book and Call bar.
+- The checks every change has to pass are stronger: the rule checker
+  now applies the touch-target rule and reads ten pages at a phone's
+  size, and a new test uses the pages with a keyboard at two sizes,
+  checks every built page at 320px, and tries the film's button.
+- Nothing else on any page changed.
+- Open, and said on the new page: descriptions of the films for people
+  who cannot see them (the operator's decision: not in this change),
+  and a person's own pass with a screen reader, for which RUNBOOK now
+  has a checklist.
+- Part 2 is the accessibility menu in the corner of every page.
+- DECISIONS 2026-12-01.
+
 ### 2026-11-11 — Regenerative treatments: PRP under the eyes, PRP full face and neck, and DE|RIVE's price line
 
 - /services/regenerative has two more "What Amy offers" cards, between

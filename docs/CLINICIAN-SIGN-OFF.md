@@ -588,6 +588,39 @@ points at one it has no visitors.
   operator's look at the PR #267 preview (2026-10-12); the four are hers
   to look at on their PR preview, or on the standing demo after the merge.
 
+## Also for Amy's review (not flag-gated): /accessibility — the accessibility statement
+
+New 2026-12-01, on its PR preview first (DECISIONS same date). It is not
+treatment content, so no flag blocks the pipeline, but it makes promises
+in her name, so it does not merge until she has read it. It is linked
+from the foot of every page. She confirms:
+
+- **The phone promise, exactly as it reads.** "If any part of this
+  website is hard to use, or you need its information in another form,
+  call 704-579-7108. Say which page you were on and what happened. You
+  will get the information another way, and the problem will be looked
+  into." Whoever answers that number has to know these calls can come,
+  give the caller what the page would have given them (a price, a
+  service, how to book), and pass the problem on to the operator.
+- **A description of any film, by phone.** The page says the films have
+  no audio description and that a caller can ask for a description of
+  any film. That is a commitment to describe, in a sentence or two, what
+  a film shows.
+- **Booking by phone.** The page says that someone who cannot use the
+  booking pages can call to book an appointment. Those pages belong to
+  the booking company, and its first screen cannot be worked from a
+  keyboard today (the 2026-12-01 audit), so this route matters.
+- **What the page does not say.** It does not say the site conforms to
+  a standard, because the films have no audio description. It says the
+  site is designed and tested against one, and lists what is missing.
+- **The pause button on the home page's film** (the same PR): a small
+  square button on her photo, lower corner on phones, upper corner on
+  wider screens. It changes how the home page looks, so it is also a
+  line for the presentation-approval record above.
+
+Part 2 adds a paragraph to this page about the accessibility menu and
+one item to /privacy; she sees those on that PR's preview.
+
 ## Operator: flipping the flags (your own hands only)
 
 After Amy approves, on a fresh branch off `phase-c`, run — for **each

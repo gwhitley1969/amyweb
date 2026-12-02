@@ -85,7 +85,8 @@ Ordinary work never goes straight into `main`.
    `lint:voice`, since 2026-09-27 `lint:practice-link`, and since
    2026-10-12 `check:search-index` — about 20 seconds together), deploys
    a **preview environment**, and only then runs the slow gates (pa11y,
-   Lighthouse, and since 2026-10-12 `test:search`).
+   Lighthouse, since 2026-10-12 `test:search`, and since 2026-12-01
+   `test:a11y-interaction`, which walks the pages with a keyboard).
    Previews are **public and noindexed** — no password (DECISIONS
    2026-07-21) — so the URL can go straight to Amy, but only **once the
    `Deploy preview to Azure Static Web Apps` step has finished**: sent
@@ -599,6 +600,18 @@ element in `src/components/ConceptHome.astro`:
 | `data-rate` | `1` | playback rate |
 | `data-ranges` and its companions `data-xfade`, `data-still`, `data-plays` | absent | the 2026-09-04 trim machinery — windows of a longer film joined by freeze-frame dissolves, with a rest on the portrait. Still in `home-motion.js`, unused; setting `data-ranges` brings it back |
 
+**The pause button (2026-12-01; DECISIONS same date).** The hero carries
+a pause button for the film (WCAG 2.2.2). It ships with the `hidden`
+attribute and `home-motion.js` shows it when the film first plays, or
+when the browser refuses autoplay; then it reads "Play the film" and
+its press starts the film. Under 900px it sits at the photo's lower
+corner. From 900px it is pinned 1rem below the top of the screen for as
+long as the hero is on it, which is why the hero's overflow is `clip`
+there and not `hidden`: do not change that back without moving the
+button. A film the visitor paused stays paused (`userPaused` in the
+script); anything new that starts the film has to check that flag.
+`npm run test:a11y-interaction` covers all of it.
+
 **Remaking the hero film.** Working files and the render scripts are in
 `C:\Amy\hero-film\` (outside the repo): `render-move.cjs` turns a
 still into a moving clip (flat, or two-layer with a cutout matte),
@@ -748,7 +761,8 @@ when a consumer exists.
 ## Telling the search engines the site exists (Search Console, Bing, the Business Profile)
 
 Context: DECISIONS 2026-10-12. The pages are built for search and the
-sitemap is live (`/sitemap-index.xml`, 21 URLs), but nothing outside
+sitemap is live (`/sitemap-index.xml`; 21 URLs then, 22 since
+/accessibility joined it on 2026-12-01), but nothing outside
 the repo has been told the site is back: no Search Console property,
 no sitemap submission, no Bing property, and no Business Profile that
 points at needlegirlie.com. Every step below is a human's act inside
@@ -1026,6 +1040,46 @@ prove it: decode the committed SVG AND a screenshot of the built page
 with the URL, the probe, and both decode results. A QR that scans to
 the wrong place fails silently — the decode proof is the gate.
 
+## The manual screen-reader pass (about 20 minutes)
+
+Added 2026-12-01 (DECISIONS same date). The gates cover what a program
+can check: rules (pa11y), and the keyboard (`test:a11y-interaction`).
+Nobody has yet listened to the site. BUILD_SPEC §16 keeps a box open for
+that, and this is the list for it. Do it on the preview before a release
+that changes a page's structure, and on the live site after.
+
+On an iPhone: Settings → Accessibility → VoiceOver → on (triple-click the
+side button toggles it once that shortcut is set). Swipe right moves to
+the next item, double-tap presses it, and the rotor (two fingers,
+twisted) set to Headings lets a swipe down jump from heading to heading.
+
+1. **Home.** The first item is "Skip to content"; pressing it lands in
+   the page's main part. The header's links are read with their names,
+   and the menu button says whether it is open. The hero's heading is
+   read once. The film's button is read as "Pause the film" (or "Play
+   the film") and pressing it changes what it says.
+2. **Home, by headings.** The rotor's heading list reads like an outline
+   of the page: one level-1 heading, then the sections in order.
+3. **The carousel.** Its buttons are read as Play or Pause, Sound, and
+   Captions, each with its state; the films are announced by their
+   labels, not as "video".
+4. **One treatment page.** The breadcrumb, the heading, the cards with
+   their prices, and the FAQ: each question says whether it is open, and
+   opening one reads the answer.
+5. **A film on that page.** Its controls are reachable and named.
+6. **The booking links.** Each is read as a link with its own name and
+   says that it opens in a new tab. (The booking pages themselves belong
+   to another company and are not part of this pass.)
+7. **The footer.** The phone number is a link; the legal links are read
+   by name, /accessibility among them.
+8. **/accessibility.** Read it through once by swiping: nothing is
+   skipped, and the phone number is a link.
+
+Write down anything that is read wrongly, read twice, or not read at
+all, with the page and the item. A finding is a bug like any other: its
+own PR into `phase-c`. When a pass comes back clean, tick BUILD_SPEC
+§16's box with the date and the device.
+
 ## Rollback
 
 Never force-push or rewrite `main`. Revert instead:
@@ -1112,8 +1166,18 @@ immutable and never need purging.
 Assets served from `public/` at stable paths — the favicons
 (`/favicon.ico`, `/icons/apple-touch-icon.png`), captions, the scripts — are
 edge-cached like any static file AND, for the favicons, cached by browsers
-far longer than the edge. Replace them under a NEW filename with a normal
-PR, never in place (the film rule above); if an in-place replacement is
+far longer than the edge. Replace a favicon, a caption file or a vendor
+file under a NEW filename with a normal PR, never in place (the film rule
+above). **The site's own scripts in `public/js/` are the exception, and
+always were in practice** (corrected 2026-12-01, DECISIONS same date: ten
+commits to `home-motion.js`, five each to the carousel's and the band
+film's scripts): they are edited in place, because the page that loads
+them names them by path. The rule that makes that safe is the one each of
+those scripts already follows: for five minutes after a release a visitor
+can hold the old page with the new script, or the new page with the old
+script, so a script must do nothing when the markup it expects is not
+there, and a page must work when its script is one release behind. If an
+in-place replacement of anything else is
 ever unavoidable, purge its path with `--content-paths '/favicon.ico'` and
 expect visitors' tabs to show the old icon until their browser cache turns
 over. The 2026-09-15 favicon set shipped on new paths (the placeholder
@@ -1165,6 +1229,25 @@ Secrets/variables are documented in `OPERATOR-SETUP.md` (all configured
 
 ## Troubleshooting
 
+- **`test:a11y-interaction` fails:** read its last lines; each failure
+  names the page, the check and the control. "Hidden behind" means a
+  control took focus under a pinned bar: whatever pins the bar has to
+  set `--ng-bottom-bar` (see `StickyActions.astro`). "No focus
+  indicator" means a rule removed an outline without putting one back.
+  "Out of view … while the film is on screen" means the hero button no
+  longer follows the hero: check that the hero's overflow is still
+  `clip` from 900px. "A request left the test server" means a page now
+  loads something from another host. The test opens no film (it swaps
+  play, pause and load in the page), so a film can never be the cause.
+  Run it in Firefox by hand with
+  `node scripts/test-a11y-interaction.mjs --firefox`.
+- **A Firefox test in which Enter or Space "does nothing":** print
+  `document.hasFocus()`. In headless Firefox, tabbing past a page's last
+  control hands focus to the browser's toolbar; the page then has no
+  focus, key events still arrive, and native buttons stop answering
+  Enter and Space. It reads as a code defect and is the test (found
+  2026-12-01). Never tab past the last stop on a page a later step
+  still needs.
 - **A run fails after about 15 minutes with "The job was not acquired
   by Runner of type hosted even after multiple attempts":** GitHub had
   no machine for the job. No step ran, so nothing was built, deployed

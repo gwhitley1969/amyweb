@@ -18554,3 +18554,188 @@ the operator the same afternoon ("Amy OK'd it").
   beforehand against a scratch copy of the file in a throwaway repo.
   The commit changes that one line and keeps the file's LF endings;
   `check:approvals` passes with 12 treatment files.
+
+## 2026-12-01 — accessibility, part 1: a statement page, a pause button on the hero film, focus kept clear of the phone bar, and a gate that uses the pages (operator-approved plan, after the flags)
+
+**Context.** Amy forwarded a peer practice's site with an accessibility
+widget in its corner, and word that an injector had been sued for not
+having one. The operator asked first whether needlegirlie.com was
+covered, then for a plan to add the widget and to go past the standard,
+not just meet it. The audit that answered the first question
+(2026-12-01; scripts and dated results in `C:\Amy\a11y-audit`, outside
+the repo) ran the live site through axe on 36 pages in three passes,
+measured contrast by pixel where axe cannot, walked the pages with the
+keyboard and checked reflow at 320px. It found no rule failure and six
+real gaps. This entry closes the gaps that are the site's own and need
+no widget. The widget is part 2: its own PR and its own entry.
+
+**What the audit found open.**
+1. No accessibility statement, and no way named to report a barrier.
+   *Closed here.*
+2. The home hero film loops with no pause control, under reduced motion
+   too. WCAG 2.2.2 is Level A. *Closed here.* This is also a record
+   repair: the 2026-09-03 films exception (CLAUDE.md constraint 6) rests
+   on "they are content with a pause control". The carousel and the
+   treatment films had one. The hero film, adopted the next day, never
+   did, and no record said so.
+3. On the ad landing pages under 768px the Book and Call bar fully hid
+   the focused control (WCAG 2.4.11): 3 stops on /go/wrinkle-relaxers
+   and 4 on /go/skincare. The site had no scroll padding anywhere.
+   *Closed here.*
+4. The gate read each page once, at 1280px, and pa11y's axe tags stop at
+   WCAG 2.1, so the one automated WCAG 2.2 rule never ran. *Closed here.*
+5. The films have captions but no audio description. *Open:* the
+   operator decided on 2026-12-01 that written film descriptions are not
+   in this change. Each will need its own decision, because most film
+   exceptions say nothing from the film is restated in site text.
+6. BUILD_SPEC §16's manual keyboard and screen-reader pass. *Open:* the
+   checklist for it is now in RUNBOOK; the pass is the operator's.
+
+Two findings are not the site's to fix and went to Amy as they are: the
+booking page's location chooser cannot be worked from the keyboard, and
+the practice site's home page had 51 axe failures.
+
+**Flagged before the build, once each.**
+- *Not in the signed SOW.* A new page is a divergence, as site search
+  was. No change to the Azure run-rate.
+- *The page speaks for Amy.* It says that a barrier reported by phone
+  will be looked into, that the information will be given another way,
+  and that a description of any film can be had by phone. Her OK is
+  needed before this PR merges (CLINICIAN-SIGN-OFF, the not flag-gated
+  section for the page). It joins the legal pages awaiting counsel.
+- *No conformance claim.* The page says "designed and tested against
+  WCAG 2.2, Level AA" and lists what is still missing. Audio
+  description is a Level AA item, so "conforms" would be false.
+- *Scripts are edited in place.* RUNBOOK ("Manual cache purge") and
+  ARCHITECTURE §4.3 said a script is replaced under a new file name.
+  Practice was the opposite: ten commits to `home-motion.js`, five each
+  to the carousel's and the band film's scripts, each written to work
+  with a page up to five minutes old. Both passages now say what is
+  done, and why a script and its page are safe five minutes apart.
+- *The hero's overflow rule changes* from hidden to clip from 900px
+  (see the button, below). The home page's look is Amy's to approve;
+  the operator logs the presentation entry when she has seen the
+  preview.
+
+**Decisions.**
+1. **/accessibility**, on the legal-page template, linked from every
+   footer. It says how the site is built, lists its known limits, and
+   gives the phone number for a barrier or for the information in
+   another form. Its wording was checked against the repo before it was
+   written down: all 20 caption files belong to films with sound; the
+   gate lists every built page; the skip link reads "Skip to content".
+   It names no vendor.
+2. **A pause button on the hero film.** It ships hidden and appears when
+   the film first plays, or when the browser refuses autoplay; it reads
+   "Pause the film" or "Play the film", whichever a press will do; a
+   film the visitor paused stays paused through the scroll observer and
+   the first-gesture retry.
+   - *Where it sits.* Under 900px, at the photo's lower corner, the last
+     part of the photo to leave the screen. From 900px it is pinned 1rem
+     below the top of the screen for as long as any of the hero is on
+     it. The first draft put it at the photo's upper corner and left it
+     there; a reviewer pointed out, and measurement confirmed, that it
+     was out of sight after 250px of scroll with 93% of the photo still
+     showing. Pinning it needs the hero not to be a scroll container,
+     so its overflow goes from hidden to clip there. Measured at 900,
+     1024, 1280, 1440 and 1920 wide: hero and copy boxes, page width and
+     page height identical before and after. A browser without `clip`
+     keeps `hidden` and a button that scrolls with the page.
+   - *Its own icons.* The carousel's icon rules are scoped to the
+     carousel; the same two shapes are drawn here under this
+     component's own class names.
+   - *A phone that refuses autoplay.* The film's first-gesture retry
+     listens for any touch or key press. A press on the button would
+     have started the film in the retry and paused it in the button's
+     own handler: one tap, nothing seen. The retry now leaves a gesture
+     on the button to the button.
+   - *When it appears.* The plan said "when the film attaches". Built,
+     it appears a moment later, on the film's first play event or on a
+     refused autoplay, so that it never shows the wrong word while the
+     film is still loading.
+3. **Focus is never left under the phone bar.** The page's scroll
+   padding at the foot is `--ng-bottom-bar` plus 1rem; the bar's
+   component sets the variable to its own allowance (5.25rem plus the
+   safe area) under 768px. Any later component that pins something to
+   the foot of the screen sets the same variable.
+4. **The gate uses the pages.**
+   - pa11y runs axe's `target-size` rule (WCAG 2.5.8). BUILD_SPEC §12
+     has required 24 by 24 since the spec was written; nothing enforced
+     it. It also reads ten pages at 390 by 844.
+   - `npm run test:a11y-interaction`, in `verify:slow`: under the
+     headers production sends, it walks 11 pages with the keyboard at
+     two sizes (skip link, a focus indicator on every stop, no stop left
+     under a pinned bar, forwards and backwards), checks all 39 built
+     pages for sideways scroll at 320px, and puts the hero button
+     through its paces, axe included, once the button exists (pa11y
+     scans at load, five seconds before it does).
+   - It opens no film. Every film file is served from the media host,
+     so a test that let them load would leave the test server and lean
+     on the network. A stand-in replaces play, pause and load in the
+     page before any script runs and keeps a log of who was asked to
+     play or pause.
+
+**Measured.**
+- The new rule against the live pages, before anything was changed: 36
+  pages at 1280 by 1024, 10 at 390 by 844 and 5 at 768 by 1024, no
+  error, with a control (two 12px buttons 2px apart: 0 errors with the
+  old config, 2 with the rule) proving it fires.
+- The new gate: green on the build; with the two fixes taken out, red
+  in exactly the places expected (two stops left under the bar on each
+  landing page tested, the button out of view at three scroll positions
+  at 1280), green again with them back. Its `--self-test` proves the
+  other checks fire on fixture pages served from memory.
+- The reflow check compares the page's width with the width the test
+  set, never with the window's own: a phone browser answers content
+  that is too wide by zooming the layout out, the window's width grows
+  with it, and the difference reads as zero. The self-test caught this
+  in the check's first form.
+- The built stylesheet gained five rules, all of them written here: the
+  button's four and the `html` scroll padding. Nothing came in from a
+  script or a record (the stylesheet's two files were byte-identical
+  before and after the records were written).
+- Lighthouse on the finished build (medians of three): the home page
+  carries 74,231 B of script against its 81,920 (73,549 before; the
+  button's code is the 682 B), a 9,987 B stylesheet against 16,384, a
+  total of 345,040 B against 358,400, and no layout shift (0.0000), so
+  the hero's overflow change moved nothing in a real run either.
+  /accessibility: no script, 5,365 B of page, 1.00 in all four
+  categories. Part 2 has about 13 KB of total weight to spend on the
+  home page.
+- `npm run verify` end to end: green, 644 seconds on the operator's
+  machine (pa11y 50 of 50).
+
+**Rejected.**
+- Waiting for the widget to supply the pause. Its "Stop Animations"
+  switch writes invalid CSS and stops nothing (part 2 repairs it), and
+  a control the visitor has to find in a menu is not the mechanism
+  2.2.2 asks for.
+- A button pinned to the screen's corner at every scroll position. It
+  would sit on the header at the top of the page, and a second floating
+  control arrives with the widget.
+- "Conforms to WCAG 2.2 AA" on the page. Not true while the films have
+  no audio description.
+- Tabbing to the end of every page in one browser tab and carrying on.
+  In headless Firefox, tabbing past the last control hands focus to the
+  browser's toolbar; the page then reports it has no focus, and Enter
+  and Space stop activating buttons. It reads as a code defect and is
+  the test. Each check opens its own tab.
+
+**Consequences.**
+- pa11y's list goes from 39 entries to 50, Lighthouse's from 10 pages to
+  11, and `verify:slow` gains a fourth step.
+- The sitemap grows from 21 addresses to 22; the search index holds 22
+  pages. Neither needed an edit: both take the page by rule.
+- The page's effective date is the day this part goes live; the
+  operator names it, and the PR's last commit sets it.
+- Part 2 adds a section to this page (the menu) and one item to
+  /privacy, and both pages take a new date then.
+
+**Records.** CLAUDE.md (constraint 6's exception and the fourth
+sanctioned consumer both gain the hero-pause sentence; a key command);
+BUILD_SPEC §6, §12, §14, §16; RUNBOOK (the gate list, the hero film, the
+in-place rule, a screen-reader checklist, the sitemap count);
+ARCHITECTURE (§4.3, §11); CLINICIAN-SIGN-OFF (the page's section);
+README; HOME-CONCEPT; REDESIGN; CHANGELOG; the headers of
+`home-motion.js`, `ConceptHome.astro` and `StickyActions.astro`; the
+preview workflow's header.

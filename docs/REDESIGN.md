@@ -283,8 +283,19 @@ pink."** Seven gaps, each a test every design decision must move:
   nothing in this repository reaches them.
 - Carried from launch: counsel review of legal pages (/privacy and
   /terms changed again on 2026-10-05: the booking vendor's name and a
-  per-page effective date, still without counsel), manual
-  keyboard/screen-reader a11y pass (laser pricing landed 2026-08-21).
+  per-page effective date, still without counsel; /accessibility joined
+  them on 2026-12-01 and makes promises in Amy's name), manual
+  keyboard/screen-reader a11y pass (laser pricing landed 2026-08-21;
+  since 2026-12-01 the keyboard half is a gate and the screen-reader
+  half has a checklist in RUNBOOK, still to be done by a person).
+- **Descriptions of the films for people who cannot see them**
+  (2026-12-01, the accessibility audit): the films have captions and
+  no audio description, which WCAG 2.2 asks for at Level AA. The
+  operator's decision that day: not in this change. /accessibility says
+  so and offers a description by phone. A written description beside a
+  film needs its own decision, film by film, because most of the film
+  exceptions in CLAUDE.md say nothing from the film is restated in
+  site text.
   (Plausible: decided and PREPPED 2026-08-17 — ships dark; the flip
   is a relaunch-day config edit, RUNBOOK "Turning on analytics".)
 - **Review tags are OPEN on a side branch** (2026-08-22): every page

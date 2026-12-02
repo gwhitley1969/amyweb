@@ -1333,8 +1333,13 @@ action.
   so the link ships under CLAUDE.md constraint 2's tenth scoped
   exception — that one address, never a link to a single service or to
   the provider step, and screened again when its content is known to
-  have changed. No service-level deep links (`{{VAGARO_SERVICE_LINKS}}`
-  retired with Vagaro).
+  have changed. Screened again 2026-12-02 (DECISIONS same date; the
+  links stay as they are): the page opens on a choice of two
+  locations, Amy is still offered on every service at both, the three
+  other people are on eight services at Harrisburg, and a staff page
+  one click from the landing shows them by name; that page is never
+  linked either. No service-level deep links
+  (`{{VAGARO_SERVICE_LINKS}}` retired with Vagaro).
 - **Products → Skinbetter storefront:** connect.skinbetter.com/MobileAesthetics
   (resolved `{{SKINBETTER_URL}}` — the practice storefront carrying her
   businessPartner id, verified in-browser 2026-07-23). New tab, tracked

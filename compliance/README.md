@@ -257,6 +257,15 @@ carry, nobody named in the site's text. No gate reads the booking
 page, so a change there is only ever seen by a person; it is screened
 again when its content is known to have changed.
 
+That happened once, on 2026-12-02. A live-site audit had noticed a
+second location on the page, so it was screened again: it now opens on
+a choice of two locations; Harrisburg lists 27 services with Amy on
+all of them and the three other people on eight; Ballantyne lists 8,
+Amy only; and a staff page one click from the landing shows Amy and
+the three by name and title. It was flagged, and the operator kept the
+links as they are (DECISIONS same date). The site's own text was not
+changed by it, and it still names nobody.
+
 **QR codes are both blindness classes at once** (first instance: the
 storefront QR on /services/skincare, 2026-08-25): the encoded URL is
 pixels no linter reads, AND it is an outbound destination in

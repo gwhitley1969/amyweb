@@ -34,8 +34,12 @@ export const siteConfig = {
     // OPERATOR DECISION scoped in CLAUDE.md constraint 2 (the tenth
     // exception): this address only, never a link to one service or to
     // the provider step. Screen the page again when its content is
-    // known to have changed. It answers 403 to non-browser clients, as
-    // Vagaro did, so reachability is checked in a browser.
+    // known to have changed. Screened again 2026-12-02 (DECISIONS same
+    // date; the operator kept the links as they are): two locations
+    // now, the three other people on eight services, and a staff page
+    // that shows them by name, which is never linked either. It
+    // answers 403 to non-browser clients, as Vagaro did, so
+    // reachability is checked in a browser.
     url: 'https://mobileaesthetics.myaestheticrecord.com/online-booking',
   },
   // {{SKINBETTER_URL}} resolved by operator 2026-07-23 (DECISIONS same

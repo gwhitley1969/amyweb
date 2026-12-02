@@ -18992,3 +18992,32 @@ CLINICIAN-SIGN-OFF; README; HOME-CONCEPT; REDESIGN; CHANGELOG; the
 headers of the film scripts, `motion-flag.js`, `VideoCarousel.astro`,
 `TreatmentVideo.astro`, `ConceptHome.astro`, `LandingLayout.astro`,
 `privacy.astro`.
+
+**Addendum, 2026-12-02 — the stacked draft and its preview, Amy's OK, the release day, and what stays open.**
+- *The PR was opened stacked.* At the operator's word, draft PR #312
+  was opened on top of part 1's branch on 2026-12-02, so that the menu
+  had a preview before part 1 merged. Its pipeline was green (run
+  46877588443, 13 minutes 49 seconds). The preview was checked before
+  the link went out: sixteen addresses answered 200 on six passes in a
+  row; the menu's six files were byte for byte the committed ones; and
+  in headless Chrome, at 1280 wide on the home page and at phone size
+  on a landing page, the menu opened, switched, saved, carried to the
+  next page and closed with no console error, no security-policy
+  violation and no failed request.
+- *Amy's OK.* On the operator's statement of 2026-12-02 (his words are
+  in part 1's addendum: "Amy read and OK'd all of it"), Amy read
+  everything on that preview and OK'd it: the corner button, the menu
+  and its own wording, the menu section of /accessibility and the new
+  item on /privacy. CLINICIAN-SIGN-OFF carries the entry and a second
+  row in the presentation-approval record. No approval flag moves.
+- *The release day.* December 2, 2026, together with part 1 ("Both live
+  today"). Both pages print that date: /accessibility through part 1's
+  commit, /privacy through this PR's.
+- *Still open, by the operator's word.* His screen-reader pass has not
+  been done ("Not yet"), so Safari, an iPhone and a real screen reader
+  remain untested by anyone, and the release goes ahead on that
+  footing. If the menu misbehaves there, RUNBOOK's switch takes it off
+  the site in one release, and the corner control is then gone with it.
+
+**Records.** CHANGELOG; CLINICIAN-SIGN-OFF (part 2's paragraph, the
+presentation-approval record).

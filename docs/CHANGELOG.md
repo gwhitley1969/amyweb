@@ -54,8 +54,13 @@ change lives in `docs/DECISIONS.md`; design specs live in
 - The menu's own wording is the widget's (six profiles named for
   conditions). It ships as written, at the operator's direction.
 - One switch turns all of it off.
-- Not yet tried on Safari or with a real screen reader.
-- DECISIONS 2026-12-01, part 2.
+- Amy read the menu, its wording, the new paragraph on /accessibility
+  and the new item on /privacy on the pull request's preview and OK'd
+  all of it, as the operator relayed on 2026-12-02. Both pages carry
+  that day's date, December 2, 2026.
+- Not yet tried on Safari or with a real screen reader: released
+  without that pass, at the operator's word.
+- DECISIONS 2026-12-01, part 2, and its addendum of 2026-12-02.
 
 ### 2026-12-01 — Accessibility, part 1: a statement page, a pause button on the home film, and stronger checks
 

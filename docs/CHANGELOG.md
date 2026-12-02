@@ -29,6 +29,51 @@ change lives in `docs/DECISIONS.md`; design specs live in
 
 ## After the relaunch (`phase-c`, then released into `main`)
 
+### 2026-12-02 — Accessibility menu: its read-aloud tool no longer stops the page from working
+
+- A defect in the menu released that morning, found by the operator on
+  his iPhone that evening.
+- With the menu's "Screen Reader" switch on (or its "Blind Profile",
+  which includes it), the blue corner button no longer opened the menu,
+  and no link was followed: every press was read aloud instead. It
+  stayed that way on every page, because the choice is saved, so the
+  tool could not be switched off again. The other 25 settings were not
+  affected.
+- Now, while that tool is on, text that is pressed is still read aloud,
+  and links, buttons, FAQ questions and the corner button work as they
+  always do.
+- The checks every change has to pass now press the corner button again
+  after every single setting, and use the page with that tool on.
+- Nothing a visitor sees in the menu changed, and none of its wording.
+- The widget also piled up copies of that tool every time another
+  setting was pressed, and never removed the older ones. The operator's
+  iPhone test of a first repair showed it (links still dead after a
+  second setting). The tool can now exist only once, and switching it
+  off leaves nothing behind.
+- On an iPhone the tool speaks only while the phone's ringer is on.
+  That is the phone, not the site, and it was why the tool first seemed
+  not to speak at all on the operator's iPhone.
+- DECISIONS 2026-12-02, the read-aloud entry.
+
+### 2026-12-02 — The booking page was screened again; the links stay as they are
+
+- Nothing on the site changed.
+- The page every Book link opens belongs to another company, and no
+  check of this site can read it, so a person looks at it when it is
+  known to have changed. It had: it now opens on a choice of two
+  locations (Harrisburg and Ballantyne), lists more services, and has
+  a staff page that shows Amy and three other people by name.
+- Amy is still offered on every service at both locations. The three
+  other people are offered on eight services at Harrisburg, where it
+  was six.
+- This was flagged, and the operator kept the links as they are. The
+  site's own text still names nobody else.
+- The operator's rule, restated the same day: this site names nobody
+  else who performs a service, and gains no wording about anyone else.
+  What the practice's own booking page and site show is outside this
+  project.
+- DECISIONS 2026-12-02.
+
 ### 2026-12-01 — Accessibility, part 2: the accessibility menu
 
 - Every page has a blue round button in its lower-left corner (a small
@@ -60,7 +105,10 @@ change lives in `docs/DECISIONS.md`; design specs live in
   that day's date, December 2, 2026.
 - Not yet tried on Safari or with a real screen reader: released
   without that pass, at the operator's word.
-- DECISIONS 2026-12-01, part 2, and its addendum of 2026-12-02.
+- Live since 2026-12-02, 13:16 UTC (8:16 a.m. in Harrisburg), together
+  with part 1. The live site was audited again that morning: no
+  failure on any measure.
+- DECISIONS 2026-12-01, part 2, and its addenda of 2026-12-02.
 
 ### 2026-12-01 — Accessibility, part 1: a statement page, a pause button on the home film, and stronger checks
 
@@ -93,7 +141,8 @@ change lives in `docs/DECISIONS.md`; design specs live in
   release.
 - Released without the person's own screen-reader pass, at the
   operator's word. It stays open.
-- DECISIONS 2026-12-01 and its addendum of 2026-12-02.
+- Live since 2026-12-02, 13:16 UTC, together with part 2.
+- DECISIONS 2026-12-01 and its addenda of 2026-12-02.
 
 ### 2026-11-11 — Regenerative treatments: PRP under the eyes, PRP full face and neck, and DE|RIVE's price line
 

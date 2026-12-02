@@ -236,10 +236,16 @@ have changed.
 2026-10-05 decision every booking link opens the Aesthetic Record page
 in `siteConfig.booking.url`, under constraint 2's tenth scoped
 exception: its provider step offers three other people by name on six
-laser and device services. No gate reads that page. Screen it again
-when its content is known to have changed (new staff, new services),
+laser and device services (eight services since the 2026-12-02
+screening, when a staff page that shows them by name had also
+appeared). No gate reads that page. Screen it again when its content
+is known to have changed (new staff, new services, a new location),
 and take anything beyond that one address to the operator first. It
-answers 403 to `curl`, so look at it in a browser.
+answers 403 to `curl`, so look at it in a browser. Since 2026-12-02 it
+opens on a choice of two locations: choose each in turn, and read the
+service list, who is offered for each service, and the staff page.
+Enter nothing and choose no time. The DECISIONS entry of that date
+holds the counts to compare against.
 
 **The place is "the medspa".** Since 2026-09-30, at Amy's direction,
 copy calls the place where she works the medspa: one word, never
@@ -1055,7 +1061,7 @@ outside its own code.
 |---|---|
 | `src/components/AccessibilityLauncher.astro` | the corner control; in the HTML it is a link to /accessibility |
 | `public/js/a11y-loader.js` | on every page: makes the link a button; loads the rest on a press, or by itself for a visitor with a saved choice |
-| `public/js/a11y-menu.js` | loaded on demand: loads the widget and repairs it (keyboard, names, state, focus, language, the stop-animations flag) |
+| `public/js/a11y-menu.js` | loaded on demand: loads the widget and repairs it (keyboard, names, state, focus, language, the stop-animations flag, read aloud) |
 | `public/js/vendor/sienna/` | the widget, its font and both licence texts; **never edited by hand** |
 | `scripts/vendor-sienna.mjs` | builds that folder and checks it (`npm run check:vendor`) |
 | `siteConfig.accessibilityMenu.enabled` | the off switch |
@@ -1098,6 +1104,35 @@ film scripts (`home-motion.js`, `video-carousel.js`, `band-film.js`,
 and `test:a11y-interaction` checks the four players that exist. One of
 the widget's profiles is named for seizures; the name is kept only
 because that test passes.
+
+**"Screen Reader" is the widget's read-aloud tool**, and one profile
+switches it on as well. While it is on, text that is pressed is spoken.
+As its maker wrote it, it also cancelled every press on the page, the
+corner button's included, so on the day the menu shipped a visitor who
+switched it on could follow no link and could not open the menu to
+switch it off (DECISIONS 2026-12-02, the read-aloud entry). Since that
+day `a11y-menu.js` keeps the widget's listener to itself, hands it only
+the presses that are not on a link, a button, a form control, an FAQ
+question or the corner button, and holds one copy of it where the
+widget would pile up a new one at every press in the menu.
+`test:a11y-interaction` presses the corner button again after every
+single setting, and uses a page with the tool on. **Any new
+tool or widget version is held to the same rule: nothing in the menu
+may leave the corner button unable to open it.** An iPhone speaks
+nothing from a web page while its ringer is off. That was the cause
+when the operator's iPhone stayed silent on 2026-12-02, so it is the
+first thing to ask a visitor who says the tool does not speak.
+
+**If a visitor says the pages or the blue button stopped answering:**
+ask whether they changed something in the accessibility menu. Their
+choice is kept in their browser, so it follows them from page to page.
+Opening the menu and pressing its reset button clears it. If the menu
+itself will not open, deleting this website's saved data in the
+browser's settings clears it too (on an iPhone: Settings, then Apps on
+newer versions, Safari, Advanced, Website Data), and a private tab
+starts clean. Then treat it
+as a defect: run `node scripts/test-a11y-interaction.mjs
+--only="menu: the corner control"` against a fresh build.
 
 **If the menu does not open on the live site:** the button then leads
 to /accessibility after ten seconds, or at once if a file fails to
@@ -1144,7 +1179,11 @@ twisted) set to Headings lets a swipe down jump from heading to heading.
    Pressing it moves VoiceOver into the menu, which is announced as a
    dialog with its title. Each switch says whether it is on. Close
    returns to the button. With the menu open, nothing of the page
-   behind it can be reached.
+   behind it can be reached. Then switch "Screen Reader" on in the
+   menu, close it, and check three things: the corner control opens the
+   menu again, a link is followed, and a paragraph that is tapped is
+   read aloud (turn the phone's ring switch on first). Switch it off
+   again before going on.
 9. **/accessibility.** Read it through once by swiping: nothing is
    skipped, and the phone number is a link.
 
@@ -1312,6 +1351,10 @@ Secrets/variables are documented in `OPERATOR-SETUP.md` (all configured
   `clip` from 900px. "A request left the test server" means a page now
   loads something from another host. The test opens no film (it swaps
   play, pause and load in the page), so a film can never be the cause.
+  "The corner control no longer opens the menu" with a setting's name
+  means one of the widget's tools is catching that press: see
+  `ownReadAloud` in `public/js/a11y-menu.js` and the read-aloud
+  paragraph under "The accessibility menu".
   Run it in Firefox by hand with
   `node scripts/test-a11y-interaction.mjs --firefox`.
 - **A Firefox test in which Enter or Space "does nothing":** print

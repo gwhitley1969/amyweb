@@ -18763,6 +18763,10 @@ preview workflow's header.
 **Records.** CHANGELOG; CLINICIAN-SIGN-OFF (the page's section, the
 presentation-approval record).
 
+**Addendum, 2026-12-02 — the shipped record.** Part 1 went live with
+part 2 at 13:16 UTC on 2026-12-02. The record of that release, both
+parts together, is the last addendum of the next entry.
+
 ## 2026-12-01 — accessibility, part 2: the accessibility menu (a third party's widget, vendored, repaired from outside, on every page) (operator decisions after the flags)
 
 **Context.** Part 1 (the entry above) closed the site's own gaps. This
@@ -19021,3 +19025,329 @@ headers of the film scripts, `motion-flag.js`, `VideoCarousel.astro`,
 
 **Records.** CHANGELOG; CLINICIAN-SIGN-OFF (part 2's paragraph, the
 presentation-approval record).
+
+**Addendum, 2026-12-02 — the shipped record, both parts.** Both parts
+went live at 13:16 UTC (8:16 a.m. in Harrisburg), 55 minutes after the
+operator's "we have to go ahead".
+- **Before the merges.** The full local verify ran on each part that
+  morning and ended `verify exit: 0` both times.
+- **PR #311 into `phase-c` (part 1):**
+  - It merged at 12:40 UTC as `39e61ed`, a tree identical to its dated
+    and recorded head (`38f0803`), without waiting for that head's
+    pipeline, by the faster routine. The pipeline (run 46883177421)
+    then finished green.
+- **PR #312 into `phase-c` (part 2):**
+  - It had been opened as a draft on top of part 1's branch. Once #311
+    had merged, its base became `phase-c`, and GitHub showed one
+    conflict, in this file, where both parts had added an entry. Both
+    entries were kept, and the branch took `phase-c` as merged
+    (`602e188`).
+  - It merged at 12:54 UTC as `e1b5d54`, a tree identical to that
+    head.
+  - That head's own run (46885791838) passed every gate. Its last
+    step, the preview deploy, failed with "Failure during content
+    distribution": the pull request had merged 42 seconds after the
+    run began, and its environment was already being removed. Nothing
+    is wrong with the change. This is what merging without waiting
+    looks like in the run list.
+- **Release PR #313** (`phase-c` into `main`), on the operator's choice
+  "Both live today":
+  - It merged at 12:55 UTC as `ce3a62e`, a tree identical to
+    `phase-c`'s, before its own pipeline finished. That pipeline (run
+    46885959177) then finished green.
+  - Production run 46886018411: verify with the approval check
+    12:55–13:08 UTC, deploy and Front Door purge 13:08–13:16 UTC.
+- **Checked on the live site** (13:17–13:23 UTC):
+  - The launch probe, which gained /accessibility and the menu's
+    markers that morning, converged: 22 routes, six clean passes in a
+    row.
+  - The menu test and the pause-button test passed against production
+    in headless Chrome, at 1280 wide and at phone size.
+  - axe on 37 pages in three passes each: 0 violations.
+- **Afterwards:**
+  - `phase-c` was fast-forwarded to `main` (`ce3a62e`).
+  - Preview environments 312 and 313 had been re-created by deploys
+    still running at the merges. Both were deleted by name
+    (`--environment-name`), and the list is production, 97 and 149.
+  - **Standing previews:** #97 was refreshed by `merge-tree`
+    (`f724bd9`) with no conflict. #149 had one, in
+    `src/lib/siteConfig.ts`, where its review switch and the menu's
+    switch sit side by side; both were kept (`2d15fe2`). Both runs
+    finished green.
+- **The audit, repeated on the live site** (15:04–15:17 UTC, at the
+  operator's word, "Yes, run both"; read-only):
+  - Keyboard walk, nine pages at desktop and phone size: the skip link
+    first and working, an indicator on every stop, no trap, nothing
+    fully covered. The four controls the phone bar covered on
+    /go/wrinkle-relaxers on 2026-12-01 are covered no longer.
+  - Tab reaches the home film's pause button at the eleventh stop, at
+    both sizes.
+  - Twelve walks past the bottom bars, the phone menu, the carousel's
+    three buttons, text spacing on nine page views, and search by
+    keyboard: all as they should be.
+  - Contrast over the gradient: 36 pages, 891 samples, the lowest
+    4.88:1 against the 4.5 needed, none below.
+  - Two readings are as they were on 2026-12-01 and are not failures:
+    one corner sample of the home page's "Call" link lies under another
+    layer, and one stop is off screen on the home page's backward walk
+    at desktop size.
+  - The results are in `C:\Amy\a11y-audit\results-2026-12-02`, outside
+    the repo, with both local verify logs.
+- **Still open:**
+  - The operator's screen-reader pass (RUNBOOK's checklist). Safari, an
+    iPhone and a real screen reader remain untested by anyone.
+  - Counsel's read of /accessibility, with the other legal pages.
+  - Whoever answers the phone at the medspa knowing what the page
+    promises callers.
+  - Film descriptions, set aside by the operator's decision.
+  - The booking page's own keyboard barrier and the practice site's
+    failures, which are not this site's to fix (the audit of
+    2026-12-01).
+
+## 2026-12-02 — The booking page, screened again: two locations, more services, a staff page; the links stay as they are (operator decision after the flag)
+
+**Context.** Constraint 2's tenth exception lets every booking link
+open the practice's Aesthetic Record page, and says the page is
+screened again when its content is known to have changed. The
+live-site audit of 2026-12-01 noticed a second location on it. On
+2026-12-02, after the accessibility release, the operator asked what a
+re-screen would do to production ("I want to be careful, not to break
+anything"), was told it reads a page that is not this site's and
+changes nothing, and said "Yes, run both" (the re-screen and the rest
+of the live audit).
+
+**How it was screened.** In a browser, as a visitor: a location was
+chosen, three of the menu's cards were opened, and the page's own
+public lists were read. Nothing was typed, no time was chosen, no
+account was used and nothing was booked.
+
+**What the page shows now** (against the record of 2026-10-05):
+- *The first screen* is a choice of two locations, Harrisburg and
+  Ballantyne, where it used to be the service menu. Ballantyne is
+  marked as open two to three mornings a week.
+- *Then a menu of five cards:* book an appointment, explore services,
+  memberships, gift cards, and the staff.
+- *Harrisburg:* 27 services in 11 categories (22 in 10 before). Amy is
+  offered on all 27.
+- *The other people.* Three, under the same three titles as before
+  (one Licensed Aesthetician, two Licensed Estheticians), two of them
+  among the five providers the 2026-08-15 screening of the practice
+  site recorded. They are offered on eight services where it was six:
+  the six laser and device services, and now EXO|E facials and DE|RIVE
+  scalp care as well.
+- *Ballantyne:* 8 services in 5 categories, Amy only.
+- *A staff page, new.* One click from where every booking link lands,
+  it shows four cards: Amy and the three, each with a name, a title, a
+  short text and a button that selects that person. Amy's card opens
+  with the home page's own line about one clinician and every
+  appointment.
+- *The "explore services" card* opens an empty list ("No categories
+  available"). Booking itself works. That is the vendor's side.
+- The memberships and gift-card cards were not opened.
+
+**What was flagged, once.**
+- The exception's record describes a page that no longer exists: it
+  says 22 services and six.
+- The exposure is higher than the one accepted on 2026-10-05. The
+  three were then met only at the provider step of six services. Now a
+  page that names them is one click from the landing, and they are
+  offered on two more services.
+- /services/skin-rejuvenation and /services/regenerative describe
+  EXO|E and DE|RIVE as Amy's and say nothing of anyone else. The laser
+  page stood there before its two lines were reworded on 2026-10-02.
+- The home page and /about still say one clinician, every appointment.
+  Those lines were left as they are by decision on 2026-10-02. The
+  booking page now contradicts them more visibly, and on Amy's own
+  card.
+
+**Decision (the operator, 2026-12-02: "Yes, keep and record").** The
+booking links stay exactly as they are, and this screening is recorded.
+The exception's terms are still met: one address, the labels the links
+already carry, nobody named and nobody said to be bookable anywhere in
+the site's text. The terms gain one clause, which only says aloud what
+"that one address" already meant: the staff page is never linked.
+
+**Not chosen.** Talking to Amy before recording anything.
+
+**Asked, and answered the same day.** Four things were put to the
+operator as open for Amy: whether the staff card stays on her booking
+page; whether "one clinician, every appointment" is still how the site
+should read; whether the EXO|E and DE|RIVE sections need a line about
+who performs them, as the laser page took on 2026-10-02; and the empty
+"explore services" card. His answer: "We aren't to name any other
+people servicing. The other site for Mobile Aesthetics does that but
+that is out of our scope."
+- needlegirlie.com names nobody else who performs a service, and gains
+  no wording about anyone else. No line about who performs them is
+  added to the EXO|E or DE|RIVE sections.
+- What the practice's own pages show is outside this project: the
+  booking page's staff card and its empty card, and the practice
+  site's list of providers. The booking page is screened, as the
+  exception requires, and nothing more is done about it.
+- The "one clinician, every appointment" lines stay as they were left
+  on 2026-10-02. He did not name those lines; this is how his answer
+  is read here.
+- Nothing on this entry is left open.
+
+**Consequences.**
+- No page, link or label changed, and no approval flag moves.
+- The next screening compares against the counts above.
+- The page still cannot be read by any gate, by `curl` or by headless
+  Chrome. A change there is seen only when a person looks.
+- A link that offers only Amy, if the vendor can supply one, would
+  still replace this one.
+
+**Records.** CLAUDE.md (the tenth exception's screening sentence, and
+"or to the staff page" in its terms); BUILD_SPEC §9; compliance/README;
+RUNBOOK (how to screen it now); the comment on `siteConfig.booking`;
+CHANGELOG.
+
+## 2026-12-02 — accessibility menu: with its read-aloud tool on, the corner button, links and buttons stopped answering; repaired from outside (found by the operator on his iPhone the day it shipped; operator decision)
+
+**Context.** The menu went live at 13:16 UTC on 2026-12-02 (the entry
+of 2026-12-01, part 2). That evening the operator tried it on his
+iPhone and wrote: "The voice over does not work on iOS / iPhones", and
+then: "if I tap the Accessibility blue icon and adjust some settings,
+then go back to the website then if I tap the blue icon again it does
+not respond with the menu. Nothing comes back up."
+
+**What was found, on the live site.** In headless Chrome, at desktop
+size and at phone size with touch, read-only:
+- With the widget's "Screen Reader" switch on, or its "Blind Profile",
+  which includes that switch, and the menu closed: the corner button no
+  longer opens the menu, by tap, by mouse or by the Enter key. It stays
+  so on every page and after a reload, because the choice is saved in
+  the browser.
+- In the same state no link is followed. Each press is read aloud
+  instead.
+- All 27 profiles, switches and the text-size control were tried one at
+  a time. Those two leave the button dead; after the other 25 it opens
+  the menu as before.
+
+**Cause.**
+- *The widget's design.* Its read-aloud tool keeps one click listener
+  on the document, ahead of everything else, that speaks what was
+  pressed and cancels the press. It spares its own launcher and its own
+  menu, and nothing else. On any site that uses it, a press is read and
+  not followed while the tool is on.
+- *This site's defect.* The site shows its own corner button and keeps
+  the widget's launcher out of sight (so that the page works with no
+  script and downloads nothing until the button is pressed). The tool
+  does not know that button, so it cancelled its presses too, and the
+  menu could not be opened to switch the tool off. Taking that one
+  listener off on a test visit made the button work again, which is the
+  proof.
+- *A second defect in the widget, found on the way.* Every press on
+  any setting makes the widget apply all its settings again, and with
+  the tool on that adds one more copy of the same listener. It only
+  ever removes the newest. So after "Blind Profile" and one more switch
+  there are two, after another three, and the older ones go on
+  cancelling presses even after the tool is switched off.
+- *Why the gate missed it.* It switched every setting on and checked
+  the menu's state, but it pressed the corner button a second time only
+  once, with nothing switched on. The deliberate breaks made for part 2
+  did not include this one.
+
+**Decision (the operator, 2026-12-02).** Asked "Build the fix, with
+links and buttons still working while Screen Reader is on?", with
+"Button only" as the other answer: "Yes, build it".
+
+**The first repair, and what the operator's iPhone showed.** The first
+version left the widget's listener on the page and took it off for the
+length of one press whenever that press was on something a visitor
+operates. It passed the gate and the preview in Chrome. On the
+operator's iPhone the corner button answered again, but links still did
+nothing, and nothing was spoken. The links were the second defect
+above: his sequence had more than one press in the menu, the first
+repair lifted only the newest copy, and the older ones cancelled the
+press. Reproduced in Chrome as "Blind Profile, then one more switch":
+link dead, corner button dead again.
+
+**The repair as it stands** (`public/js/a11y-menu.js`; the vendored
+file is not touched, and `check:vendor` is as it was):
+- The widget's listener never reaches the page. The widget names it in
+  a global of its own just before adding it to the document; that add
+  is caught, and the function is kept in this file, the newest
+  replacing the one before. The widget's own remove clears it. There
+  can be no older copies.
+- One listener of the site's own, on the window, gives a press to that
+  function only when the press is not on something a visitor operates
+  (a link, a button, a form control, an FAQ question, a film's
+  controls, anything else that takes keyboard focus). Those presses do
+  what they always did.
+- A press on anything else is still read aloud, by the widget's own
+  function, unchanged.
+- Switching the tool off leaves nothing behind, which the stock widget
+  does not manage once a second setting has been pressed.
+
+**The gate** (`test:a11y-interaction`, two new steps):
+- Every profile and switch, one at a time: on, close the menu, press
+  the corner button, and the menu has to open.
+- With the tool on, **and another switch pressed on and off after it**:
+  a heading that is pressed is read; the phone menu's button opens the
+  phone menu; an FAQ question opens; text is still read after those; a
+  link is followed; on the next page the saved choice switches the tool
+  on by itself and the corner button opens the menu, by press and by
+  Enter; switched off again, nothing is read and no press is cancelled.
+- Both steps were watched failing on the unrepaired build. The second,
+  with its extra presses, was then watched failing against the first
+  repair (the button, the question and the link), and passing against
+  this one.
+- The built copy was broken four ways, and each was reported:
+  everything counted as operated (nothing is read); the widget's
+  listener let through to the page again (the original failures); the
+  repair not installed (the same); the kept function not cleared when
+  the tool is switched off (still read, still cancelled).
+- Both steps pass in the installed Firefox as well, run by hand.
+
+**Measured.** The file goes from 13,767 B to 16,468 B (6,097 B
+compressed). It is loaded on demand, so no Lighthouse row sees it. The
+built stylesheets are byte for byte those of `phase-c`.
+
+**Rejected.**
+- *Button only.* The corner button would answer and nothing else: a
+  visitor who switched the tool on would still find every link dead,
+  which is what a broken site looks like.
+- *Taking the tool, and the profile that includes it, out of the menu.*
+  It changes the menu Amy read and OK'd, and nobody asked for it.
+- *Switching the whole menu off until the repair shipped.* That is a
+  release too, and the repair was about as quick.
+- *A third patch to the vendored file.* A repair from outside can be
+  read, tested and removed.
+- *Leaving the widget's listener on the page and lifting it for one
+  press.* That was the first repair. It cannot see the older copies.
+- *Wrapping the widget's handler through a property on the window.* The
+  widget deletes and re-creates that property, in one press when a
+  profile replaces a switch, and a wrapper would be lost there.
+
+**Not known, and said so.**
+- No iPhone and no Safari were available here. The operator's iPhone
+  is the only proof for iPhones, and his tries were on the first
+  repair. The reworked one has not been on an iPhone when this is
+  written.
+- **The silence on his iPhone was the phone's ringer.** He first
+  reported that the tool spoke nothing at all, not even the words the
+  widget says when it is switched on, and answered that the ring switch
+  was on. It was off. His words an hour later: "The ringer was off on
+  the iPhone and now it seems to work." With the ringer on, the tool
+  speaks on his iPhone. An iPhone whose ringer is off speaks nothing
+  from a web page, as reports on Apple's developer forum also say, and
+  nothing on a web page can change that. A test page for the phone had
+  been written to find the cause; it was not needed and was never
+  committed.
+- A visitor who switched the tool on between the release and this
+  repair is stuck until it ships. Their saved choice then stays on, the
+  corner button answers again, and they can switch it off. A stuck
+  browser is freed sooner by deleting the site's saved data.
+
+**Consequences.**
+- While the tool is on, text that is pressed is read, and links,
+  buttons and controls work and are not read.
+- Nothing a visitor sees in the menu changes, and none of its wording.
+- RUNBOOK's screen-reader pass gains this case, and its menu section
+  says what to tell a visitor whose pages stopped answering.
+
+**Records.** CLAUDE.md (one sentence beside the widget's wording
+exception); BUILD_SPEC §12; RUNBOOK (the menu's section, the pass, the
+troubleshooting entry); CHANGELOG; the headers of
+`public/js/a11y-menu.js` and `scripts/test-a11y-interaction.mjs`.

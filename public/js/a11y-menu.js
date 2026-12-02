@@ -20,6 +20,15 @@
  *  - "Page Structure" is a second dialog whose rows are mouse-only, and
  *    it scrolls to the chosen place without moving keyboard focus there.
  *  - Its own launcher and its credit line are links to another site.
+ *  - Its read-aloud tool ("Screen Reader", also part of one profile)
+ *    cancels every press on the page so that it can speak what was
+ *    pressed, sparing only its own launcher and menu. This site shows its
+ *    own launcher instead, so with the tool on that launcher, every link
+ *    and every button stopped answering, on every page, and the menu
+ *    could not be opened to switch the tool off (found on the live site,
+ *    2026-12-02; the first release of this file missed it). It also adds
+ *    a further copy of that listener at every press in the menu and
+ *    never removes the older ones.
  *
  * WHAT THIS FILE DOES ABOUT EACH is marked where it is done. The site's
  * own button (AccessibilityLauncher.astro, made a <button> by the
@@ -98,6 +107,9 @@ function boot() {
       lastTarget = this;
       return scrollIntoView.call(this, o && typeof o === 'object' && calm() ? { ...o, behavior: 'auto' } : o);
     };
+    // (c) its read-aloud listener is never put on the page; this file
+    //     keeps it and decides which presses it is given (see READ ALOUD).
+    ownReadAloud();
   }
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
@@ -122,6 +134,48 @@ function boot() {
     };
     document.head.append(s);
   });
+}
+
+/** READ ALOUD. The vendor's tool is one click listener that speaks what
+ * was pressed and cancels the press. Two things are wrong with how it
+ * puts that listener on the page:
+ *  - it cancels every press outside the vendor's own launcher and menu,
+ *    this site's launcher, links and buttons included;
+ *  - it adds a new copy every time any setting is pressed while the tool
+ *    is on, and only ever takes the newest one off, so the older copies
+ *    go on cancelling presses, even after the tool is switched off.
+ * So the listener never reaches the page. The vendor names it in a
+ * global of its own just before adding it; that add is caught here and
+ * the function kept (`reader`), the newest replacing the one before, and
+ * the vendor's own remove clears it. One listener of this file's, on
+ * window, hands a press to `reader` only when the press is not on
+ * something the visitor operates. */
+const OPERABLE = 'a[href], button, input, select, textarea, summary, label, video, audio, [role="button"], [role="link"], [tabindex]:not([tabindex="-1"])';
+let reader = null; // the vendor's read-aloud listener, while its tool is on
+function ownReadAloud() {
+  const add = document.addEventListener;
+  const remove = document.removeEventListener;
+  document.addEventListener = function (type, fn, opt) {
+    if (type === 'click' && opt === true && typeof fn === 'function' && fn === window.__asw__onClickScreenReader) {
+      reader = fn;
+      return undefined;
+    }
+    return add.apply(this, arguments);
+  };
+  document.removeEventListener = function (type, fn, opt) {
+    if (type === 'click' && opt === true && reader && fn === reader) {
+      reader = null;
+      return undefined;
+    }
+    return remove.apply(this, arguments);
+  };
+  window.addEventListener(
+    'click',
+    (e) => {
+      if (reader && e.target instanceof Element && !e.target.closest(OPERABLE)) reader(e);
+    },
+    true,
+  );
 }
 
 function afterVendor() {

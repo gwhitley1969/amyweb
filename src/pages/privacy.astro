@@ -18,15 +18,25 @@ import { siteConfig } from '../lib/siteConfig';
  * 2026-10-05 (DECISIONS same date): the booking bullet names Aesthetic
  * Record — Amy left Vagaro — and the page carries its own effective
  * date, the day that version went live.
+ *
+ * 2026-12-01 (DECISIONS same date, accessibility part 2): the
+ * accessibility menu keeps a visitor's display choices in their own
+ * browser, the first thing this site keeps on a visitor's device. The
+ * page says so in the same build that ships the menu, a build-time
+ * conditional like the analytics bullet: with the menu switched off
+ * (siteConfig.accessibilityMenu) the item and the new date both go.
+ * "This website sets no cookies" stays true: the menu's cookie
+ * fallback is removed from the vendored file.
  */
 const analyticsOn = siteConfig.analytics.enabled && siteConfig.analytics.provider === 'plausible';
+const menuOn = siteConfig.accessibilityMenu.enabled;
 ---
 
 <LegalLayout
   heading="Privacy"
   title="Privacy | Needle Girlie"
   description="How needlegirlie.com handles privacy: no cookies, no forms, no tracking, no health information collected."
-  effective="October 5, 2026"
+  effective={menuOn ? 'December 1, 2026' : 'October 5, 2026'}
 >
   <p>
     Needle Girlie respects the privacy of every visitor, and this website
@@ -36,6 +46,18 @@ const analyticsOn = siteConfig.analytics.enabled && siteConfig.analytics.provide
   <h2>What this website collects</h2>
   <ul>
     <li>This website sets no cookies.</li>
+    {
+      menuOn && (
+        <li>
+          If you use the accessibility menu, it saves your display choices
+          in this browser, on your own device, so they carry from page to
+          page. They are not sent to Needle Girlie or to anyone else, and
+          anyone else who uses the same browser will get the same choices.
+          The menu's reset button returns them to the defaults, and
+          clearing this website's data in your browser removes them.
+        </li>
+      )
+    }
     <li>It contains no forms and collects no personal information.</li>
     {
       analyticsOn ? (

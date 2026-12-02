@@ -88,7 +88,10 @@ interface Props {
    * play() the phone refuses is retried inside the person's first
    * gesture, and the muted/playsinline attributes are set before the
    * first attempt. Before that date, reduced motion meant
-   * click-to-play. Opt in only for
+   * click-to-play. Since 2026-12-01 (DECISIONS same date) "Stop
+   * animations" in the accessibility menu is the visitor's own switch
+   * over it: while it is on no film here starts by itself, a playing
+   * film is paused, and the native play control still works. Opt in only for
    * site-authored films without speech (operator direction 2026-08-21,
    * biostimulators) — never for a manufacturer film or one with
    * narration, which muted autoplay would gut. *One scoped exception

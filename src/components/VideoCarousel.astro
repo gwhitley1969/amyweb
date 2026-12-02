@@ -177,6 +177,12 @@ import teamPoster from '../assets/photos/commercial-team-poster.jpg';
  *    switch becomes a cut). Before that date nothing autoplayed under
  *    the preference, which is what an Android phone with "Remove
  *    animations" on reported as "the carousel doesn't autoplay".
+ *  - "Stop animations" in the accessibility menu (2026-12-01,
+ *    DECISIONS same date) is the visitor's own switch over all of the
+ *    above: while it is on (data-a11y-motion="off" on <html>) the films
+ *    do not start by themselves, films that are playing are paused, and
+ *    switching it back resumes them. The play button and the progress
+ *    bars always play: they are the visitor's own press.
  *  - Phones: a refused play() (iOS Low Power Mode, battery/data modes)
  *    is retried inside the person's first touch or key press — a
  *    touch-scroll's touchend counts — and the built <video> carries the

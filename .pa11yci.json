@@ -2,6 +2,7 @@
   "defaults": {
     "runners": ["axe"],
     "standard": "WCAG2AA",
+    "rules": ["target-size"],
     "timeout": 60000,
     "chromeLaunchConfig": {
       "args": [
@@ -36,6 +37,10 @@
     },
     {
       "url": "http://localhost:4325/medical-disclaimer",
+      "levelCapWhenNeedsReview": "warning"
+    },
+    {
+      "url": "http://localhost:4325/accessibility",
       "levelCapWhenNeedsReview": "warning"
     },
     {
@@ -165,6 +170,73 @@
     },
     {
       "url": "http://localhost:4325/styleguide/concept",
+      "levelCapWhenNeedsReview": "warning"
+    },
+    {
+      "url": "http://localhost:4325/?layout=phone",
+      "viewport": { "width": 390, "height": 844, "isMobile": true, "hasTouch": true, "deviceScaleFactor": 2 },
+      "levelCapWhenNeedsReview": "warning"
+    },
+    {
+      "url": "http://localhost:4325/services?layout=phone",
+      "viewport": { "width": 390, "height": 844, "isMobile": true, "hasTouch": true, "deviceScaleFactor": 2 },
+      "levelCapWhenNeedsReview": "warning"
+    },
+    {
+      "url": "http://localhost:4325/services/laser-treatments?layout=phone",
+      "viewport": { "width": 390, "height": 844, "isMobile": true, "hasTouch": true, "deviceScaleFactor": 2 },
+      "levelCapWhenNeedsReview": "warning"
+    },
+    {
+      "url": "http://localhost:4325/go/wrinkle-relaxers?layout=phone",
+      "viewport": { "width": 390, "height": 844, "isMobile": true, "hasTouch": true, "deviceScaleFactor": 2 },
+      "levelCapWhenNeedsReview": "warning"
+    },
+    {
+      "url": "http://localhost:4325/privacy?layout=phone",
+      "viewport": { "width": 390, "height": 844, "isMobile": true, "hasTouch": true, "deviceScaleFactor": 2 },
+      "levelCapWhenNeedsReview": "warning"
+    },
+    {
+      "url": "http://localhost:4325/about?layout=phone",
+      "viewport": { "width": 390, "height": 844, "isMobile": true, "hasTouch": true, "deviceScaleFactor": 2 },
+      "levelCapWhenNeedsReview": "warning"
+    },
+    {
+      "url": "http://localhost:4325/search?layout=phone",
+      "viewport": { "width": 390, "height": 844, "isMobile": true, "hasTouch": true, "deviceScaleFactor": 2 },
+      "levelCapWhenNeedsReview": "warning"
+    },
+    {
+      "url": "http://localhost:4325/tox-together?layout=phone",
+      "viewport": { "width": 390, "height": 844, "isMobile": true, "hasTouch": true, "deviceScaleFactor": 2 },
+      "levelCapWhenNeedsReview": "warning"
+    },
+    {
+      "url": "http://localhost:4325/injector-training?layout=phone",
+      "viewport": { "width": 390, "height": 844, "isMobile": true, "hasTouch": true, "deviceScaleFactor": 2 },
+      "levelCapWhenNeedsReview": "warning"
+    },
+    {
+      "url": "http://localhost:4325/visit?layout=phone",
+      "viewport": { "width": 390, "height": 844, "isMobile": true, "hasTouch": true, "deviceScaleFactor": 2 },
+      "levelCapWhenNeedsReview": "warning"
+    },
+    {
+      "url": "http://localhost:4325/?menu=open",
+      "actions": [
+        "click element [data-a11y-launcher]",
+        "wait for element .asw-menu[data-a11y-ready] to be visible"
+      ],
+      "levelCapWhenNeedsReview": "warning"
+    },
+    {
+      "url": "http://localhost:4325/go/wrinkle-relaxers?menu=open&layout=phone",
+      "viewport": { "width": 390, "height": 844, "isMobile": true, "hasTouch": true, "deviceScaleFactor": 2 },
+      "actions": [
+        "click element [data-a11y-launcher]",
+        "wait for element .asw-menu[data-a11y-ready] to be visible"
+      ],
       "levelCapWhenNeedsReview": "warning"
     }
   ]

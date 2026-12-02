@@ -157,6 +157,13 @@ Both variants set:
 - Cache headers: `/_astro/*` → `Cache-Control: public, max-age=31536000, immutable`;
   HTML → short max-age (rely on Front Door purge on deploy).
 - Custom 404 page (branded, helpful, routes to Home / Book).
+- One vendored third-party script (2026-12-01; DECISIONS same date): the
+  accessibility menu's widget, in `public/js/vendor/sienna/`, built and
+  checked by `scripts/vendor-sienna.mjs` (`npm run check:vendor`). It is
+  same-origin like every script, so the headers above are unchanged by
+  it; `src/styles/global.css` keeps that folder out of Tailwind's class
+  scan (`@source not`), because a scanned script adds rules to the
+  stylesheet.
 
 Preview builds additionally set `<meta name="robots" content="noindex, nofollow">`
 site-wide via `PUBLIC_ENV !== 'production'`.
@@ -365,6 +372,14 @@ humanist-sans split and the 2026-07-08 DM Sans body choice; DM Sans is
 retired. If small tracked-caps microcopy ever shimmers on low-DPI
 screens, the fix is weight via the variable axis (400–900), never a
 second family.)*
+*(One scoped exception, 2026-12-01, DECISIONS same date: the
+accessibility menu's dyslexia font, OpenDyslexic. No page loads it by
+itself and no site text is set in it; it is fetched and applied only
+when a visitor switches it on in the menu, and then it replaces the
+page's text face for that visitor. The menu's corner control wears the
+widget's own blue (`#0848ca`) with a white figure and ring, the
+operator's choice: not a token pair of this section, and not to be
+reused anywhere else.)*
 
 - **Display:** Playfair Display at scale, weight 500, tight tracking.
   Used with restraint: headings and the hero.
@@ -441,13 +456,14 @@ constraint 6, DECISIONS 2026-09-03), no layout shift from fonts or images.
 | `/services/iv-therapy` | IV Therapy & Vitamin Support | §7 brief | Book an appointment |
 | `/services/hormone-optimization` | Hormone Optimization (Biote) | §7 brief — FDA disclaimer required | Request a consultation |
 | `/services/skincare` | Skincare (Skinbetter Science) | Overview + storefront link-out | Shop (link-out) |
-| `/go/[slug]` | Ad landing pages (2026-10-12, operator-directed; DECISIONS same date; spec docs/superpowers/specs/2026-10-12-landing-pages-design.md and its §13 addendum of 2026-10-13 and §14 of 2026-11-05) | One page per slug enabled in `src/lib/landing.ts`, rendering the treatment entry's approved frontmatter through `LandingLayout`: place line, title, the lead (`schemaDescription ?? summary`, or the summary where a `lead` rule says so — regenerative, the constraint-3 extension of 2026-10-13), chip Book + chip Call, the home hero portrait in the arch, the Evolus plaque on wrinkle-relaxers and dermal-fillers only (the constraint-3 extension), the product cards, the flag-driven notices, DE|RIVE's award graphic on regenerative only (the `awardCard` rule, the constraint-3 scope of 2026-11-05), the visit steps, the FAQ minus page-scoped exceptions (the laser booking answer, by rule), the router card, the disclaimer, the noir close, a landing footer (address block + legal links) and a sticky Book/Call bar on phones. No deck, MDX body, film, entry photo (the one exception: that graphic, at the operator's direction after the flag), breadcrumbs, nav or badge, so page-scoped overrides stay on their pages. `noindex, nofollow` in every build (meta + `X-Robots-Tag` on `/go/*`), out of the sitemap, robots.txt untouched; zero JS. Enabled: all twelve lines — wrinkle-relaxers, dermal-fillers, biostimulators, laser-treatments, skin-rejuvenation, body-contouring, skincare, iv-therapy (2026-10-12), then regenerative, weight-loss-glp-1, peptide-therapy, hormone-optimization (2026-10-13, at Amy's request; DECISIONS same date). Google's ad rules are unchanged and Amy's to settle: PRP is not an ad destination on Google, and the other three carry the prescription-drug certification question (Amy holds no LegitScript certification). The peptide page's time-span price lines and the regenerative lead are constraint-3 extensions of 2026-10-13; the skin-rejuvenation page's EXO|E card (the stem-cell name and Amy's first sentence) is a constraint-3 scope of 2026-11-05, kept on the landing page after the flag that Google's experimental-treatment ad policy names stem-cell therapy; the regenerative page's DE|RIVE card (its name and Amy's first sentence) and award graphic are constraint-3 scopes of 2026-11-05, on a page Google does not take as an ad destination; the weight-loss page publishes no Retatrutide (card, notice and FAQ item kept off by rule at Amy's direction, the notice being mandatory wherever the product is published) | The entry's own CTA (Book / Shop / consult) + Call |
+| `/go/[slug]` | Ad landing pages (2026-10-12, operator-directed; DECISIONS same date; spec docs/superpowers/specs/2026-10-12-landing-pages-design.md and its §13 addendum of 2026-10-13 and §14 of 2026-11-05) | One page per slug enabled in `src/lib/landing.ts`, rendering the treatment entry's approved frontmatter through `LandingLayout`: place line, title, the lead (`schemaDescription ?? summary`, or the summary where a `lead` rule says so — regenerative, the constraint-3 extension of 2026-10-13), chip Book + chip Call, the home hero portrait in the arch, the Evolus plaque on wrinkle-relaxers and dermal-fillers only (the constraint-3 extension), the product cards, the flag-driven notices, DE|RIVE's award graphic on regenerative only (the `awardCard` rule, the constraint-3 scope of 2026-11-05), the visit steps, the FAQ minus page-scoped exceptions (the laser booking answer, by rule), the router card, the disclaimer, the noir close, a landing footer (address block + legal links) and a sticky Book/Call bar on phones. No deck, MDX body, film, entry photo (the one exception: that graphic, at the operator's direction after the flag), breadcrumbs, nav or badge, so page-scoped overrides stay on their pages. `noindex, nofollow` in every build (meta + `X-Robots-Tag` on `/go/*`), out of the sitemap, robots.txt untouched; no script of its own (zero JS until 2026-12-01, when the accessibility menu's loader joined every page — DECISIONS same date). Enabled: all twelve lines — wrinkle-relaxers, dermal-fillers, biostimulators, laser-treatments, skin-rejuvenation, body-contouring, skincare, iv-therapy (2026-10-12), then regenerative, weight-loss-glp-1, peptide-therapy, hormone-optimization (2026-10-13, at Amy's request; DECISIONS same date). Google's ad rules are unchanged and Amy's to settle: PRP is not an ad destination on Google, and the other three carry the prescription-drug certification question (Amy holds no LegitScript certification). The peptide page's time-span price lines and the regenerative lead are constraint-3 extensions of 2026-10-13; the skin-rejuvenation page's EXO|E card (the stem-cell name and Amy's first sentence) is a constraint-3 scope of 2026-11-05, kept on the landing page after the flag that Google's experimental-treatment ad policy names stem-cell therapy; the regenerative page's DE|RIVE card (its name and Amy's first sentence) and award graphic are constraint-3 scopes of 2026-11-05, on a page Google does not take as an ad destination; the weight-loss page publishes no Retatrutide (card, notice and FAQ item kept off by rule at Amy's direction, the notice being mandatory wherever the product is published) | The entry's own CTA (Book / Shop / consult) + Call |
 | `/about` | About / Credentials | Amy's story + credentials (facts from `{{AMY_BIO}}`); the opening section's two pictures since 2026-09-27 (operator direction; DECISIONS same date) — the lead portrait of Amy on her studio counter to the right of the text, shown whole, and her family portrait (client-requested 2026-07-23) at two-thirds of its old size under the section's last paragraph, above the Book button; on phones the lead portrait follows the opening line; factual note that she practices within a multi-provider location; the EvolusLaurel ranking plaque + the ICON film (the film and the old recognition plate moved from wrinkle-relaxers at the client's direction 2026-08-18, superseding the 2026-07-21 ranking-free placement; the plate gave way to the Laurel 2026-08-25 — the same swap dermal-fillers made 2026-08-21 — retiring the resolved `{{EVOLUS_CLAIM}}` sentence sitewide, its `allowedStrings` entry withdrawn; §8.4); the Girl Team still + "Girl Team!" keystone plate (the site's first text-over-photo) + the "Visit Mobile Aesthetics" button — the second sanctioned yourmobileaesthetics.com link (constraint-2 fourth scoped exception, direct from Amy 2026-08-25; DECISIONS same date); below the button, the Mobile Aesthetics team film in a sounded rendition (`girl-team-film-wide.mp4` since 2026-08-26 — a 16:9 center crop of the master at operator direction, replacing the portrait `girl-team-film.mp4`; the carousel team film's constraint-2 second exception widened to this placement 2026-08-25; site-authored and speech-free, so its `autoplay="inview"` is in-contract, unlike the ICON film's override; DECISIONS both dates) | Request a consultation |
 | `/injector-training` | Private Injector Training | Professional-audience page (added 2026-08-04, operator-directed; DECISIONS same date): four hands-on, one-on-one courses for licensed medical professionals, prices flyer-verbatim (three at $5,000, Radiesse $7,500; three hours each, product included); curriculum topics under the fifth `allowedStrings` authorization (§8.1); outside the treatments collection and the clinician flag gate — Amy reviews via the sign-off doc's non-gated section; "Training" nav item. Since 2026-08-25 (DECISIONS same date): the dedicated hero portrait `amy-evolysse-cart.jpg` — a second Jeuveau-banner frame, headline/indication/partial ISI legible, its own pixel override — and Amy's training reel (`training-reel`, 19.8s, music bed) under the "Four courses" heading, carried as-is under operator override (burned-in curriculum cards + a legible per-vial quantity + the on-screen practice-site URL, constraint-2 fifth exception; all on-camera releases confirmed), autoplay in-class | Call (phone/Instagram routed — neither booking nor consultation language) |
 | `/tox-together` | Tox Together | The private-party page (added 2026-09-26, operator-directed, replacing /mobile, as `/tox-to-go`, "Tox To Go"; renamed and moved 2026-09-27, the operator again — DECISIONS both dates): the operator's party document as written, under the new name — host a private Tox Party at your place and Amy brings the Tox experience to you; a $600 hostess service credit when the party meets three requirements (a minimum of 7 guests, an average service purchase of $300 per guest, the services provided during the scheduled party — "a minimum of $2,100 in services among your guests"); "Book your Tox Together party" calls Amy's phone, her number printed under it. No photo and no film (the /mobile media were offered and declined): the page is type on its surfaces — the opening on the canvas, the offer on a noir band with the credit in the accent and the requirements as numbered plates, "Gather your people" as a two-column split, the noir close. "Tox" is allowed on this page and in the home band (operator decision 2026-09-26 — the scoped exception to the 2026-07-19 shorthand rule); the name "Tox Together" reaches the page title, the meta description (and so the OG tags), the JSON-LD Service name and the nav item, and nothing else on the site says it; the competitor brand name the shorthand stands in for never appears. "Party" stays allowed (2026-09-02). Outside the treatments collection and the clinician flag gate — Amy confirms the terms via the sign-off doc's non-gated section; "Tox Together" nav item after Visit Amy | Call — "Book your Tox Together party" dials Amy (the one Book-worded button that calls; party booking is by phone, not the booking page) |
 | `/mobile` | RETIRED (2026-09-26, operator) | Was the party-and-van page (2026-09-02 → 2026-09-26; DECISIONS 2026-09-02 ×2, 2026-09-03 and 2026-09-26): "Amy comes to you." over the van interior, "How a party works" in three steps, "Bring the people you'd bring anyway." beside the viewfinder film, and a noir close — copy that stated only what her public posts established and left the terms unwritten. Replaced by the party page (`/tox-to-go` that day, `/tox-together` since 2026-09-27), which states the terms; its van-interior photo and its viewfinder film retired with it (the film's Blob object stays on the media origin, unreferenced; the seated guest's release stays on file), as did the three steps, the friends copy, the open questions for Amy and the "Mobile" nav label. Deleted before ever serving in production; its URL swapped for `/tox-to-go` in the pa11y and Lighthouse gate lists (25 and 8, unchanged; `/tox-together` there since 2026-09-27); no redirect (the /book precedent) | — |
 | `/book` | RETIRED (2026-07-21, operator) | Was the Vagaro-handoff explainer; every "Book with Amy" now opens Vagaro directly, so the page was deleted before ever serving in production | — |
 | `/visit` | Visit Amy (the SOW's "Visit Us" — the site never says "us", CLAUDE.md's voice rule) | Address (hours are NOT listed — Amy's decision 2026-08-04, `{{HOURS}}` CLOSED; no page copy may promise or imply hours), parking note, "Get directions" link-out (no map iframe) | Directions / Book |
+| `/accessibility` | Accessibility statement (2026-12-01; DECISIONS same date) | On the legal-page template, linked from every footer. How the site is built, its known limits, the phone number for a barrier or for the information in another form. No conformance claim. Its text speaks for Amy and is hers to approve (CLINICIAN-SIGN-OFF, the not flag-gated section); counsel review with the other legal pages. Carries its own effective date. Since part 2 (same date) it also describes the accessibility menu, in plain words and without the widget's profile names, while the menu is switched on | — |
 | `/privacy`, `/terms`, `/medical-disclaimer` | Legal | Provider-drafted, launch form effective 2026-08-04 (draft markers removed at operator acceptance — DECISIONS same date; counsel review post-launch). Decided 2026-10-05 (DECISIONS same date): /privacy and /terms name Aesthetic Record where they named Vagaro, and each carries its own effective date, the day that version went live; the medical disclaimer is unchanged and keeps 2026-08-04 | — |
 | `/404` | Not found | Branded, routes home/book | — |
 
@@ -1050,6 +1066,14 @@ DECISIONS 2026-10-02.)*
    to a consultation (the section's own routing sentence came off at the
    operator's direction the same evening). Exact text and scope are in
    CLAUDE.md constraint 3. Nothing else.*
+   *Scoped exception (operator decision after the compliance flag —
+   DECISIONS 2026-12-01, accessibility part 2): the accessibility
+   menu's own wording, inside the vendored widget and nowhere else.
+   Its six profiles are named for conditions and each carries a line
+   saying what the tools do for a person who has one. No linter reads
+   a script in `public/`, so no gate sees them. The exact strings, the
+   test one of them rests on, and the fixed terms are in CLAUDE.md
+   constraint 3. Site text never uses those names. Nothing else.*
 3. Efficacy/outcome promises: guarantees, specific results, numbers,
    before/after implications, "powerful results", "proven results".
    *Scoped exception (operator override — DECISIONS 2026-07-21): the
@@ -1527,6 +1551,12 @@ action.
 - **Prohibited:** GA4 by default, Meta/TikTok pixels, any retargeting or
   ad pixels, fingerprinting, session recording. Especially prohibited on
   treatment pages (health-adjacent audience).
+- **Device storage (2026-12-01, DECISIONS same date).** The
+  accessibility menu keeps a visitor's display choices in
+  `localStorage` on their own device (CLAUDE.md constraint 5, its
+  scoped exception). Analytics never reads that item, and no event
+  carries any part of it: which tools a visitor switched on is not a
+  signal this site collects.
 
 ## 12. Accessibility specification (WCAG 2.2 AA)
 
@@ -1542,12 +1572,40 @@ action.
 - `prefers-reduced-motion` disables all non-essential animation — the
   films are content, not animation, and keep autoplaying muted with
   their pause control (the 2026-09-03 scoped exception, CLAUDE.md
-  constraint 6).
+  constraint 6). Every film has one: the carousel its toggle, the
+  treatment and band films the native controls, and since 2026-12-01
+  the home hero film its own button (until then it had none: a record
+  repair, DECISIONS same date).
+- Keyboard focus is never left under a bar pinned to the foot of the
+  screen (2.4.11): the page carries a scroll padding there, and a
+  component that pins such a bar sets `--ng-bottom-bar` to its height
+  (2026-12-01; DECISIONS same date).
+- An accessibility statement at `/accessibility`, linked from every
+  footer (2026-12-01): how the site is built, its known limits, and the
+  phone number for a barrier. It states what is tested and does not
+  claim conformance.
+- The accessibility menu (2026-12-01, part 2; DECISIONS same date): a
+  corner control on every page opens a menu of display tools, a third
+  party's widget that is vendored, pinned and repaired from outside
+  (`scripts/vendor-sienna.mjs`, `public/js/a11y-menu.js`). It is an
+  extra: every requirement in this section holds without it, and the
+  site is never made to depend on it. With no script the control is a
+  link to the statement. "Stop animations" in the menu is honoured by
+  the stylesheet and by every film script.
 - Announce external links pattern (icon + visually-hidden "opens in new tab").
 - **Testing:** `npm run test:a11y` runs axe (via @axe-core/cli or pa11y-ci)
   against the built site's key templates; manual keyboard + screen-reader
   spot-check on Home, one treatment page, Book — recorded in the launch
-  checklist. Since 2026-08-17 the audit Chrome runs
+  checklist. *(Booking has opened on another company's pages since
+  2026-10-05, so the third stop of that spot-check is now the booking
+  links themselves; the checklist for the pass is in docs/RUNBOOK.md.)*
+  Since 2026-12-01 (DECISIONS same date) the axe run includes the
+  `target-size` rule, which enforces the 24×24 line above, and reads
+  ten pages at a phone's size as well; and `npm run
+  test:a11y-interaction` uses the pages instead of reading them:
+  keyboard walks at two sizes under the production headers, focus never
+  left under a pinned bar, no sideways scroll at 320px on any built
+  page, and the hero film's pause button. Since 2026-08-17 the audit Chrome runs
   `--force-prefers-reduced-motion` — contrast is judged on each
   element's settled colors, not a scroll-animation mid-state
   (DECISIONS 2026-08-17; the flake class is documented in
@@ -1559,7 +1617,8 @@ action.
 - Total JS ≤ 30 KB (target ~0); no client framework hydration. *(First
   consumer, 2026-08-14: the home carousel's static script
   (public/js/video-carousel.js; ~3KB at first, 10,460 B raw and 3,781 B
-  compressed since the 2026-09-30 Sound and captions buttons) — the
+  compressed since the 2026-09-30 Sound and captions buttons, 11,246 B
+  and 4,042 B since the 2026-12-01 stop-animations hooks) — the
   budget and the no-hydration rule
   are unchanged; DECISIONS same date. Third consumer, 2026-08-21: the
   treatment-film autoplay-in-view script, public/js/treatment-video.js,
@@ -1584,11 +1643,18 @@ action.
   (DECISIONS same date): /search alone loads public/js/site-search.js and
   public/js/site-search-text.js (2,942 B by Lighthouse, inside the house
   30KB row); Pagefind's runtime, its worker and its WebAssembly file
-  load only after the first keystroke.)*
+  load only after the first keystroke. The accessibility menu,
+  2026-12-01 (DECISIONS same date): public/js/a11y-loader.js on every
+  page (1,700 B compressed), inside every row. The bridge and the
+  vendored widget load only for a visitor who opens the menu or has a
+  saved choice, so no Lighthouse run sees them; a visitor with a saved
+  choice carries about 64KB more script on every page, by decision.)*
 - Hero image: optimized, `fetchpriority="high"`, explicit dimensions;
   everything below fold lazy.
 - Fonts: 1 family (Playfair Display — since 2026-08-15), subsetted
-  WOFF2, preloaded latin weight, swap.
+  WOFF2, preloaded latin weight, swap. *(A second file, OpenDyslexic,
+  exists for the accessibility menu since 2026-12-01; no page requests
+  it unless a visitor switches that font on, so no budget row sees it.)*
 - Lighthouse scores ≥ 95 Performance / ≥ 95 Accessibility / ≥ 95 SEO /
   ≥ 95 Best Practices on Home and one treatment page (budgets in
   `lighthouserc` config; PRs fail below budget).
@@ -1596,7 +1662,8 @@ action.
 ## 14. CI/CD (GitHub Actions)
 
 **PR workflow:** checkout → `npm ci` → `npm run verify` (build, check,
-lint:claims, test:a11y, Lighthouse budgets) → deploy preview to SWA
+lint:claims, test:a11y, Lighthouse budgets; since 2026-12-01 also
+check:vendor and test:a11y-interaction) → deploy preview to SWA
 (Azure/static-web-apps-deploy, `preview.json` SWA config, `PUBLIC_ENV=preview`)
 → comment preview URL. PR close → tear down preview environment.
 
@@ -1679,6 +1746,9 @@ operator may provision manually; if asked to write Bicep, produce:
       four categories, LCP 1749 ms, CLS 0.0062; CI medians across 7
       URLs green in the same run.)*
 - [ ] Manual a11y pass done (keyboard + screen reader spot-check).
+      *(2026-12-01: the keyboard half is now a gate,
+      `test:a11y-interaction`; the screen-reader half is still a
+      person's to do, from the checklist in docs/RUNBOOK.md.)*
       *(STANDING POST-LAUNCH ITEM — automated axe is 24/24 green;
       the human keyboard + screen-reader pass remains open.)*
 - [x] All outbound handoffs verified to **Amy's** destinations (Vagaro URL is

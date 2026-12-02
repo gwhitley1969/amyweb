@@ -993,6 +993,34 @@ silently following it. Known superseded points from earlier briefs:
      unchanged, and the phrase is not a restatement of it; no site text
      states a regulatory status for PRP; changing any of it requires the
      human operator.
+     And the wording of the accessibility menu (operator decision after
+     the compliance flag — DECISIONS 2026-12-01, accessibility part 2;
+     plain names in English only were offered and declined), carried
+     word for word inside the vendored widget
+     (`public/js/vendor/sienna/`, Sienna 2.1.0, fixed by the sha256
+     `scripts/vendor-sienna.mjs` checks): its six profile names —
+     "Seizure Safe Profile", "Blind Profile", "Visually Impaired
+     Profile", "ADHD Friendly Profile", "Cognitive & Learning Profile",
+     "Motor Impaired Profile" — their six description lines — "Stops
+     animations and reduces color saturation.", "Activates the screen
+     reader for auditory navigation.", "Enhances contrast and
+     readability for low vision.", "Reduces distractions for better
+     focus.", "Helpful tools for reading and comprehension.",
+     "Optimizes the site for keyboard-only navigation." — and the switch
+     "Dyslexia Font". They name conditions and say what a tool does for
+     a person who has one (BUILD_SPEC §8 governs every string in the
+     repo), in a file no linter reads, so a green linter never
+     authorizes them. The menu's other 52 languages ship unread by
+     anyone on this project. "Seizure Safe" is kept only together with
+     the test that the profile pauses every film on all four players
+     (`test:a11y-interaction`). With its "Screen Reader" switch on, the
+     widget speaks its maker's name aloud. Fixed terms: that file, that
+     version; those names and lines are never restated in `src/` (copy,
+     alt text, comments), meta descriptions, OG tags or JSON-LD (the
+     statement page describes the tools in plain words); they appear in
+     the test script and the records, which is where the test and the
+     decision live; another version, another widget, or naming a
+     profile in site text requires the human operator.
      Nothing else; extending any of these requires the human
      operator.*
      *Fourth scoped exception, and the only one that is not marketing
@@ -1108,6 +1136,17 @@ silently following it. Known superseded points from earlier briefs:
    ad/retargeting pixels, no third-party trackers. Cookieless analytics only
    (BUILD_SPEC §11). Video embeds use `youtube-nocookie.com`. Maps are
    link-outs, not embedded iframes.
+   *Scoped exception (operator decision after the flag — DECISIONS
+   2026-12-01, accessibility part 2): the accessibility menu keeps a
+   visitor's display choices on the visitor's own device, in
+   `localStorage` under one key (`asw-user-settings`), so that they
+   carry from page to page. It is the first thing this site keeps on a
+   device. It is never a cookie (the widget's cookie fallback is
+   removed from the vendored file, and `test:a11y-interaction` fails on
+   any cookie), it is never transmitted, and analytics never reads it.
+   /privacy says so in the same build. A saved choice can show a
+   display need to someone who shares the browser. Keeping anything
+   else on a visitor's device requires the human operator.*
 
 6. **Accessibility is a requirement, not a polish step.** WCAG 2.2 AA. Text
    contrast ≥ 4.5:1 — the brand hot pinks fail on white at body sizes; use
@@ -1119,6 +1158,14 @@ silently following it. Known superseded points from earlier briefs:
    with a pause control — the carousel's toggle and the native controls
    are WCAG 2.2.2's mechanism — not decoration; every decorative move
    (the reveals, the sign's breath, the crossfade) still stands down.
+   Record repair, 2026-12-01 (DECISIONS same date): the home hero film,
+   adopted the day after this exception, had no pause control until
+   that date; it has its own button now, shown when the film first
+   plays or autoplay is refused, and a film the visitor paused stays
+   paused. Since the same date's part 2, "Stop Animations" in the
+   accessibility menu is the visitor's own switch over this exception:
+   under it (`data-a11y-motion="off"` on `<html>`) no film starts by
+   itself, playing films are paused, and nothing animates.
    Widening this to anything that is not a film requires the human
    operator.*
 
@@ -1149,7 +1196,8 @@ silently following it. Known superseded points from earlier briefs:
   (target: mobile nav at most, CSS-first preferred). Budget: ≤ 30 KB total JS.
   First sanctioned consumer (2026-08-14, operator-directed): the home video
   carousel's static script (~3KB at first; 10,460 B raw, 3,781 B
-  compressed, since 2026-09-30) — served from `public/js/` because the CSP
+  compressed, since 2026-09-30; 11,246 B and 4,042 B since 2026-12-01,
+  with its stop-animations hooks) — served from `public/js/` because the CSP
   refuses inline scripts (DECISIONS 2026-08-14); since 2026-09-03 its films
   autoplay under prefers-reduced-motion too (operator decision — the films
   are content with a pause control; only the crossfade stands down) and a
@@ -1165,7 +1213,8 @@ silently following it. Known superseded points from earlier briefs:
   Plausible tracker (~3.6KB, `public/js/plausible.js`) — renders only
   after the operator's flip (BUILD_SPEC §11). Third
   sanctioned consumer (2026-08-21, operator-directed): the treatment-film
-  autoplay-in-view script (~3KB, `public/js/treatment-video.js`) —
+  autoplay-in-view script (~3KB, `public/js/treatment-video.js`; 4.6KB
+  raw since 2026-12-01, with its stop-animations hooks) —
   rendered only on pages whose `TreatmentVideo` players opt in with
   `autoplay="inview"` (muted, loop-in-view; DECISIONS 2026-08-21) —
   since 2026-09-03 its films autoplay under prefers-reduced-motion too
@@ -1229,11 +1278,15 @@ silently following it. Known superseded points from earlier briefs:
   portrait is a still under a slow camera drift, the turn and the smile
   gone, and her pink-scrubs portrait joins the stills — DECISIONS
   same date and its addendum), autoplaying
-  under reduced motion by the films policy.
+  under reduced motion by the films policy. Since 2026-12-01 the hero
+  film has a pause button (WCAG 2.2.2; a record repair — DECISIONS same
+  date): until then it was the one film on the site with no pause
+  control.
   Widening any of this to another page requires the human operator.
   Fifth sanctioned consumer (2026-09-25, operator-directed — DECISIONS
   same date): the home band's film player, `public/js/band-film.js`
-  (~5KB raw, ~2KB gzipped, inside the home row's 80KB), rendered only by
+  (~5KB raw, ~2KB gzipped, inside the home row's 80KB; 6.6KB and 2.5KB
+  since 2026-12-01, with its stop-animations hooks), rendered only by
   ConceptHome's band (the home page and its /styleguide/concept
   mirror). It builds the van-trip film's `<video>` on
   approach and only after a real user input, so the page's load (and
@@ -1264,9 +1317,32 @@ silently following it. Known superseded points from earlier briefs:
   restate scoped-exception text on /search). Gates: `check:search-index`
   and `test:search`. Widening it to another page requires the human
   operator.
+  Seventh sanctioned consumer (2026-12-01, operator-directed after the
+  flags — DECISIONS same date, accessibility part 2): the accessibility
+  menu. `public/js/a11y-loader.js` (3.7KB raw, 1.7KB compressed) runs
+  on EVERY page, the `/go/` landing pages included, which shipped no
+  script until then. It makes the corner link a button and, for a
+  first-time visitor, fetches nothing else. `public/js/a11y-menu.js`
+  and the self-hosted Sienna widget (2.1.0, the last MIT release; built
+  by `scripts/vendor-sienna.mjs` into `public/js/vendor/sienna/`, with
+  the OpenDyslexic font from its author's repository) load only when a
+  visitor opens the menu, or by themselves on later pages for a visitor
+  with a saved choice. No Lighthouse row changed, because Lighthouse
+  measures a first-time visitor; what it cannot see is that a visitor
+  with a saved choice carries the widget (64KB compressed) on every
+  page. The four film scripts and `public/js/motion-flag.js` obey the
+  menu's stop-animations flag. Gates: `check:vendor` and
+  `test:a11y-interaction`. Off switch:
+  `siteConfig.accessibilityMenu.enabled`. Sienna 2.2.0 and later ship a
+  proprietary licence: any other version, or any other widget, requires
+  the human operator.
   The 30KB budget stands for every page but the home URL.
 - **Self-hosted fonts** (@fontsource, WOFF2, `font-display: swap`), max 2
-  families.
+  families. *The second family, since 2026-12-01 (DECISIONS same date):
+  OpenDyslexic, for the accessibility menu's dyslexia font. It comes
+  from its author's repository, not @fontsource (the font's licence
+  reserves its name, and @fontsource ships a subset), and it is fetched
+  and applied only when a visitor switches that font on.*
 - **Images** through `astro:assets` (responsive, AVIF/WebP, lazy below fold).
 - **Deploy:** GitHub Actions → SWA (per-PR preview environments — public
   and noindexed; password protection removed at operator direction,
@@ -1303,8 +1379,15 @@ silently following it. Known superseded points from earlier briefs:
 - `npm run test:a11y` — accessibility checks against the built site
 - `npm run check:search-index` — the site-search index holds exactly the
   searchable pages and no caption text (runs in `verify:fast`)
+- `npm run check:vendor` — the vendored accessibility widget, its font
+  and both licence files are the pinned builds (self-test, then the
+  check; first in `verify:fast`)
 - `npm run test:search` — site search in headless Chrome under the
   generated SWA headers, CSP included (runs in `verify:slow`)
+- `npm run test:a11y-interaction` — the pages used, not read: keyboard
+  walks at two sizes, focus never left under a pinned bar, no sideways
+  scroll at 320px, the hero film's pause button; under the generated
+  SWA headers (self-test, then the run; in `verify:slow`)
 - `npm run verify` — everything above, in order (CI parity)
 
 ## Repo map

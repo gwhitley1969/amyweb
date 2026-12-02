@@ -29,6 +29,13 @@
 //  - One soundtrack at a time: turning sound on here mutes any other
 //    film on the page, and unmuting another film turns this one off.
 //  - A hidden tab pauses the films, so sound never plays on unseen.
+// STOP ANIMATIONS (2026-12-01, DECISIONS same date): the accessibility
+// menu sets data-a11y-motion="off" on <html>. While it is off the films
+// do not start by themselves (coming into view, a tab becoming visible,
+// the first-gesture retry); films that are playing when the switch is
+// thrown are paused, and that is not the visitor's pause, so switching
+// back resumes them. The visitor's own press (the play button, a
+// progress bar) always plays.
 // CAPTIONS: the CC button shows each film's captions track. Until the
 // person presses it, the button follows the device (a phone with
 // captions switched on shows them by itself); after, their choice holds.
@@ -52,6 +59,7 @@ if (stage) {
   // after a release one can be newer than the other: the two buttons may
   // be missing, and the films must still play.
   const press = (btn, on) => btn && btn.setAttribute('aria-pressed', String(on));
+  const motionOff = () => document.documentElement.getAttribute('data-a11y-motion') === 'off';
 
   const setCc = (on) => {
     ccOn = on;
@@ -161,7 +169,7 @@ if (stage) {
     const retry = () => {
       events.forEach((t) => document.removeEventListener(t, retry, true));
       unlockArmed = false;
-      if (inView && !userPaused && !playing) play();
+      if (inView && !userPaused && !playing && !motionOff()) play();
     };
     events.forEach((t) => document.addEventListener(t, retry, { capture: true, passive: true }));
   };
@@ -262,7 +270,13 @@ if (stage) {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       if (playing) pause();
-    } else if (inView && !userPaused && !playing) play();
+    } else if (inView && !userPaused && !playing && !motionOff()) play();
+  });
+
+  document.addEventListener('ng:motion', () => {
+    if (motionOff()) {
+      if (playing) pause();
+    } else if (inView && !userPaused && !playing && !document.hidden) play();
   });
 
   // Autoplay only once the stage is actually on screen; pause when it
@@ -274,7 +288,7 @@ if (stage) {
       for (const e of entries) {
         inView = e.isIntersecting;
         if (inView) {
-          if (!userPaused && !playing) play();
+          if (!userPaused && !playing && !motionOff()) play();
         } else if (playing) {
           pause();
         }

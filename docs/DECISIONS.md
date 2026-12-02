@@ -18740,6 +18740,29 @@ README; HOME-CONCEPT; REDESIGN; CHANGELOG; the headers of
 `home-motion.js`, `ConceptHome.astro` and `StickyActions.astro`; the
 preview workflow's header.
 
+**Addendum, 2026-12-02 — Amy's OK, the release day, and what stays open.**
+- *Amy's OK.* The operator, 2026-12-02: "The preview links have been
+  viewed and we have to go ahead." Asked what the sign-off record should
+  say about Amy and the previews, he answered "Amy read and OK'd all of
+  it". On that statement the /accessibility text, its three phone
+  promises and the hero film's pause button are approved.
+  CLINICIAN-SIGN-OFF carries the entry in the page's section and a row
+  in the presentation-approval record. No approval flag moves: no
+  treatment file is touched.
+- *The release day.* Asked how far to go, the operator chose "Both live
+  today": both parts merge into `phase-c` and are released into `main`
+  on 2026-12-02. The page's date is set to December 2, 2026 in this
+  PR, in its own commit.
+- *Still open, by the operator's word.* His own screen-reader pass has
+  not been done (his answer: "Not yet"). It was to be the only test of
+  this work in Safari, on an iPhone and with a real screen reader, and
+  he was told so when asked. The release goes ahead without it.
+  BUILD_SPEC §16's box stays open, and RUNBOOK's checklist ("The manual
+  screen-reader pass") is how it gets closed.
+
+**Records.** CHANGELOG; CLINICIAN-SIGN-OFF (the page's section, the
+presentation-approval record).
+
 ## 2026-12-01 — accessibility, part 2: the accessibility menu (a third party's widget, vendored, repaired from outside, on every page) (operator decisions after the flags)
 
 **Context.** Part 1 (the entry above) closed the site's own gaps. This

@@ -30,7 +30,9 @@ stay compliant (BUILD_SPEC §1).
 What it is not, and must not become (CLAUDE.md hard constraints 1 and 5):
 there is **no server code** — no SWA Functions, no API routes, no
 server-side rendering, no database — and there is **no data collection** —
-no cookies, no forms, no PII, no third-party trackers or pixels. The
+no cookies, no forms, no PII, no third-party trackers or pixels. (One
+thing is kept on a visitor's own device since 2026-12-01, and never
+sent: the accessibility menu's display choices, §4.8 and §5.) The
 mobile app and its AI assistant are a separate repo (`C:\Amy\app`,
 `gwhitley1969/amyapp`) in a separate subscription; nothing from it lives
 here. The one place the two touch is the edge: this repo's Front Door
@@ -115,7 +117,7 @@ SWA templates; not disallowed in `robots.txt`, which would hide the tag
 from Google) and `/search`, which has no content of its own (DECISIONS
 2026-10-12; *verified 2026-10-21*: the live sitemap lists 21 URLs and none
 under `/go/` or `/search`, and `/go/wrinkle-relaxers` answers with the
-header). Google Search Console
+header; since 2026-12-01 /accessibility makes it 22). Google Search Console
 is verified as a Domain property by a TXT record at the zone apex, and Bing
 imports from it (DECISIONS 2026-10-12); neither needs anything on a page.
 
@@ -270,9 +272,12 @@ that neither widen nor narrow the policy above).
 Step 4 is why a release purges: HTML is edge-cached for five minutes, so
 without `az afd endpoint purge --content-paths '/*'` a visitor could see the
 old page for that long. Hashed `/_astro/*` assets are immutable for a year
-and never need purging; anything served from `public/` at a stable path
-(favicons, captions, scripts) is replaced under a new filename, never in
-place (RUNBOOK "Manual cache purge").
+and never need purging; a favicon, a caption file or a vendor file served
+from `public/` at a stable path is replaced under a new filename, never in
+place. The site's own scripts in `public/js/` are edited in place (as they
+always were; the earlier wording here said otherwise and was corrected
+2026-12-01), on the condition that a script and its page each work when
+the other is one release behind (RUNBOOK "Manual cache purge").
 
 **The default endpoint hostname serves the site.** RUNBOOK "The system at
 a glance" says the `*.azurefd.net` hostname serves 404 because
@@ -468,6 +473,41 @@ preview sends no CSP and nothing else would catch a CSP break. Run-rate
 cost: none. *Verified 2026-10-21*: `/search` and `/pagefind/pagefind.js`
 answer 200 on production.
 
+### 4.8 The accessibility menu
+
+Added 2026-12-01 (DECISIONS same date, accessibility part 2). Every page
+carries a corner control and one small deferred script. Nothing else
+loads for a first-time visitor.
+
+```
+page HTML            <a href="/accessibility" data-a11y-launcher>     works with no script
+  │
+  ▼  /js/a11y-loader.js (every page, 1.7KB, deferred, first in order)
+     · saved "stop animations"?  → data-a11y-motion="off" on <html>
+     · the link becomes a button
+     · a press, or a saved choice  ─────────────────────────────┐
+                                                                ▼
+                               /js/a11y-menu.js (the bridge, on demand)
+                                 │ loads
+                                 ▼
+                 /js/vendor/sienna/sienna-accessibility-2.1.0.umd.js
+                 /js/vendor/sienna/OpenDyslexic-Regular.woff2   (only if that font is switched on)
+```
+
+Everything is same-origin: the Content-Security-Policy is unchanged
+(`script-src 'self'`, `font-src 'self'`). The widget is a third party's
+code, vendored: `scripts/vendor-sienna.mjs` accepts the upstream file
+only by its sha256, changes it in two places (its font's address, which
+pointed at another host; its cookie write), and `check:vendor` proves
+the committed file is that build. The bridge repairs the rest from
+outside. The widget makes no network call of its own.
+
+Weight: Lighthouse measures a first-time visitor and sees the loader
+only. A visitor who has saved a choice downloads the bridge and the
+widget on every page (about 64KB compressed as Lighthouse would count
+it, about 52KB as Front Door sends it), which no budget row measures.
+That is a recorded decision, not an oversight.
+
 ## 5. Data
 
 There is no database, no session, no user record and no form. What the
@@ -483,7 +523,10 @@ system holds, by where it lives:
 | GitHub secrets and variables | `AZURE_STATIC_WEB_APPS_API_TOKEN`, `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`; `FRONT_DOOR_ID`, `AZURE_RESOURCE_GROUP`, `FRONT_DOOR_PROFILE`, `FRONT_DOOR_ENDPOINT` | the operator (`docs/OPERATOR-SETUP.md`) | the only secrets anywhere; none in the repo, ever |
 
 **What is never held.** No personal data of any visitor — the site sets
-no cookie, hosts no form and runs no tracker. No health content in any
+no cookie, hosts no form and runs no tracker. (Since 2026-12-01 a
+visitor's own browser holds one `localStorage` item, the accessibility
+menu's display choices. It stays on that device: no request carries
+it, no log sees it, and nothing in this estate holds a copy.) No health content in any
 log: the only logs are Front Door's and the platforms', which see URLs and
 headers. No credential of any kind in the tree (constraint 5; BUILD_SPEC
 §14). The client's internal product cards are prohibited inputs and never
@@ -590,7 +633,10 @@ and the search-index gate keeps caption text and the excluded pages out of
 what `/search` can show; the banned list only ever grows; a green linter is a floor, not an
 authorization, and the overrides no pattern can see live in CLAUDE.md and
 DECISIONS (RUNBOOK "Everyday changes"). Pixels and the caption files are
-outside the linter and are screened per item.
+outside the linter and are screened per item. So, since 2026-12-01, is a
+third class: the text inside the vendored accessibility widget, which is
+held still by a hash rather than read by a linter (compliance/README,
+"What the linter cannot see: text inside a vendored script").
 
 **What this architecture rules out.** There is no server-side runtime
 anywhere in this repo: no PHP, no Node at request time, no SSR, no
@@ -675,6 +721,11 @@ nothing else. The knobs that exist are small and recorded:
 
 ## 10. Rejected alternatives
 
+- **The accessibility widget from its vendor's CDN** (2026-12-01), as
+  other sites load it — a third-party host in `script-src` and
+  `font-src`, an unpinned file that changes without a commit, and from
+  2.2.0 a proprietary licence. The last MIT release is vendored instead
+  and the policy is unchanged (§4.8).
 - **Any server code in this repo** — SWA Functions, API routes, SSR, a
   database — constraint 1, from the first day; the app is the separate
   phase that has them.
@@ -756,3 +807,19 @@ found for the operator to call:
 
 Also recorded: the apex TXT record set is live with two values and
 undeclared in Bicep (§5), as DECISIONS 2026-10-12 foresaw.
+
+**2026-12-01 — accessibility, part 1 (DECISIONS same date).** No change
+to the hosting, the headers or the policy. One page joined the site
+(/accessibility; the sitemap and the search index took it by rule). §4.3's
+sentence on replacing files in `public/` was corrected to say that the
+site's own scripts are edited in place. A fourth browser test joined the
+slow gates and serves the build with the generated SWA headers from
+`scripts/lib/serve-dist.mjs`, the server `test:search` first defined for
+itself.
+
+**2026-12-01 — accessibility, part 2 (DECISIONS same date).** §4.8 is new:
+the accessibility menu, a vendored third-party widget loaded on demand.
+No change to the hosting, the headers or the policy; one new
+devDependency whose built file is committed; one new fast gate
+(`check:vendor`). §1 and §5 now say that one item is kept on a visitor's
+own device. The ad landing pages carry their first script.

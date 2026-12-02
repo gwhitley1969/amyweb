@@ -24,8 +24,15 @@
 //  - An explicit user pause is respected: the observer never resumes
 //    over it. A user unmute is remembered for the next in-view start
 //    (falls back to muted if the browser refuses).
+//  - "Stop animations" in the accessibility menu (2026-12-01, DECISIONS
+//    same date) sets data-a11y-motion="off" on <html>. While it is off
+//    no film here starts by itself; one that is playing when the switch
+//    is thrown is paused, and that is not counted as the visitor's own
+//    pause, so switching back resumes it. The native play control always
+//    works: it is the visitor's own press.
 const films = [...document.querySelectorAll('video[data-autoplay="inview"]')];
 if (films.length && 'IntersectionObserver' in window) {
+  const motionOff = () => document.documentElement.getAttribute('data-a11y-motion') === 'off';
   const unlockEvents = ['touchend', 'pointerup', 'keydown'];
   let unlockArmed = false;
   const armUnlock = () => {
@@ -40,7 +47,9 @@ if (films.length && 'IntersectionObserver' in window) {
     };
     unlockEvents.forEach((t) => document.addEventListener(t, retry, { capture: true, passive: true }));
   };
+  // Every start that is the SCRIPT's goes through here, never the visitor's.
   const start = (v) => {
+    if (motionOff()) return;
     const wantSound = v.dataset.unmuted === '1';
     v.muted = !wantSound;
     if (!wantSound) v.setAttribute('muted', '');
@@ -80,4 +89,14 @@ if (films.length && 'IntersectionObserver' in window) {
     });
     io.observe(v);
   }
+  document.addEventListener('ng:motion', () => {
+    for (const v of films) {
+      if (motionOff()) {
+        if (!v.paused) {
+          v.dataset.autoPause = '1';
+          v.pause();
+        }
+      } else if (v.dataset.inView === '1' && v.dataset.userPaused !== '1' && v.paused) start(v);
+    }
+  });
 }

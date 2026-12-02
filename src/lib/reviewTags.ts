@@ -22,6 +22,7 @@ const TAGS: Record<string, string> = {
   '/terms': 'F',
   '/medical-disclaimer': 'G',
   '/tox-together': 'H',
+  '/accessibility': 'I',
 };
 
 /** Letter tag for a route, or null when the route is deliberately untagged. */

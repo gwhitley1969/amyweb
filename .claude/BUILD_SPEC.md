@@ -1596,7 +1596,10 @@ action.
   extra: every requirement in this section holds without it, and the
   site is never made to depend on it. With no script the control is a
   link to the statement. "Stop animations" in the menu is honoured by
-  the stylesheet and by every film script.
+  the stylesheet and by every film script. No tool in the menu may
+  leave the corner control, a link or a button unable to answer: the
+  widget's read-aloud tool did on the day it shipped, and has been kept
+  from it since 2026-12-02 (DECISIONS same date, the read-aloud entry).
 - Announce external links pattern (icon + visually-hidden "opens in new tab").
 - **Testing:** `npm run test:a11y` runs axe (via @axe-core/cli or pa11y-ci)
   against the built site's key templates; manual keyboard + screen-reader
@@ -1610,7 +1613,9 @@ action.
   test:a11y-interaction` uses the pages instead of reading them:
   keyboard walks at two sizes under the production headers, focus never
   left under a pinned bar, no sideways scroll at 320px on any built
-  page, and the hero film's pause button. Since 2026-08-17 the audit Chrome runs
+  page, the hero film's pause button, and the accessibility menu, where
+  since 2026-12-02 the corner control has to open the menu again after
+  every single setting. Since 2026-08-17 the audit Chrome runs
   `--force-prefers-reduced-motion` — contrast is judged on each
   element's settled colors, not a scroll-animation mid-state
   (DECISIONS 2026-08-17; the flake class is documented in

@@ -1024,7 +1024,12 @@ silently following it. Known superseded points from earlier briefs:
      anyone on this project. "Seizure Safe" is kept only together with
      the test that the profile pauses every film on all four players
      (`test:a11y-interaction`). With its "Screen Reader" switch on, the
-     widget speaks its maker's name aloud. Fixed terms: that file, that
+     widget speaks its maker's name aloud, and reads aloud whatever is
+     pressed; since 2026-12-02 (operator decision — DECISIONS same
+     date, the read-aloud entry) `public/js/a11y-menu.js` keeps that
+     tool from cancelling presses on links, buttons, controls and the
+     corner button, which as shipped that morning it did, and the same
+     gate holds it to that. Fixed terms: that file, that
      version; those names and lines are never restated in `src/` (copy,
      alt text, comments), meta descriptions, OG tags or JSON-LD (the
      statement page describes the tools in plain words); they appear in

@@ -871,6 +871,15 @@ async function checkMenuReadAloud() {
     await done();
     return out;
   }
+  // A visitor rarely stops at one setting. Every further press in the menu
+  // makes the widget apply all its settings again, and with them a second
+  // and a third copy of its read-aloud listener, which it never takes off
+  // (found from the operator's iPhone test of the first repair, 2026-12-02:
+  // after one more switch, links and the corner control were dead again).
+  await pressMenu(page, 'highlight-title');
+  await sleep(150);
+  await pressMenu(page, 'highlight-title');
+  await sleep(150);
   await page.evaluate(() => document.querySelector('.asw-menu-close').click());
   await sleep(200);
 
@@ -940,6 +949,13 @@ async function checkMenuReadAloud() {
     await pressPage(page, 'main h1');
     await sleep(300);
     if ((await said()).length !== n6) fail('switched off, a press was still read aloud');
+    // and a press is a press again: nothing of the tool is left to cancel it
+    const cancelled = await page.evaluate(() => {
+      const ev = new MouseEvent('click', { bubbles: true, cancelable: true, clientX: 5, clientY: 5 });
+      document.querySelector('main h1').dispatchEvent(ev);
+      return ev.defaultPrevented;
+    });
+    if (cancelled) fail('switched off, a press on the page was still cancelled');
   }
   out.push(...(await hygiene()));
   await done();

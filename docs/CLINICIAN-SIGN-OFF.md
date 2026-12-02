@@ -618,8 +618,23 @@ from the foot of every page. She confirms:
   wider screens. It changes how the home page looks, so it is also a
   line for the presentation-approval record above.
 
-Part 2 adds a paragraph to this page about the accessibility menu and
-one item to /privacy; she sees those on that PR's preview.
+**Part 2, on its own PR preview (same date).** She also confirms:
+
+- **The corner button**, on every page: a blue round button with a
+  white figure in the lower-left corner (a small blue tab against the
+  left edge on phones). It opens a menu of display tools. It changes
+  how every page looks, so it is a line for the presentation-approval
+  record above.
+- **The menu's own wording.** It is the widget's, not hers: six
+  "profiles" named for conditions, each with a line about what the
+  tools do. It ships as the widget wrote it, by the operator's
+  decision. She should open the menu once and read it.
+- **The new paragraph on /accessibility** ("The accessibility menu"),
+  which says what the menu is, that it is an extra, and that choices
+  are kept in the visitor's own browser and sent nowhere.
+- **The new item on /privacy**, which says the same about what is kept
+  and where, and that someone sharing the browser gets the same
+  choices.
 
 ## Operator: flipping the flags (your own hands only)
 

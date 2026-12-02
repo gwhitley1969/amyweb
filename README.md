@@ -20,6 +20,7 @@ govern every string in this repo and are enforced by CI.
 | `npm run test:a11y` | axe/WCAG checks against the built site |
 | `npm run test:perf` | Lighthouse budgets against the built site |
 | `npm run check:search-index` | site-search index gate: the indexed pages and no caption text (self-test, then scan) |
+| `npm run check:vendor` | the vendored accessibility widget, its font and both licence files are the pinned builds (self-test, then check; `node scripts/vendor-sienna.mjs --rebuild` rebuilds them) |
 | `npm run test:search` | site search in headless Chrome under the real SWA headers (`-- --firefox` for Firefox, by hand) |
 | `npm run test:a11y-interaction` | the pages used with a keyboard at two sizes, under the real SWA headers: focus, the phone bar, 320px reflow, the hero film's pause button (self-test, then the run; `node scripts/test-a11y-interaction.mjs --firefox` for Firefox, by hand) |
 | `npm run verify` | all of the above except approvals — CI parity |

@@ -18763,6 +18763,10 @@ preview workflow's header.
 **Records.** CHANGELOG; CLINICIAN-SIGN-OFF (the page's section, the
 presentation-approval record).
 
+**Addendum, 2026-12-02 — the shipped record.** Part 1 went live with
+part 2 at 13:16 UTC on 2026-12-02. The record of that release, both
+parts together, is the last addendum of the next entry.
+
 ## 2026-12-01 — accessibility, part 2: the accessibility menu (a third party's widget, vendored, repaired from outside, on every page) (operator decisions after the flags)
 
 **Context.** Part 1 (the entry above) closed the site's own gaps. This
@@ -19021,3 +19025,170 @@ headers of the film scripts, `motion-flag.js`, `VideoCarousel.astro`,
 
 **Records.** CHANGELOG; CLINICIAN-SIGN-OFF (part 2's paragraph, the
 presentation-approval record).
+
+**Addendum, 2026-12-02 — the shipped record, both parts.** Both parts
+went live at 13:16 UTC (8:16 a.m. in Harrisburg), 55 minutes after the
+operator's "we have to go ahead".
+- **Before the merges.** The full local verify ran on each part that
+  morning and ended `verify exit: 0` both times.
+- **PR #311 into `phase-c` (part 1):**
+  - It merged at 12:40 UTC as `39e61ed`, a tree identical to its dated
+    and recorded head (`38f0803`), without waiting for that head's
+    pipeline, by the faster routine. The pipeline (run 46883177421)
+    then finished green.
+- **PR #312 into `phase-c` (part 2):**
+  - It had been opened as a draft on top of part 1's branch. Once #311
+    had merged, its base became `phase-c`, and GitHub showed one
+    conflict, in this file, where both parts had added an entry. Both
+    entries were kept, and the branch took `phase-c` as merged
+    (`602e188`).
+  - It merged at 12:54 UTC as `e1b5d54`, a tree identical to that
+    head.
+  - That head's own run (46885791838) passed every gate. Its last
+    step, the preview deploy, failed with "Failure during content
+    distribution": the pull request had merged 42 seconds after the
+    run began, and its environment was already being removed. Nothing
+    is wrong with the change. This is what merging without waiting
+    looks like in the run list.
+- **Release PR #313** (`phase-c` into `main`), on the operator's choice
+  "Both live today":
+  - It merged at 12:55 UTC as `ce3a62e`, a tree identical to
+    `phase-c`'s, before its own pipeline finished. That pipeline (run
+    46885959177) then finished green.
+  - Production run 46886018411: verify with the approval check
+    12:55–13:08 UTC, deploy and Front Door purge 13:08–13:16 UTC.
+- **Checked on the live site** (13:17–13:23 UTC):
+  - The launch probe, which gained /accessibility and the menu's
+    markers that morning, converged: 22 routes, six clean passes in a
+    row.
+  - The menu test and the pause-button test passed against production
+    in headless Chrome, at 1280 wide and at phone size.
+  - axe on 37 pages in three passes each: 0 violations.
+- **Afterwards:**
+  - `phase-c` was fast-forwarded to `main` (`ce3a62e`).
+  - Preview environments 312 and 313 had been re-created by deploys
+    still running at the merges. Both were deleted by name
+    (`--environment-name`), and the list is production, 97 and 149.
+  - **Standing previews:** #97 was refreshed by `merge-tree`
+    (`f724bd9`) with no conflict. #149 had one, in
+    `src/lib/siteConfig.ts`, where its review switch and the menu's
+    switch sit side by side; both were kept (`2d15fe2`). Both runs
+    finished green.
+- **The audit, repeated on the live site** (15:04–15:17 UTC, at the
+  operator's word, "Yes, run both"; read-only):
+  - Keyboard walk, nine pages at desktop and phone size: the skip link
+    first and working, an indicator on every stop, no trap, nothing
+    fully covered. The four controls the phone bar covered on
+    /go/wrinkle-relaxers on 2026-12-01 are covered no longer.
+  - Tab reaches the home film's pause button at the eleventh stop, at
+    both sizes.
+  - Twelve walks past the bottom bars, the phone menu, the carousel's
+    three buttons, text spacing on nine page views, and search by
+    keyboard: all as they should be.
+  - Contrast over the gradient: 36 pages, 891 samples, the lowest
+    4.88:1 against the 4.5 needed, none below.
+  - Two readings are as they were on 2026-12-01 and are not failures:
+    one corner sample of the home page's "Call" link lies under another
+    layer, and one stop is off screen on the home page's backward walk
+    at desktop size.
+  - The results are in `C:\Amy\a11y-audit\results-2026-12-02`, outside
+    the repo, with both local verify logs.
+- **Still open:**
+  - The operator's screen-reader pass (RUNBOOK's checklist). Safari, an
+    iPhone and a real screen reader remain untested by anyone.
+  - Counsel's read of /accessibility, with the other legal pages.
+  - Whoever answers the phone at the medspa knowing what the page
+    promises callers.
+  - Film descriptions, set aside by the operator's decision.
+  - The booking page's own keyboard barrier and the practice site's
+    failures, which are not this site's to fix (the audit of
+    2026-12-01).
+
+## 2026-12-02 — The booking page, screened again: two locations, more services, a staff page; the links stay as they are (operator decision after the flag)
+
+**Context.** Constraint 2's tenth exception lets every booking link
+open the practice's Aesthetic Record page, and says the page is
+screened again when its content is known to have changed. The
+live-site audit of 2026-12-01 noticed a second location on it. On
+2026-12-02, after the accessibility release, the operator asked what a
+re-screen would do to production ("I want to be careful, not to break
+anything"), was told it reads a page that is not this site's and
+changes nothing, and said "Yes, run both" (the re-screen and the rest
+of the live audit).
+
+**How it was screened.** In a browser, as a visitor: a location was
+chosen, three of the menu's cards were opened, and the page's own
+public lists were read. Nothing was typed, no time was chosen, no
+account was used and nothing was booked.
+
+**What the page shows now** (against the record of 2026-10-05):
+- *The first screen* is a choice of two locations, Harrisburg and
+  Ballantyne, where it used to be the service menu. Ballantyne is
+  marked as open two to three mornings a week.
+- *Then a menu of five cards:* book an appointment, explore services,
+  memberships, gift cards, and the staff.
+- *Harrisburg:* 27 services in 11 categories (22 in 10 before). Amy is
+  offered on all 27.
+- *The other people.* Three, under the same three titles as before
+  (one Licensed Aesthetician, two Licensed Estheticians), two of them
+  among the five providers the 2026-08-15 screening of the practice
+  site recorded. They are offered on eight services where it was six:
+  the six laser and device services, and now EXO|E facials and DE|RIVE
+  scalp care as well.
+- *Ballantyne:* 8 services in 5 categories, Amy only.
+- *A staff page, new.* One click from where every booking link lands,
+  it shows four cards: Amy and the three, each with a name, a title, a
+  short text and a button that selects that person. Amy's card opens
+  with the home page's own line about one clinician and every
+  appointment.
+- *The "explore services" card* opens an empty list ("No categories
+  available"). Booking itself works. That is the vendor's side.
+- The memberships and gift-card cards were not opened.
+
+**What was flagged, once.**
+- The exception's record describes a page that no longer exists: it
+  says 22 services and six.
+- The exposure is higher than the one accepted on 2026-10-05. The
+  three were then met only at the provider step of six services. Now a
+  page that names them is one click from the landing, and they are
+  offered on two more services.
+- /services/skin-rejuvenation and /services/regenerative describe
+  EXO|E and DE|RIVE as Amy's and say nothing of anyone else. The laser
+  page stood there before its two lines were reworded on 2026-10-02.
+- The home page and /about still say one clinician, every appointment.
+  Those lines were left as they are by decision on 2026-10-02. The
+  booking page now contradicts them more visibly, and on Amy's own
+  card.
+
+**Decision (the operator, 2026-12-02: "Yes, keep and record").** The
+booking links stay exactly as they are, and this screening is recorded.
+The exception's terms are still met: one address, the labels the links
+already carry, nobody named and nobody said to be bookable anywhere in
+the site's text. The terms gain one clause, which only says aloud what
+"that one address" already meant: the staff page is never linked.
+
+**Not chosen.** Talking to Amy before recording anything.
+
+**Left open, for Amy.** None of these is decided, and no page text
+changed:
+- whether the staff card stays on her booking page;
+- whether "one clinician, every appointment" is still how the site
+  should read;
+- whether the EXO|E and DE|RIVE sections need the kind of line the
+  laser page took on 2026-10-02 (that wording belongs to the laser
+  page alone; using it anywhere else is the operator's call);
+- the empty "explore services" card, which is hers to raise with the
+  vendor.
+
+**Consequences.**
+- No page, link or label changed, and no approval flag moves.
+- The next screening compares against the counts above.
+- The page still cannot be read by any gate, by `curl` or by headless
+  Chrome. A change there is seen only when a person looks.
+- A link that offers only Amy, if the vendor can supply one, would
+  still replace this one.
+
+**Records.** CLAUDE.md (the tenth exception's screening sentence, and
+"or to the staff page" in its terms); BUILD_SPEC §9; compliance/README;
+RUNBOOK (how to screen it now); the comment on `siteConfig.booking`;
+CHANGELOG.

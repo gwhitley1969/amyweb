@@ -214,14 +214,24 @@ silently following it. Known superseded points from earlier briefs:
    Amy's own practice. Screened that day: 22 services, Amy offered on
    every one; on the six laser and device services the provider step
    also offers three other people by name, two of whom the 2026-08-15
-   screening recorded among the location's other providers. Fixed
-   terms: that one address, never a link to a single service or to the
-   provider step; the labels the booking links already carry; the
-   site's text never names the three and never says they can be
-   booked — copy, alt text, comments, meta, OG, JSON-LD. The page is
-   screened again when its content is known to have changed, and a
-   link that offers only Amy, if one is supplied, replaces this one.
-   Any other use requires the human operator.*
+   screening recorded among the location's other providers. Screened
+   again 2026-12-02, its content having changed (operator decision
+   after the flag — DECISIONS same date: the links stay as they are):
+   the page opens on a choice of two locations, Harrisburg and
+   Ballantyne; Harrisburg lists 27 services, Amy offered on every one,
+   and three other people, under the same three titles as before and
+   two of them among the providers the 2026-08-15 screening recorded,
+   on eight of them (the six laser and device services, EXO|E facials
+   and DE|RIVE scalp care); Ballantyne lists 8, Amy only; and a staff
+   page, one click from where the links land, shows Amy and the three
+   by name and title, each with a button that selects them. Fixed
+   terms: that one address, never a link to a single service, to the
+   provider step or to the staff page; the labels the booking links
+   already carry; the site's text never names the three and never
+   says they can be booked — copy, alt text, comments, meta, OG,
+   JSON-LD. The page is screened again when its content is known to
+   have changed, and a link that offers only Amy, if one is supplied,
+   replaces this one. Any other use requires the human operator.*
    *Outside these ten exceptions the other providers are still never
    named or implied in any needlegirlie.com text, and adding any
    further film or mention, or any link outside the seventh and tenth

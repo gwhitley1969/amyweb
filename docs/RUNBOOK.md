@@ -236,10 +236,16 @@ have changed.
 2026-10-05 decision every booking link opens the Aesthetic Record page
 in `siteConfig.booking.url`, under constraint 2's tenth scoped
 exception: its provider step offers three other people by name on six
-laser and device services. No gate reads that page. Screen it again
-when its content is known to have changed (new staff, new services),
+laser and device services (eight services since the 2026-12-02
+screening, when a staff page that shows them by name had also
+appeared). No gate reads that page. Screen it again when its content
+is known to have changed (new staff, new services, a new location),
 and take anything beyond that one address to the operator first. It
-answers 403 to `curl`, so look at it in a browser.
+answers 403 to `curl`, so look at it in a browser. Since 2026-12-02 it
+opens on a choice of two locations: choose each in turn, and read the
+service list, who is offered for each service, and the staff page.
+Enter nothing and choose no time. The DECISIONS entry of that date
+holds the counts to compare against.
 
 **The place is "the medspa".** Since 2026-09-30, at Amy's direction,
 copy calls the place where she works the medspa: one word, never

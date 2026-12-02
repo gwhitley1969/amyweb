@@ -29,6 +29,24 @@ change lives in `docs/DECISIONS.md`; design specs live in
 
 ## After the relaunch (`phase-c`, then released into `main`)
 
+### 2026-12-02 — The booking page was screened again; the links stay as they are
+
+- Nothing on the site changed.
+- The page every Book link opens belongs to another company, and no
+  check of this site can read it, so a person looks at it when it is
+  known to have changed. It had: it now opens on a choice of two
+  locations (Harrisburg and Ballantyne), lists more services, and has
+  a staff page that shows Amy and three other people by name.
+- Amy is still offered on every service at both locations. The three
+  other people are offered on eight services at Harrisburg, where it
+  was six.
+- This was flagged, and the operator kept the links as they are. The
+  site's own text still names nobody else.
+- Open, for Amy: whether that staff page stays on her booking page,
+  and whether "one clinician, every appointment" is still how the home
+  page and /about should read.
+- DECISIONS 2026-12-02.
+
 ### 2026-12-01 — Accessibility, part 2: the accessibility menu
 
 - Every page has a blue round button in its lower-left corner (a small
@@ -60,7 +78,10 @@ change lives in `docs/DECISIONS.md`; design specs live in
   that day's date, December 2, 2026.
 - Not yet tried on Safari or with a real screen reader: released
   without that pass, at the operator's word.
-- DECISIONS 2026-12-01, part 2, and its addendum of 2026-12-02.
+- Live since 2026-12-02, 13:16 UTC (8:16 a.m. in Harrisburg), together
+  with part 1. The live site was audited again that morning: no
+  failure on any measure.
+- DECISIONS 2026-12-01, part 2, and its addenda of 2026-12-02.
 
 ### 2026-12-01 — Accessibility, part 1: a statement page, a pause button on the home film, and stronger checks
 
@@ -93,7 +114,8 @@ change lives in `docs/DECISIONS.md`; design specs live in
   release.
 - Released without the person's own screen-reader pass, at the
   operator's word. It stays open.
-- DECISIONS 2026-12-01 and its addendum of 2026-12-02.
+- Live since 2026-12-02, 13:16 UTC, together with part 2.
+- DECISIONS 2026-12-01 and its addenda of 2026-12-02.
 
 ### 2026-11-11 — Regenerative treatments: PRP under the eyes, PRP full face and neck, and DE|RIVE's price line
 

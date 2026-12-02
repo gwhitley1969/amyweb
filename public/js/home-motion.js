@@ -19,7 +19,10 @@
  *     data-ranges, the native loop; since 2026-09-18 its loop point
  *     sits inside a white flash, so the fade-in waits 0.2s); the ranges path below — freeze-frame
  *     dissolves joining screened passages (tweak 4, 2026-09-04) — stays
- *     for a film that needs trimming. Pauses off-screen.
+ *     for a film that needs trimming. Pauses off-screen. Since
+ *     2026-12-01 the hero carries a pause button (WCAG 2.2.2): shown
+ *     when the film first plays or autoplay is refused, and a film the
+ *     visitor paused stays paused (`userPaused`).
  *  3. Leaving the hero — the copy lifts away and the film swells (scrub).
  *  4. Every section opener rises word by word as it enters.
  *  5. Decks settle in; the three doors are dealt one after another.
@@ -177,18 +180,60 @@
     let seeking = false;
     let stopped = false;
     let resting = false;
+    // The visitor's own pause (2026-12-01): set by the pause button and
+    // by nothing else. Every place below that starts the film checks it,
+    // so a film the visitor paused stays paused through the scroll
+    // observer, the gesture retry and the joins.
+    let userPaused = false;
     let v;
+    // The pause button (WCAG 2.2.2; DECISIONS 2026-12-01). It ships
+    // hidden and is shown once there is something to control: when the
+    // film first plays, or when the browser refuses autoplay (then it
+    // reads "Play the film" and its press starts the film). Its state
+    // says what a press will do. With a ranges trim the player pauses
+    // itself at every join, so there the state follows the pass, not
+    // the element.
+    const pauseBtn = q('[data-hero-pause]');
+    const showState = () => {
+      if (!pauseBtn || !v) return;
+      const idle = userPaused || (ranges.length ? stopped || !onScreen : v.paused);
+      pauseBtn.dataset.state = idle ? 'paused' : 'playing';
+      pauseBtn.setAttribute('aria-label', idle ? 'Play the film' : 'Pause the film');
+    };
+    const reveal = () => {
+      if (!pauseBtn) return;
+      pauseBtn.hidden = false;
+      showState();
+    };
     const armUnlock = () => {
+      reveal();
       if (unlockArmed) return;
       unlockArmed = true;
       const events = ['touchend', 'pointerup', 'keydown'];
-      const retry = () => {
+      const retry = (e) => {
         events.forEach((t) => document.removeEventListener(t, retry, true));
         unlockArmed = false;
-        if (v && onScreen && !stopped && !seeking && !resting && v.paused) v.play().catch(() => {});
+        // A gesture ON the pause button is the button's to answer: its
+        // own handler starts the film. Starting it here as well would
+        // make that one press start and pause it.
+        if (pauseBtn && e && pauseBtn.contains(e.target)) return;
+        if (v && onScreen && !stopped && !userPaused && !seeking && !resting && v.paused) v.play().catch(() => {});
       };
       events.forEach((t) => document.addEventListener(t, retry, { capture: true, passive: true }));
     };
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', () => {
+        if (!v) return;
+        if (pauseBtn.dataset.state === 'paused') {
+          userPaused = false;
+          if (!stopped && !seeking && !resting) v.play().catch(armUnlock);
+        } else {
+          userPaused = true;
+          v.pause();
+        }
+        showState();
+      });
+    }
     const attach = () => {
       v = document.createElement('video');
       v.className = 'nc-hero__film';
@@ -201,7 +246,8 @@
       v.setAttribute('aria-label', media.dataset.label || '');
       v.defaultPlaybackRate = v.playbackRate = rate;
       v.addEventListener('loadedmetadata', () => { v.playbackRate = rate; });
-      v.addEventListener('play', () => { v.playbackRate = rate; });
+      v.addEventListener('play', () => { v.playbackRate = rate; reveal(); });
+      v.addEventListener('pause', showState);
       const source = document.createElement('source');
       source.src = media.dataset.file;
       source.type = 'video/mp4';
@@ -266,7 +312,7 @@
               setTimeout(() => {
                 const go = () => {
                   resting = false;
-                  if (onScreen) v.play().catch(armUnlock);
+                  if (onScreen && !userPaused) v.play().catch(armUnlock);
                   gsap.to(v, { opacity: 1, duration: xfade > 0 ? 1.6 : 0, ease: 'power2.out', overwrite: 'auto', onComplete: () => { joining = false; } });
                 };
                 if (seeking) v.addEventListener('seeked', go, { once: true });
@@ -300,7 +346,7 @@
           seeking = true;
           v.currentTime = ranges[ri][0];
           const go = () => {
-            if (onScreen && !stopped) v.play().catch(armUnlock);
+            if (onScreen && !stopped && !userPaused) v.play().catch(armUnlock);
             if (frozen && xfade > 0) {
               gsap.to(c, { opacity: 0, duration: xfade, ease: 'power1.inOut', overwrite: 'auto', onComplete: () => { joining = false; } });
             } else {
@@ -334,15 +380,16 @@
         () => gsap.to(v, { opacity: 1, duration: 1.6, delay: 0.2, ease: 'power2.out', overwrite: 'auto' }),
         { once: true },
       );
-      v.addEventListener('canplay', () => { v.play().catch(armUnlock); }, { once: true });
+      v.addEventListener('canplay', () => { if (!userPaused) v.play().catch(armUnlock); }, { once: true });
       new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
             onScreen = e.isIntersecting;
             if (onScreen) {
-              if (!stopped && !seeking && !resting && v.paused) v.play().catch(armUnlock);
+              if (!stopped && !userPaused && !seeking && !resting && v.paused) v.play().catch(armUnlock);
             } else v.pause();
           }
+          showState();
         },
         { threshold: 0.1 },
       ).observe(media);

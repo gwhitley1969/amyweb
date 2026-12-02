@@ -269,6 +269,31 @@ check. Changing an encoded URL is a regenerate-plus-reverify, never a
 hand-edit of the SVG — an edited QR that still scans is worse than one
 that doesn't, because it fails silently to the wrong place.
 
+## What the linter cannot see: text inside a vendored script
+
+Added 2026-12-01 (DECISIONS same date, accessibility part 2). The linter
+reads `src/`; `lint:voice` and `lint:practice-link` read the built
+HTML. None of them reads a script in `public/`, and one script there
+now carries words a visitor reads: the accessibility menu
+(`public/js/vendor/sienna/`), a third party's widget with its own menu
+text in 53 languages.
+
+- **What is in it.** Six profiles named for conditions, each with a
+  line saying what the tools do for a person who has one, and a switch
+  named for another. Under BUILD_SPEC §8 those are the site's strings
+  like any other. They ship by the operator's decision, as a scoped
+  exception whose exact strings are in CLAUDE.md constraint 3.
+- **What holds it still.** The file is accepted only by its sha256
+  (`npm run check:vendor`), so its words cannot change without a
+  commit that changes the hash on purpose. A new version is new text:
+  read its English strings before pinning it, and note that 52 other
+  languages come with it unread.
+- **What a green gate means here.** Nothing. No pattern can see the
+  file. The authorization is the record, not the linter.
+- **The line that stays.** Site text never uses the widget's profile
+  names: not copy, not alt text, not a comment in `src/`, not meta or
+  JSON-LD. The statement page describes the tools in plain words.
+
 ## Authorizations the registry does not hold
 
 `allowedStrings` is **not** the complete list of copy that ships under an

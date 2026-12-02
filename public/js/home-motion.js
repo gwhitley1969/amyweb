@@ -19,7 +19,10 @@
  *     data-ranges, the native loop; since 2026-09-18 its loop point
  *     sits inside a white flash, so the fade-in waits 0.2s); the ranges path below — freeze-frame
  *     dissolves joining screened passages (tweak 4, 2026-09-04) — stays
- *     for a film that needs trimming. Pauses off-screen.
+ *     for a film that needs trimming. Pauses off-screen. Since
+ *     2026-12-01 the hero carries a pause button (WCAG 2.2.2): shown
+ *     when the film first plays or autoplay is refused, and a film the
+ *     visitor paused stays paused (`userPaused`).
  *  3. Leaving the hero — the copy lifts away and the film swells (scrub).
  *  4. Every section opener rises word by word as it enters.
  *  5. Decks settle in; the three doors are dealt one after another.
@@ -32,6 +35,16 @@
 (() => {
   const html = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The accessibility menu's "stop animations" (2026-12-01, accessibility
+  // part 2; DECISIONS same date). /js/a11y-loader.js runs before this file
+  // and puts data-a11y-motion="off" on <html> when the visitor has saved
+  // that choice. AT LOAD it is treated exactly like reduced motion, with
+  // one difference: the hero film does not start by itself either (the
+  // choice says stop everything; the film's own button still plays it).
+  // MID-VISIT the menu announces a change as an `ng:motion` event; the
+  // two listeners below answer it.
+  const motionOff = () => html.getAttribute('data-a11y-motion') === 'off';
+  const calm = reduced || motionOff();
   const ok = window.gsap && window.ScrollTrigger && window.SplitText;
   if (!ok) {
     html.classList.remove('motion');
@@ -43,7 +56,7 @@
   // carousel's films (operator decision 2026-09-03): muted, the joins
   // as cuts instead of dissolves (the carousel's precedent), the
   // portrait underneath.
-  if (reduced) html.classList.remove('motion');
+  if (calm) html.classList.remove('motion');
   window.__ncMotionReady = true;
   const { gsap, ScrollTrigger, SplitText } = window;
   gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -56,17 +69,22 @@
   const sign = q('.site-brand img');
 
   // ---- Lenis: weighted scroll on pointer devices; ScrollTrigger rides it.
-  if (!reduced && window.Lenis && finePointer) {
-    const lenis = new window.Lenis({ lerp: 0.09, anchors: true });
+  // (lenis and its ticker function are kept in reach so a mid-visit
+  // "stop animations" can take the weighted scroll away again.)
+  let lenis = null;
+  let lenisTick = null;
+  if (!calm && window.Lenis && finePointer) {
+    lenis = new window.Lenis({ lerp: 0.09, anchors: true });
     lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    lenisTick = (t) => lenis.raf(t * 1000);
+    gsap.ticker.add(lenisTick);
     gsap.ticker.lagSmoothing(0);
   }
 
   const NEON = 'rgba(254, 1, 154, ';
 
   // ---- 1. The neon comes on (choreography — off under reduced motion)
-  if (!reduced) {
+  if (!calm) {
   const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
   if (sign) {
@@ -165,7 +183,7 @@
       .map((r) => r.split('-').map(Number))
       .filter((r) => r.length === 2 && r[1] > r[0]);
     const plays = Math.max(0, parseInt(media.dataset.plays || '0', 10));
-    const xfade = reduced ? 0 : Math.max(0, parseFloat(media.dataset.xfade || '0.8'));
+    const xfade = calm ? 0 : Math.max(0, parseFloat(media.dataset.xfade || '0.8'));
     // data-still: seconds the film rests on Amy's PORTRAIT at the end of
     // every pass — the reel dissolves away to the still beneath it, waits,
     // and dissolves back in at the first passage (operator's fifth tweak,
@@ -177,18 +195,69 @@
     let seeking = false;
     let stopped = false;
     let resting = false;
+    // The visitor's own pause (2026-12-01): set by the pause button and
+    // by nothing else. Every place below that starts the film checks it,
+    // so a film the visitor paused stays paused through the scroll
+    // observer, the gesture retry and the joins.
+    let userPaused = false;
     let v;
+    // The pause button (WCAG 2.2.2; DECISIONS 2026-12-01). It ships
+    // hidden and is shown once there is something to control: when the
+    // film first plays, or when the browser refuses autoplay (then it
+    // reads "Play the film" and its press starts the film). Its state
+    // says what a press will do. With a ranges trim the player pauses
+    // itself at every join, so there the state follows the pass, not
+    // the element.
+    const pauseBtn = q('[data-hero-pause]');
+    const showState = () => {
+      if (!pauseBtn || !v) return;
+      const idle = userPaused || (ranges.length ? stopped || !onScreen : v.paused);
+      pauseBtn.dataset.state = idle ? 'paused' : 'playing';
+      pauseBtn.setAttribute('aria-label', idle ? 'Play the film' : 'Pause the film');
+    };
+    const reveal = () => {
+      if (!pauseBtn) return;
+      pauseBtn.hidden = false;
+      showState();
+    };
     const armUnlock = () => {
+      reveal();
       if (unlockArmed) return;
       unlockArmed = true;
       const events = ['touchend', 'pointerup', 'keydown'];
-      const retry = () => {
+      const retry = (e) => {
         events.forEach((t) => document.removeEventListener(t, retry, true));
         unlockArmed = false;
-        if (v && onScreen && !stopped && !seeking && !resting && v.paused) v.play().catch(() => {});
+        // A gesture ON the pause button is the button's to answer: its
+        // own handler starts the film. Starting it here as well would
+        // make that one press start and pause it.
+        if (pauseBtn && e && pauseBtn.contains(e.target)) return;
+        if (v && onScreen && !stopped && !userPaused && !motionOff() && !seeking && !resting && v.paused) v.play().catch(() => {});
       };
       events.forEach((t) => document.addEventListener(t, retry, { capture: true, passive: true }));
     };
+    // A mid-visit "stop animations": pause the film (its button then reads
+    // "Play the film"); switched back, start it again unless the visitor
+    // paused it themselves.
+    document.addEventListener('ng:motion', () => {
+      if (!v) return;
+      if (motionOff()) {
+        if (!v.paused) v.pause();
+      } else if (onScreen && !stopped && !userPaused && !seeking && !resting && v.paused) v.play().catch(armUnlock);
+    });
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', () => {
+        if (!v) return;
+        if (pauseBtn.dataset.state === 'paused') {
+          userPaused = false;
+          if (!stopped && !seeking && !resting) v.play().catch(armUnlock);
+        } else {
+          userPaused = true;
+          v.pause();
+        }
+        showState();
+      });
+    }
     const attach = () => {
       v = document.createElement('video');
       v.className = 'nc-hero__film';
@@ -201,7 +270,8 @@
       v.setAttribute('aria-label', media.dataset.label || '');
       v.defaultPlaybackRate = v.playbackRate = rate;
       v.addEventListener('loadedmetadata', () => { v.playbackRate = rate; });
-      v.addEventListener('play', () => { v.playbackRate = rate; });
+      v.addEventListener('play', () => { v.playbackRate = rate; reveal(); });
+      v.addEventListener('pause', showState);
       const source = document.createElement('source');
       source.src = media.dataset.file;
       source.type = 'video/mp4';
@@ -266,7 +336,7 @@
               setTimeout(() => {
                 const go = () => {
                   resting = false;
-                  if (onScreen) v.play().catch(armUnlock);
+                  if (onScreen && !userPaused && !motionOff()) v.play().catch(armUnlock);
                   gsap.to(v, { opacity: 1, duration: xfade > 0 ? 1.6 : 0, ease: 'power2.out', overwrite: 'auto', onComplete: () => { joining = false; } });
                 };
                 if (seeking) v.addEventListener('seeked', go, { once: true });
@@ -300,7 +370,7 @@
           seeking = true;
           v.currentTime = ranges[ri][0];
           const go = () => {
-            if (onScreen && !stopped) v.play().catch(armUnlock);
+            if (onScreen && !stopped && !userPaused && !motionOff()) v.play().catch(armUnlock);
             if (frozen && xfade > 0) {
               gsap.to(c, { opacity: 0, duration: xfade, ease: 'power1.inOut', overwrite: 'auto', onComplete: () => { joining = false; } });
             } else {
@@ -334,15 +404,19 @@
         () => gsap.to(v, { opacity: 1, duration: 1.6, delay: 0.2, ease: 'power2.out', overwrite: 'auto' }),
         { once: true },
       );
-      v.addEventListener('canplay', () => { v.play().catch(armUnlock); }, { once: true });
+      // With "stop animations" on, the film is ready but not started: the
+      // button appears reading "Play the film", and the visitor's own
+      // press starts it.
+      v.addEventListener('canplay', () => { if (!userPaused && !motionOff()) v.play().catch(armUnlock); else reveal(); }, { once: true });
       new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
             onScreen = e.isIntersecting;
             if (onScreen) {
-              if (!stopped && !seeking && !resting && v.paused) v.play().catch(armUnlock);
+              if (!stopped && !userPaused && !motionOff() && !seeking && !resting && v.paused) v.play().catch(armUnlock);
             } else v.pause();
           }
+          showState();
         },
         { threshold: 0.1 },
       ).observe(media);
@@ -358,10 +432,13 @@
     else addEventListener('load', later, { once: true });
   }
 
-  if (!reduced) {
+  let heroScrub = null;
+  let glow = null;
+  let glowMove = null;
+  if (!calm) {
   // ---- 3. Leaving the hero: the copy lifts away, the film swells
   if (hero && copy && media) {
-    gsap
+    heroScrub = gsap
       .timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 } })
       .to(copy, { yPercent: -16, opacity: 0.15, ease: 'none' }, 0)
       .to(media, { scale: 1.12, transformOrigin: '60% 40%', ease: 'none' }, 0);
@@ -442,26 +519,53 @@
 
   // ---- 8. The cursor light over noir
   if (finePointer) {
-    const glow = document.createElement('div');
+    glow = document.createElement('div');
     glow.className = 'nc-glow';
     glow.setAttribute('aria-hidden', 'true');
     document.body.append(glow);
     const toX = gsap.quickTo(glow, 'x', { duration: 0.5, ease: 'power3' });
     const toY = gsap.quickTo(glow, 'y', { duration: 0.5, ease: 'power3' });
     const toO = gsap.quickTo(glow, 'opacity', { duration: 0.4 });
-    addEventListener(
-      'pointermove',
-      (e) => {
-        toX(e.clientX);
-        toY(e.clientY);
-        const t = e.target;
-        toO(t && t.closest && t.closest('[data-surface="noir"]') ? 1 : 0);
-      },
-      { passive: true },
-    );
+    glowMove = (e) => {
+      toX(e.clientX);
+      toY(e.clientY);
+      const t = e.target;
+      toO(t && t.closest && t.closest('[data-surface="noir"]') ? 1 : 0);
+    };
+    addEventListener('pointermove', glowMove, { passive: true });
   }
 
   } // end of choreography 3–8
+
+  // A mid-visit "stop animations" (the accessibility menu). Every reveal
+  // still waiting on a scroll position lands at once when its turn comes
+  // (the time scale; measured: nothing is left hidden at the foot of the
+  // page), the hero stops answering the scroll and goes back to its
+  // resting state, the weighted scroll and the cursor light go. Switched
+  // back, reveals take their time again; the scrub, the weighted scroll
+  // and the light return with the next page load.
+  document.addEventListener('ng:motion', () => {
+    if (!motionOff()) {
+      gsap.globalTimeline.timeScale(1);
+      return;
+    }
+    gsap.globalTimeline.timeScale(100);
+    if (heroScrub) {
+      if (heroScrub.scrollTrigger) heroScrub.scrollTrigger.kill();
+      heroScrub.pause(0);
+      heroScrub = null;
+    }
+    if (lenis) {
+      gsap.ticker.remove(lenisTick);
+      lenis.destroy();
+      lenis = null;
+    }
+    if (glow) {
+      removeEventListener('pointermove', glowMove);
+      glow.remove();
+      glow = null;
+    }
+  });
 
   addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 })();

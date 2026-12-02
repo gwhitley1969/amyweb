@@ -82,10 +82,12 @@ Ordinary work never goes straight into `main`.
    in DECISIONS and NOT in `allowedStrings` (compliance/README
    "Authorizations the registry does not hold").
 2. Open a PR **into `phase-c`**. CI runs the fast gates (build, `check`, `lint:claims`,
-   `lint:voice`, since 2026-09-27 `lint:practice-link`, and since
-   2026-10-12 `check:search-index` — about 20 seconds together), deploys
+   `lint:voice`, since 2026-09-27 `lint:practice-link`, since
+   2026-10-12 `check:search-index`, and since 2026-12-01 `check:vendor`,
+   which runs first — about 20 seconds together), deploys
    a **preview environment**, and only then runs the slow gates (pa11y,
-   Lighthouse, and since 2026-10-12 `test:search`).
+   Lighthouse, since 2026-10-12 `test:search`, and since 2026-12-01
+   `test:a11y-interaction`, which walks the pages with a keyboard).
    Previews are **public and noindexed** — no password (DECISIONS
    2026-07-21) — so the URL can go straight to Amy, but only **once the
    `Deploy preview to Azure Static Web Apps` step has finished**: sent
@@ -599,6 +601,18 @@ element in `src/components/ConceptHome.astro`:
 | `data-rate` | `1` | playback rate |
 | `data-ranges` and its companions `data-xfade`, `data-still`, `data-plays` | absent | the 2026-09-04 trim machinery — windows of a longer film joined by freeze-frame dissolves, with a rest on the portrait. Still in `home-motion.js`, unused; setting `data-ranges` brings it back |
 
+**The pause button (2026-12-01; DECISIONS same date).** The hero carries
+a pause button for the film (WCAG 2.2.2). It ships with the `hidden`
+attribute and `home-motion.js` shows it when the film first plays, or
+when the browser refuses autoplay; then it reads "Play the film" and
+its press starts the film. Under 900px it sits at the photo's lower
+corner. From 900px it is pinned 1rem below the top of the screen for as
+long as the hero is on it, which is why the hero's overflow is `clip`
+there and not `hidden`: do not change that back without moving the
+button. A film the visitor paused stays paused (`userPaused` in the
+script); anything new that starts the film has to check that flag.
+`npm run test:a11y-interaction` covers all of it.
+
 **Remaking the hero film.** Working files and the render scripts are in
 `C:\Amy\hero-film\` (outside the repo): `render-move.cjs` turns a
 still into a moving clip (flat, or two-layer with a cutout matte),
@@ -748,7 +762,8 @@ when a consumer exists.
 ## Telling the search engines the site exists (Search Console, Bing, the Business Profile)
 
 Context: DECISIONS 2026-10-12. The pages are built for search and the
-sitemap is live (`/sitemap-index.xml`, 21 URLs), but nothing outside
+sitemap is live (`/sitemap-index.xml`; 21 URLs then, 22 since
+/accessibility joined it on 2026-12-01), but nothing outside
 the repo has been told the site is back: no Search Console property,
 no sitemap submission, no Bing property, and no Business Profile that
 points at needlegirlie.com. Every step below is a human's act inside
@@ -1026,6 +1041,118 @@ prove it: decode the committed SVG AND a screenshot of the built page
 with the URL, the probe, and both decode results. A QR that scans to
 the wrong place fails silently — the decode proof is the gate.
 
+## The accessibility menu
+
+Added 2026-12-01 (DECISIONS same date, accessibility part 2). The round
+button in the lower-left corner of every page (a tab against the left
+edge on phones) opens a menu of display tools. The menu is a third
+party's widget, Sienna 2.1.0, served from this site and repaired from
+outside its own code.
+
+**The pieces.**
+
+| File | What it is |
+|---|---|
+| `src/components/AccessibilityLauncher.astro` | the corner control; in the HTML it is a link to /accessibility |
+| `public/js/a11y-loader.js` | on every page: makes the link a button; loads the rest on a press, or by itself for a visitor with a saved choice |
+| `public/js/a11y-menu.js` | loaded on demand: loads the widget and repairs it (keyboard, names, state, focus, language, the stop-animations flag) |
+| `public/js/vendor/sienna/` | the widget, its font and both licence texts; **never edited by hand** |
+| `scripts/vendor-sienna.mjs` | builds that folder and checks it (`npm run check:vendor`) |
+| `siteConfig.accessibilityMenu.enabled` | the off switch |
+
+**Switching it off.** Set `siteConfig.accessibilityMenu.enabled` to
+`false` and, in the same commit, delete the two `?menu=open` entries
+from `.pa11yci.json` (they would have nothing to open and the gate
+would fail). The build then has no corner control, no loader, no menu
+section on /accessibility and no menu item on /privacy, and /privacy
+prints its earlier date. `test:a11y-interaction` notices and skips its
+menu checks, saying so. Visitors who had saved choices keep the item in
+their browser; nothing reads it. It is an ordinary PR into `phase-c`.
+
+**The widget's version is frozen.** 2.1.0 is the last release under the
+MIT licence. From 2.2.0 the package ships a proprietary LICENSE file
+while its `package.json` still says MIT. Do not bump it: any other
+version, and any other widget, is the operator's decision (CLAUDE.md,
+the seventh sanctioned consumer). `npm audit` or a dependency bot
+proposing a newer version is proposing a licence change.
+
+**Rebuilding the vendored folder** (only if `check:vendor` fails, or the
+folder was damaged): `npm ci`, then
+`node scripts/vendor-sienna.mjs --rebuild`, then `npm run check:vendor`.
+The rebuild takes the script from `node_modules` and fetches the font
+and its licence from the author's repository at a pinned commit; each is
+refused unless its sha256 is the pinned one. The script changes the
+upstream file in exactly two places (the font's address, the cookie
+write) and stops if either is not found exactly once.
+
+**What it keeps on a visitor's device.** One `localStorage` item,
+`asw-user-settings`. No cookie, nothing sent anywhere (CLAUDE.md
+constraint 5, its scoped exception; /privacy). Opening the menu stores
+nothing; choosing something does.
+
+**"Stop animations"** sets `data-a11y-motion="off"` on `<html>`.
+`global.css` stops every animation and transition under it, and the
+film scripts (`home-motion.js`, `video-carousel.js`, `band-film.js`,
+`treatment-video.js`) do not start a film by themselves while it is on.
+**Anything new that moves, or starts a film, has to obey that flag**,
+and `test:a11y-interaction` checks the four players that exist. One of
+the widget's profiles is named for seizures; the name is kept only
+because that test passes.
+
+**If the menu does not open on the live site:** the button then leads
+to /accessibility after ten seconds, or at once if a file fails to
+load. Check that `/js/a11y-menu.js` and
+`/js/vendor/sienna/sienna-accessibility-2.1.0.umd.js` answer 200, and
+read the browser console for a Content-Security-Policy message: the
+widget needs nothing beyond `'self'`, so a message means something
+changed in it or in the policy.
+
+## The manual screen-reader pass (about 20 minutes)
+
+Added 2026-12-01 (DECISIONS same date). The gates cover what a program
+can check: rules (pa11y), and the keyboard (`test:a11y-interaction`).
+Nobody has yet listened to the site. BUILD_SPEC §16 keeps a box open for
+that, and this is the list for it. Do it on the preview before a release
+that changes a page's structure, and on the live site after.
+
+On an iPhone: Settings → Accessibility → VoiceOver → on (triple-click the
+side button toggles it once that shortcut is set). Swipe right moves to
+the next item, double-tap presses it, and the rotor (two fingers,
+twisted) set to Headings lets a swipe down jump from heading to heading.
+
+1. **Home.** The first item is "Skip to content"; pressing it lands in
+   the page's main part. The header's links are read with their names,
+   and the menu button says whether it is open. The hero's heading is
+   read once. The film's button is read as "Pause the film" (or "Play
+   the film") and pressing it changes what it says.
+2. **Home, by headings.** The rotor's heading list reads like an outline
+   of the page: one level-1 heading, then the sections in order.
+3. **The carousel.** Its buttons are read as Play or Pause, Sound, and
+   Captions, each with its state; the films are announced by their
+   labels, not as "video".
+4. **One treatment page.** The breadcrumb, the heading, the cards with
+   their prices, and the FAQ: each question says whether it is open, and
+   opening one reads the answer.
+5. **A film on that page.** Its controls are reachable and named.
+6. **The booking links.** Each is read as a link with its own name and
+   says that it opens in a new tab. (The booking pages themselves belong
+   to another company and are not part of this pass.)
+7. **The footer.** The phone number is a link; the legal links are read
+   by name, /accessibility among them.
+8. **The accessibility menu.** The corner control is the second item
+   on every page and is read as a button, "Accessibility menu".
+   Pressing it moves VoiceOver into the menu, which is announced as a
+   dialog with its title. Each switch says whether it is on. Close
+   returns to the button. With the menu open, nothing of the page
+   behind it can be reached.
+9. **/accessibility.** Read it through once by swiping: nothing is
+   skipped, and the phone number is a link.
+
+Write down anything that is read wrongly, read twice, or not read at
+all, with the page and the item. A finding is a bug like any other: its
+own PR into `phase-c`. When a pass comes back clean, tick BUILD_SPEC
+§16's box with the date and the device.
+
 ## Rollback
 
 Never force-push or rewrite `main`. Revert instead:
@@ -1112,8 +1239,18 @@ immutable and never need purging.
 Assets served from `public/` at stable paths — the favicons
 (`/favicon.ico`, `/icons/apple-touch-icon.png`), captions, the scripts — are
 edge-cached like any static file AND, for the favicons, cached by browsers
-far longer than the edge. Replace them under a NEW filename with a normal
-PR, never in place (the film rule above); if an in-place replacement is
+far longer than the edge. Replace a favicon, a caption file or a vendor
+file under a NEW filename with a normal PR, never in place (the film rule
+above). **The site's own scripts in `public/js/` are the exception, and
+always were in practice** (corrected 2026-12-01, DECISIONS same date: ten
+commits to `home-motion.js`, five each to the carousel's and the band
+film's scripts): they are edited in place, because the page that loads
+them names them by path. The rule that makes that safe is the one each of
+those scripts already follows: for five minutes after a release a visitor
+can hold the old page with the new script, or the new page with the old
+script, so a script must do nothing when the markup it expects is not
+there, and a page must work when its script is one release behind. If an
+in-place replacement of anything else is
 ever unavoidable, purge its path with `--content-paths '/favicon.ico'` and
 expect visitors' tabs to show the old icon until their browser cache turns
 over. The 2026-09-15 favicon set shipped on new paths (the placeholder
@@ -1165,6 +1302,25 @@ Secrets/variables are documented in `OPERATOR-SETUP.md` (all configured
 
 ## Troubleshooting
 
+- **`test:a11y-interaction` fails:** read its last lines; each failure
+  names the page, the check and the control. "Hidden behind" means a
+  control took focus under a pinned bar: whatever pins the bar has to
+  set `--ng-bottom-bar` (see `StickyActions.astro`). "No focus
+  indicator" means a rule removed an outline without putting one back.
+  "Out of view … while the film is on screen" means the hero button no
+  longer follows the hero: check that the hero's overflow is still
+  `clip` from 900px. "A request left the test server" means a page now
+  loads something from another host. The test opens no film (it swaps
+  play, pause and load in the page), so a film can never be the cause.
+  Run it in Firefox by hand with
+  `node scripts/test-a11y-interaction.mjs --firefox`.
+- **A Firefox test in which Enter or Space "does nothing":** print
+  `document.hasFocus()`. In headless Firefox, tabbing past a page's last
+  control hands focus to the browser's toolbar; the page then has no
+  focus, key events still arrive, and native buttons stop answering
+  Enter and Space. It reads as a code defect and is the test (found
+  2026-12-01). Never tab past the last stop on a page a later step
+  still needs.
 - **A run fails after about 15 minutes with "The job was not acquired
   by Runner of type hosted even after multiple attempts":** GitHub had
   no machine for the job. No step ran, so nothing was built, deployed

@@ -31,6 +31,11 @@
 //    control show.
 //  - A user's pause is respected: scrolling away and back never resumes
 //    over it.
+//  - "Stop animations" in the accessibility menu (2026-12-01, DECISIONS
+//    same date) sets data-a11y-motion="off" on <html>: the film does not
+//    start by itself while it is off, a playing film is paused when the
+//    switch is thrown (not counted as the visitor's pause) and resumes
+//    when it is switched back. The native play control always works.
 const fig = document.querySelector('[data-band-film]');
 if (fig && fig.dataset.file && 'IntersectionObserver' in window) {
   const img = fig.querySelector('img');
@@ -41,6 +46,7 @@ if (fig && fig.dataset.file && 'IntersectionObserver' in window) {
   let v = null;
   let inView = false;
 
+  const motionOff = () => document.documentElement.getAttribute('data-a11y-motion') === 'off';
   const unlockEvents = ['touchend', 'pointerup', 'keydown'];
   let unlockArmed = false;
   const armUnlock = () => {
@@ -53,7 +59,9 @@ if (fig && fig.dataset.file && 'IntersectionObserver' in window) {
     };
     unlockEvents.forEach((t) => document.addEventListener(t, retry, { capture: true, passive: true }));
   };
+  // Every start that is the SCRIPT's goes through here, never the visitor's.
   const start = () => {
+    if (motionOff()) return;
     const wantSound = v.dataset.unmuted === '1';
     v.muted = !wantSound;
     if (!wantSound) v.setAttribute('muted', '');
@@ -133,6 +141,15 @@ if (fig && fig.dataset.file && 'IntersectionObserver' in window) {
     maybeBuild();
   };
   inputs.forEach((t) => document.addEventListener(t, onInput, { capture: true, passive: true }));
+  document.addEventListener('ng:motion', () => {
+    if (!v) return;
+    if (motionOff()) {
+      if (!v.paused) {
+        v.dataset.autoPause = '1';
+        v.pause();
+      }
+    } else if (inView && v.dataset.userPaused !== '1' && v.paused) start();
+  });
   new IntersectionObserver(
     (entries) => {
       for (const e of entries) near = e.isIntersecting;

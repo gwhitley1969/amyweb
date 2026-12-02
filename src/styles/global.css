@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 @import './tokens.css';
+/* Tailwind reads every file in the project for class names, the scripts in
+ * public/js included. The vendored accessibility widget is a 295KB file of
+ * someone else's strings: left in the scan it adds a rule to this
+ * stylesheet (measured 2026-12-01). It is kept out. DECISIONS same date. */
+@source not "../../public/js/vendor/sienna";
 
 @theme {
   /* color utilities (bg-*, text-*, border-*) from the token palette */
@@ -122,6 +127,20 @@
 @utility surface {
   background: var(--ng-surface);
   color: var(--ng-text);
+}
+
+/* Keyboard focus never comes to rest under a bar pinned to the foot of
+ * the screen (WCAG 2.2, 2.4.11; DECISIONS 2026-12-01). When Tab moves
+ * focus, the browser scrolls the control into view; this padding tells
+ * it how much of the screen's foot is spoken for. A component that pins
+ * a bar there (StickyActions, on the ad landing pages) sets
+ * --ng-bottom-bar to the bar's height; with none set the padding is a
+ * plain 1rem. The accessibility menu's corner control raises that 1rem
+ * to 5rem through --ng-bottom-clear (AccessibilityLauncher.astro), so
+ * focus also comes to rest above the control. Unlayered on purpose, like
+ * the body rule below. */
+html {
+  scroll-padding-bottom: calc(var(--ng-bottom-bar, 0px) + var(--ng-bottom-clear, 1rem));
 }
 
 body {
@@ -541,4 +560,27 @@ body:not([data-surface='noir']) {
   .ng-lift:focus-within .ng-arch img {
     scale: 1;
   }
+}
+
+/* "Stop animations" in the accessibility menu (2026-12-01, accessibility
+ * part 2; DECISIONS same date). The widget's own switch writes a rule the
+ * browser throws away (a doubled !important), so it stopped nothing. The
+ * site's menu scripts set this flag on <html> instead: the loader at
+ * page load when the choice is saved, the bridge the moment the switch
+ * is thrown. Under it nothing animates or transitions, on any element or
+ * pseudo-element, the menu's own included. Base styles are the finished
+ * state (the reduced-motion rule above relies on the same fact), so
+ * everything stays fully visible: measured on eight page types, every
+ * running animation stops and nothing that was visible is lost. The
+ * films are paused by their scripts, which read the same flag. */
+html[data-a11y-motion='off'] *,
+html[data-a11y-motion='off'] *::before,
+html[data-a11y-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-a11y-motion='off'] .ng-lift:hover .ng-arch img,
+html[data-a11y-motion='off'] .ng-lift:focus-within .ng-arch img {
+  scale: 1;
 }

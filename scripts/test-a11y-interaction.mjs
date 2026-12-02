@@ -371,15 +371,23 @@ async function checkHero(viewport, label) {
     const after = await page.evaluate((mark) => window.__film.slice(mark), mark);
     if (after.includes('play hero')) fail('the film restarted by itself after the visitor paused it');
     if ((await page.evaluate(heroState)).state !== 'paused') fail('the button no longer reads paused after scrolling away and back');
-    // the keyboard
-    await page.focus('[data-hero-pause]');
+    // the keyboard: reach the button with Tab, as a keyboard user does (a
+    // scripted focus() is not keyboard focus to Firefox, which then draws
+    // no ring, and the check would fail a button that is fine)
+    await page.evaluate(() => {
+      const b = document.querySelector('[data-hero-pause]');
+      const all = [...document.querySelectorAll('a[href], button:not([disabled])')].filter((e) => e.getClientRects().length);
+      all[all.indexOf(b) - 1].focus();
+    });
+    await page.keyboard.press('Tab');
+    if (!(await page.evaluate(() => document.activeElement.hasAttribute('data-hero-pause')))) fail('Tab from the control before it did not reach it');
+    if (!(await page.evaluate(() => { const b = document.querySelector('[data-hero-pause]'); const cs = getComputedStyle(b); return cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0; }))) fail('no focus indicator');
     await page.keyboard.press('Enter');
     await sleep(150);
     if ((await page.evaluate(heroState)).state !== 'playing') fail('Enter did not start the film');
     await page.keyboard.press(' ');
     await sleep(150);
     if ((await page.evaluate(heroState)).state !== 'paused') fail('Space did not pause the film');
-    if (!(await page.evaluate(() => { const b = document.querySelector('[data-hero-pause]'); const cs = getComputedStyle(b); return cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0; }))) fail('no focus indicator');
     // axe, now that the button exists (pa11y scans before it does)
     await page.evaluate(axeSource);
     const v = await page.evaluate(async () => {

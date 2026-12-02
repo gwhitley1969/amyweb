@@ -54,7 +54,13 @@ change lives in `docs/DECISIONS.md`; design specs live in
   and a person's own pass with a screen reader, for which RUNBOOK now
   has a checklist.
 - Part 2 is the accessibility menu in the corner of every page.
-- DECISIONS 2026-12-01.
+- Amy read the page and looked at the pause button on the pull
+  request's preview and OK'd all of it, as the operator relayed on
+  2026-12-02. The page's date is December 2, 2026, the day of the
+  release.
+- Released without the person's own screen-reader pass, at the
+  operator's word. It stays open.
+- DECISIONS 2026-12-01 and its addendum of 2026-12-02.
 
 ### 2026-11-11 — Regenerative treatments: PRP under the eyes, PRP full face and neck, and DE|RIVE's price line
 

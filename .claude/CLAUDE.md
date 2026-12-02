@@ -1119,6 +1119,11 @@ silently following it. Known superseded points from earlier briefs:
    with a pause control — the carousel's toggle and the native controls
    are WCAG 2.2.2's mechanism — not decoration; every decorative move
    (the reveals, the sign's breath, the crossfade) still stands down.
+   Record repair, 2026-12-01 (DECISIONS same date): the home hero film,
+   adopted the day after this exception, had no pause control until
+   that date; it has its own button now, shown when the film first
+   plays or autoplay is refused, and a film the visitor paused stays
+   paused.
    Widening this to anything that is not a film requires the human
    operator.*
 
@@ -1229,7 +1234,10 @@ silently following it. Known superseded points from earlier briefs:
   portrait is a still under a slow camera drift, the turn and the smile
   gone, and her pink-scrubs portrait joins the stills — DECISIONS
   same date and its addendum), autoplaying
-  under reduced motion by the films policy.
+  under reduced motion by the films policy. Since 2026-12-01 the hero
+  film has a pause button (WCAG 2.2.2; a record repair — DECISIONS same
+  date): until then it was the one film on the site with no pause
+  control.
   Widening any of this to another page requires the human operator.
   Fifth sanctioned consumer (2026-09-25, operator-directed — DECISIONS
   same date): the home band's film player, `public/js/band-film.js`
@@ -1305,6 +1313,10 @@ silently following it. Known superseded points from earlier briefs:
   searchable pages and no caption text (runs in `verify:fast`)
 - `npm run test:search` — site search in headless Chrome under the
   generated SWA headers, CSP included (runs in `verify:slow`)
+- `npm run test:a11y-interaction` — the pages used, not read: keyboard
+  walks at two sizes, focus never left under a pinned bar, no sideways
+  scroll at 320px, the hero film's pause button; under the generated
+  SWA headers (self-test, then the run; in `verify:slow`)
 - `npm run verify` — everything above, in order (CI parity)
 
 ## Repo map

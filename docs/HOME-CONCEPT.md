@@ -263,6 +263,15 @@ looping file; before that the reel with its dissolves and holds), and
 the carousel. **If any script fails:** the flag
 self-cancels and the page is the CSS-only home from commit `e119b87`.
 
+**The hero film's pause button (2026-12-01; DECISIONS same date).** The
+films policy calls a film "content with a pause control", and the hero
+film had none. It has a button now: in `ConceptHome.astro` beside the
+photo box, shipped with the `hidden` attribute and shown by
+`home-motion.js` when the film first plays or autoplay is refused. From
+900px it is pinned near the top of the screen while the hero is on it,
+and the hero's overflow is `clip` there for that reason. With no script,
+or no film, there is no button and nothing is moving.
+
 ### 6. Tier 2, the CSS moves (in `global.css`, independent of the engines)
 
 `ng-settle` (hero still 1.04 → 1 over 14s), `ng-drift` (band photo

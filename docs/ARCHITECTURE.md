@@ -115,7 +115,7 @@ SWA templates; not disallowed in `robots.txt`, which would hide the tag
 from Google) and `/search`, which has no content of its own (DECISIONS
 2026-10-12; *verified 2026-10-21*: the live sitemap lists 21 URLs and none
 under `/go/` or `/search`, and `/go/wrinkle-relaxers` answers with the
-header). Google Search Console
+header; since 2026-12-01 /accessibility makes it 22). Google Search Console
 is verified as a Domain property by a TXT record at the zone apex, and Bing
 imports from it (DECISIONS 2026-10-12); neither needs anything on a page.
 
@@ -270,9 +270,12 @@ that neither widen nor narrow the policy above).
 Step 4 is why a release purges: HTML is edge-cached for five minutes, so
 without `az afd endpoint purge --content-paths '/*'` a visitor could see the
 old page for that long. Hashed `/_astro/*` assets are immutable for a year
-and never need purging; anything served from `public/` at a stable path
-(favicons, captions, scripts) is replaced under a new filename, never in
-place (RUNBOOK "Manual cache purge").
+and never need purging; a favicon, a caption file or a vendor file served
+from `public/` at a stable path is replaced under a new filename, never in
+place. The site's own scripts in `public/js/` are edited in place (as they
+always were; the earlier wording here said otherwise and was corrected
+2026-12-01), on the condition that a script and its page each work when
+the other is one release behind (RUNBOOK "Manual cache purge").
 
 **The default endpoint hostname serves the site.** RUNBOOK "The system at
 a glance" says the `*.azurefd.net` hostname serves 404 because
@@ -756,3 +759,12 @@ found for the operator to call:
 
 Also recorded: the apex TXT record set is live with two values and
 undeclared in Bicep (§5), as DECISIONS 2026-10-12 foresaw.
+
+**2026-12-01 — accessibility, part 1 (DECISIONS same date).** No change
+to the hosting, the headers or the policy. One page joined the site
+(/accessibility; the sitemap and the search index took it by rule). §4.3's
+sentence on replacing files in `public/` was corrected to say that the
+site's own scripts are edited in place. A fourth browser test joined the
+slow gates and serves the build with the generated SWA headers from
+`scripts/lib/serve-dist.mjs`, the server `test:search` first defined for
+itself.

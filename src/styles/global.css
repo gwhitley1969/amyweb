@@ -124,6 +124,17 @@
   color: var(--ng-text);
 }
 
+/* Keyboard focus never comes to rest under a bar pinned to the foot of
+ * the screen (WCAG 2.2, 2.4.11; DECISIONS 2026-12-01). When Tab moves
+ * focus, the browser scrolls the control into view; this padding tells
+ * it how much of the screen's foot is spoken for. A component that pins
+ * a bar there (StickyActions, on the ad landing pages) sets
+ * --ng-bottom-bar to the bar's height; with none set the padding is a
+ * plain 1rem. Unlayered on purpose, like the body rule below. */
+html {
+  scroll-padding-bottom: calc(var(--ng-bottom-bar, 0px) + 1rem);
+}
+
 body {
   background: var(--ng-surface);
   color: var(--ng-text);

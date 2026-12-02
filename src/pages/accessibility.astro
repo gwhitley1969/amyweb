@@ -1,0 +1,83 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { siteConfig } from '../lib/siteConfig';
+
+/**
+ * Accessibility statement (2026-12-01, DECISIONS same date): how the
+ * site is built, what is still missing, and how to reach Needle Girlie
+ * when something does not work. It states what is true and tested; it
+ * does not claim conformance, and the "Known limits" list is part of
+ * the statement, not a footnote to it.
+ *
+ * The page speaks for Amy (the phone line takes these calls), so its
+ * text is hers to approve: docs/CLINICIAN-SIGN-OFF.md, the not
+ * flag-gated section for this page. Third person, like every legal
+ * page; lint:voice applies.
+ *
+ * The phone number comes from siteConfig, never typed here. The
+ * effective date is the day this text went live (the LegalLayout rule).
+ */
+---
+
+<LegalLayout
+  heading="Accessibility"
+  title="Accessibility | Needle Girlie"
+  description="How needlegirlie.com is built for accessibility, and how to get help if something does not work for you."
+  effective="December 2, 2026"
+>
+  <p>
+    Needle Girlie wants every visitor to be able to read and use this
+    website, whatever device, browser or assistive technology they use.
+  </p>
+
+  <h2>How this site is built</h2>
+  <ul>
+    <li>
+      This website is designed and tested against the Web Content
+      Accessibility Guidelines (WCAG) 2.2, Level AA. Where it falls
+      short, the gaps are listed under Known limits.
+    </li>
+    <li>
+      Every page is checked by automated accessibility tests before any
+      change goes live.
+    </li>
+    <li>
+      Every page is built to be used with a keyboard alone. A "Skip to
+      content" link comes first, and the control that has focus is
+      outlined.
+    </li>
+    <li>
+      Pages rearrange to fit narrow screens, so text can be enlarged
+      with your browser's zoom.
+    </li>
+    <li>
+      Films with sound have captions: speech is written out, and most
+      songs are marked as music. Every film can be paused, and no film
+      plays sound until you turn it on.
+    </li>
+  </ul>
+
+  <h2>Known limits</h2>
+  <ul>
+    <li>
+      The films have no audio description, and several carry on-screen
+      text that is not spoken aloud. The words of some songs are not
+      written out in the captions. For a description of any film, call
+      the number below.
+    </li>
+    <li>
+      Booking opens on a scheduling service run by another company. If
+      its pages do not work for you, call the number below to book an
+      appointment by phone.
+    </li>
+  </ul>
+
+  <h2>Tell Needle Girlie</h2>
+  <p>
+    If any part of this website is hard to use, or you need its
+    information in another form, call
+    <a href={siteConfig.phoneTel} data-event="call_click">{siteConfig.phone}</a>.
+    Say which page you were on and what happened. You will get the
+    information another way, and the problem will be looked into.
+  </p>
+</LegalLayout>

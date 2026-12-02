@@ -448,6 +448,7 @@ constraint 6, DECISIONS 2026-09-03), no layout shift from fonts or images.
 | `/mobile` | RETIRED (2026-09-26, operator) | Was the party-and-van page (2026-09-02 → 2026-09-26; DECISIONS 2026-09-02 ×2, 2026-09-03 and 2026-09-26): "Amy comes to you." over the van interior, "How a party works" in three steps, "Bring the people you'd bring anyway." beside the viewfinder film, and a noir close — copy that stated only what her public posts established and left the terms unwritten. Replaced by the party page (`/tox-to-go` that day, `/tox-together` since 2026-09-27), which states the terms; its van-interior photo and its viewfinder film retired with it (the film's Blob object stays on the media origin, unreferenced; the seated guest's release stays on file), as did the three steps, the friends copy, the open questions for Amy and the "Mobile" nav label. Deleted before ever serving in production; its URL swapped for `/tox-to-go` in the pa11y and Lighthouse gate lists (25 and 8, unchanged; `/tox-together` there since 2026-09-27); no redirect (the /book precedent) | — |
 | `/book` | RETIRED (2026-07-21, operator) | Was the Vagaro-handoff explainer; every "Book with Amy" now opens Vagaro directly, so the page was deleted before ever serving in production | — |
 | `/visit` | Visit Amy (the SOW's "Visit Us" — the site never says "us", CLAUDE.md's voice rule) | Address (hours are NOT listed — Amy's decision 2026-08-04, `{{HOURS}}` CLOSED; no page copy may promise or imply hours), parking note, "Get directions" link-out (no map iframe) | Directions / Book |
+| `/accessibility` | Accessibility statement (2026-12-01; DECISIONS same date) | On the legal-page template, linked from every footer. How the site is built, its known limits, the phone number for a barrier or for the information in another form. No conformance claim. Its text speaks for Amy and is hers to approve (CLINICIAN-SIGN-OFF, the not flag-gated section); counsel review with the other legal pages. Carries its own effective date | — |
 | `/privacy`, `/terms`, `/medical-disclaimer` | Legal | Provider-drafted, launch form effective 2026-08-04 (draft markers removed at operator acceptance — DECISIONS same date; counsel review post-launch). Decided 2026-10-05 (DECISIONS same date): /privacy and /terms name Aesthetic Record where they named Vagaro, and each carries its own effective date, the day that version went live; the medical disclaimer is unchanged and keeps 2026-08-04 | — |
 | `/404` | Not found | Branded, routes home/book | — |
 
@@ -1542,12 +1543,32 @@ action.
 - `prefers-reduced-motion` disables all non-essential animation — the
   films are content, not animation, and keep autoplaying muted with
   their pause control (the 2026-09-03 scoped exception, CLAUDE.md
-  constraint 6).
+  constraint 6). Every film has one: the carousel its toggle, the
+  treatment and band films the native controls, and since 2026-12-01
+  the home hero film its own button (until then it had none: a record
+  repair, DECISIONS same date).
+- Keyboard focus is never left under a bar pinned to the foot of the
+  screen (2.4.11): the page carries a scroll padding there, and a
+  component that pins such a bar sets `--ng-bottom-bar` to its height
+  (2026-12-01; DECISIONS same date).
+- An accessibility statement at `/accessibility`, linked from every
+  footer (2026-12-01): how the site is built, its known limits, and the
+  phone number for a barrier. It states what is tested and does not
+  claim conformance.
 - Announce external links pattern (icon + visually-hidden "opens in new tab").
 - **Testing:** `npm run test:a11y` runs axe (via @axe-core/cli or pa11y-ci)
   against the built site's key templates; manual keyboard + screen-reader
   spot-check on Home, one treatment page, Book — recorded in the launch
-  checklist. Since 2026-08-17 the audit Chrome runs
+  checklist. *(Booking has opened on another company's pages since
+  2026-10-05, so the third stop of that spot-check is now the booking
+  links themselves; the checklist for the pass is in docs/RUNBOOK.md.)*
+  Since 2026-12-01 (DECISIONS same date) the axe run includes the
+  `target-size` rule, which enforces the 24×24 line above, and reads
+  ten pages at a phone's size as well; and `npm run
+  test:a11y-interaction` uses the pages instead of reading them:
+  keyboard walks at two sizes under the production headers, focus never
+  left under a pinned bar, no sideways scroll at 320px on any built
+  page, and the hero film's pause button. Since 2026-08-17 the audit Chrome runs
   `--force-prefers-reduced-motion` — contrast is judged on each
   element's settled colors, not a scroll-animation mid-state
   (DECISIONS 2026-08-17; the flake class is documented in
@@ -1596,7 +1617,8 @@ action.
 ## 14. CI/CD (GitHub Actions)
 
 **PR workflow:** checkout → `npm ci` → `npm run verify` (build, check,
-lint:claims, test:a11y, Lighthouse budgets) → deploy preview to SWA
+lint:claims, test:a11y, Lighthouse budgets; since 2026-12-01 also
+test:a11y-interaction) → deploy preview to SWA
 (Azure/static-web-apps-deploy, `preview.json` SWA config, `PUBLIC_ENV=preview`)
 → comment preview URL. PR close → tear down preview environment.
 
@@ -1679,6 +1701,9 @@ operator may provision manually; if asked to write Bicep, produce:
       four categories, LCP 1749 ms, CLS 0.0062; CI medians across 7
       URLs green in the same run.)*
 - [ ] Manual a11y pass done (keyboard + screen reader spot-check).
+      *(2026-12-01: the keyboard half is now a gate,
+      `test:a11y-interaction`; the screen-reader half is still a
+      person's to do, from the checklist in docs/RUNBOOK.md.)*
       *(STANDING POST-LAUNCH ITEM — automated axe is 24/24 green;
       the human keyboard + screen-reader pass remains open.)*
 - [x] All outbound handoffs verified to **Amy's** destinations (Vagaro URL is

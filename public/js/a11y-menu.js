@@ -20,6 +20,13 @@
  *  - "Page Structure" is a second dialog whose rows are mouse-only, and
  *    it scrolls to the chosen place without moving keyboard focus there.
  *  - Its own launcher and its credit line are links to another site.
+ *  - Its read-aloud tool ("Screen Reader", also part of one profile)
+ *    cancels every press on the page so that it can speak what was
+ *    pressed, sparing only its own launcher and menu. This site shows its
+ *    own launcher instead, so with the tool on that launcher, every link
+ *    and every button stopped answering, on every page, and the menu
+ *    could not be opened to switch the tool off (found on the live site,
+ *    2026-12-02; the first release of this file missed it).
  *
  * WHAT THIS FILE DOES ABOUT EACH is marked where it is done. The site's
  * own button (AccessibilityLauncher.astro, made a <button> by the
@@ -98,6 +105,10 @@ function boot() {
       lastTarget = this;
       return scrollIntoView.call(this, o && typeof o === 'object' && calm() ? { ...o, behavior: 'auto' } : o);
     };
+    // (c) its read-aloud tool leaves what a visitor operates alone (see
+    //     sparePress). On window, so it runs ahead of the vendor's own
+    //     listener on document.
+    window.addEventListener('click', sparePress, true);
   }
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
@@ -122,6 +133,25 @@ function boot() {
     };
     document.head.append(s);
   });
+}
+
+/** READ ALOUD. While the vendor's tool is on it keeps one click listener
+ * on document, in a global of its own, that speaks what was pressed and
+ * cancels the press. A press on something the visitor operates (this
+ * site's launcher among them) has that listener taken off for the one
+ * press and put back after it, so the press does what it always did. A
+ * press on anything else is still read. The vendor's own menu is left to
+ * the vendor, which already spares it. */
+const OPERABLE = 'a[href], button, input, select, textarea, summary, label, video, audio, [role="button"], [role="link"], [tabindex]:not([tabindex="-1"])';
+function sparePress(e) {
+  const read = window.__asw__onClickScreenReader;
+  const t = e.target;
+  if (!read || !(t instanceof Element) || !t.closest(OPERABLE) || t.closest('.asw-container, .asw-structure-modal')) return;
+  document.removeEventListener('click', read, true);
+  setTimeout(() => {
+    // Put back only if the tool is still on and still the same listener.
+    if (window.__asw__onClickScreenReader === read) document.addEventListener('click', read, true);
+  }, 0);
 }
 
 function afterVendor() {

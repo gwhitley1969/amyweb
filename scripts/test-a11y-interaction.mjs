@@ -23,8 +23,12 @@
  *      control, the keyboard path into and out of the menu, state and
  *      names a screen reader can trust (in three languages), what it
  *      stores and what it never requests, saved choices, text size, "Page
- *      Structure", the phone bar under the widget's own settings, and
- *      "stop animations" on all four film players. See THE MENU below.
+ *      Structure", the phone bar under the widget's own settings,
+ *      "stop animations" on all four film players, and (since the defect
+ *      found on the live site on 2026-12-02) that the corner control
+ *      opens the menu again after every single setting, and that the
+ *      widget's read-aloud tool leaves links, buttons and that control
+ *      working. See THE MENU below.
  *
  * THE FILM STAND-IN. Every film file is served from another host
  * (siteConfig.mediaBase), so a test that let films load would both leave
@@ -781,6 +785,167 @@ async function checkMenuNotice() {
   return out;
 }
 
+/** A real press on the page: a finger where the build emulates one, the mouse elsewhere. */
+const pressPage = (page, sel) => (PHONE.hasTouch ? page.tap(sel) : page.click(sel));
+const pressLauncher = async (page) => {
+  await pressPage(page, '[data-a11y-launcher]');
+  return !!(await page.waitForSelector('.asw-menu[data-a11y-ready]', { timeout: 4000 }).catch(() => null));
+};
+
+async function checkMenuReopens() {
+  // Every profile and switch, one at a time: on, close the menu, press the
+  // corner control again. One of the widget's tools catches every press on
+  // the page (see checkMenuReadAloud); whatever a tool does, the control
+  // that opens the menu has to stay out of its reach, or the visitor cannot
+  // switch that tool off again.
+  const out = [];
+  const { page, hygiene, done } = await open('/services', PHONE);
+  if (!(await pressLauncher(page))) {
+    out.push('menu: the corner control did not open the menu');
+    await done();
+    return out;
+  }
+  const keys = await page.evaluate(() => [...document.querySelectorAll('.asw-menu .asw-profile-btn[data-key], .asw-menu .asw-btn[data-key]')].map((b) => b.dataset.key));
+  if (keys.length < 20) out.push(`menu: only ${keys.length} profiles and switches were found to try`);
+  for (const key of keys) {
+    await pressMenu(page, key);
+    await sleep(120);
+    // "Page Structure" opens a second panel: back out of it first.
+    await page.evaluate(() => { const c = document.querySelector('.asw-structure-close'); if (c) c.click(); });
+    await page.evaluate(() => document.querySelector('.asw-menu-close').click());
+    await sleep(150);
+    if ((await page.evaluate(menuState)).shown) out.push(`menu: Close did not close the menu with "${key}" on`);
+    if (await pressLauncher(page)) {
+      // back to nothing chosen, so the next one is judged alone
+      await page.evaluate(() => document.querySelector('.asw-menu div.asw-menu-reset').click());
+      await sleep(120);
+      if (!(await page.evaluate(menuState)).shown && !(await pressLauncher(page))) {
+        out.push(`menu: after Reset following "${key}" the corner control did not open the menu`);
+        break;
+      }
+    } else {
+      out.push(`menu: with "${key}" on, the corner control no longer opens the menu`);
+      await page.evaluate(() => localStorage.removeItem('asw-user-settings'));
+      await page.reload({ waitUntil: 'load' });
+      await sleep(500);
+      if (!(await pressLauncher(page))) {
+        out.push('menu: the corner control did not open the menu after a clean reload');
+        break;
+      }
+    }
+  }
+  out.push(...(await hygiene()));
+  await done();
+  return out;
+}
+
+async function checkMenuReadAloud() {
+  // The widget's read-aloud tool ("screen-reader", also part of one
+  // profile) speaks whatever is pressed and cancels the press. Left as its
+  // maker wrote it, on this site it cancelled the corner control, every
+  // link and every button, on every page, for as long as the choice stayed
+  // saved (found on the live site, 2026-12-02). Text is still read; what a
+  // visitor operates has to keep working.
+  const out = [];
+  const fail = (m) => out.push(`menu, read aloud: ${m}`);
+  const { page, hygiene, done } = await open('/services/laser-treatments', PHONE, {
+    // What the page asks the device to say is kept; a test speaks nothing.
+    before: () => {
+      window.__said = [];
+      if (window.speechSynthesis) window.speechSynthesis.speak = (u) => { window.__said.push(String(u.text).replace(/\s+/g, ' ').trim()); };
+    },
+  });
+  const said = () => page.evaluate(() => (window.__said || []).slice());
+  const readAloudOn = () => page.evaluate(() => typeof window.__asw__onClickScreenReader === 'function');
+  const centre = (sel) => page.evaluate((sel) => document.querySelector(sel).scrollIntoView({ block: 'center' }), sel);
+  if (!(await pressLauncher(page))) {
+    fail('the corner control did not open the menu');
+    await done();
+    return out;
+  }
+  await pressMenu(page, 'screen-reader');
+  await sleep(300);
+  if (!(await readAloudOn())) {
+    // A browser with no speech never switches the tool on: nothing to hold it to.
+    console.log('  --   read aloud did not switch on in this browser: its checks did not run');
+    await done();
+    return out;
+  }
+  await page.evaluate(() => document.querySelector('.asw-menu-close').click());
+  await sleep(200);
+
+  // 1. Text is read, and the page stays where it is.
+  const heading = await page.evaluate(() => document.querySelector('main h1').textContent.replace(/\s+/g, ' ').trim());
+  const n1 = (await said()).length;
+  await centre('main h1');
+  await pressPage(page, 'main h1');
+  await sleep(300);
+  const heard = (await said()).slice(n1);
+  if (!heard.some((t) => t.includes(heading.slice(0, 12)))) fail(`pressing the page's heading ("${heading.slice(0, 30)}") did not read it aloud (asked to say: ${JSON.stringify(heard)})`);
+
+  // 2. A button still does its job.
+  await centre('.site-nav-toggle');
+  await pressPage(page, '.site-nav-toggle');
+  await sleep(300);
+  if (!(await page.evaluate(() => document.getElementById('mobile-nav').matches(':popover-open')))) fail('the phone menu button did not open the phone menu');
+  await page.evaluate(() => { const n = document.getElementById('mobile-nav'); if (n.matches(':popover-open')) n.hidePopover(); });
+
+  // 3. A question still opens.
+  await centre('summary');
+  await pressPage(page, 'summary');
+  await sleep(300);
+  if (!(await page.evaluate(() => document.querySelector('summary').parentElement.open))) fail('a question in the FAQ did not open');
+
+  // 3b. And after those presses the tool is still on: text is read again.
+  const n3 = (await said()).length;
+  await centre('main h1');
+  await pressPage(page, 'main h1');
+  await sleep(300);
+  if (!(await said()).slice(n3).some((t) => t.includes(heading.slice(0, 12)))) fail('after a button and a question were pressed, text was no longer read aloud');
+
+  // 4. A link is still followed.
+  await centre('footer a[href="/accessibility"]');
+  await Promise.all([page.waitForNavigation({ waitUntil: 'load', timeout: 6000 }).catch(() => null), pressPage(page, 'footer a[href="/accessibility"]')]);
+  await sleep(500);
+  const at = new URL(page.url()).pathname.replace(/\/$/, '');
+  if (at !== '/accessibility') {
+    fail(`a link to /accessibility was not followed (still at ${at})`);
+    await page.goto(`${base}/accessibility`, { waitUntil: 'load', timeout: 60000 });
+    await sleep(500);
+  }
+
+  // 5. On the next page the saved choice switches the tool on by itself, and
+  //    the corner control still opens the menu: by touch or mouse, and by key.
+  if (!(await page.waitForFunction(() => typeof window.__asw__onClickScreenReader === 'function', { timeout: 15000 }).catch(() => null))) fail('the saved choice did not switch read aloud on, on the next page');
+  const byPress = await pressLauncher(page);
+  if (!byPress) fail('with read aloud saved, the corner control does not open the menu on the next page');
+  else {
+    await page.keyboard.press('Escape');
+    await sleep(200);
+  }
+  await page.focus('[data-a11y-launcher]');
+  await page.keyboard.press('Enter');
+  const byKey = !!(await page.waitForSelector('.asw-menu[data-a11y-ready]', { timeout: 4000 }).catch(() => null));
+  if (!byKey) fail('with read aloud saved, Enter on the corner control does not open the menu');
+
+  // 6. Switched off again, nothing more is read and nothing is cancelled.
+  if (byKey) {
+    await pressMenu(page, 'screen-reader');
+    await sleep(300);
+    await page.evaluate(() => document.querySelector('.asw-menu-close').click());
+    await sleep(200);
+    if (await readAloudOn()) fail('switching read aloud off left its listener on the page');
+    const n6 = (await said()).length;
+    await centre('main h1');
+    await pressPage(page, 'main h1');
+    await sleep(300);
+    if ((await said()).length !== n6) fail('switched off, a press was still read aloud');
+  }
+  out.push(...(await hygiene()));
+  await done();
+  return out;
+}
+
 /** Text a visitor can see is still visible: the set of text-bearing elements hidden after a full scroll. */
 const hiddenAfterScroll = async (page) => {
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -1001,6 +1166,8 @@ try {
       await step('menu: text size', checkMenuTextSize);
       await step('menu: page structure by keyboard', checkMenuStructure);
       await step('menu: no blocking dialog on a phone', checkMenuNotice);
+      await step('menu: the corner control reopens the menu after every setting', checkMenuReopens);
+      await step('menu: read aloud leaves links, buttons and the corner control working', checkMenuReadAloud);
       for (const [label, storage] of [['line height on', '{"lang":"en","states":{"line-height":true},"activeProfile":""}'], ['text at 120%', '{"lang":"en","states":{"fontSize":1.2},"activeProfile":""}']]) {
         await step(`menu: the phone bar with ${label}`, async () => [
           ...(await checkNotObscured('/go/wrinkle-relaxers', false, { storage, label })).out,

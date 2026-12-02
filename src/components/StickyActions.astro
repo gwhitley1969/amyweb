@@ -58,4 +58,15 @@ const primary = ctaType === 'shop' ? 'shop' : 'book';
       display: none;
     }
   }
+  /* The bar's height, told to the page (2026-12-01; DECISIONS same
+   * date): global.css adds it to the html scroll padding, so a control
+   * the keyboard lands on is scrolled clear of the bar instead of
+   * coming to rest under it (measured before the fix: 3 and 4 fully
+   * hidden focus stops on two landing pages at 390px). The spacer's
+   * own height plus the safe area; phones only, like the bar. */
+  @media (max-width: 47.99rem) {
+    :root {
+      --ng-bottom-bar: calc(5.25rem + env(safe-area-inset-bottom));
+    }
+  }
 </style>

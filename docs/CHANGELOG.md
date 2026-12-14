@@ -29,6 +29,24 @@ change lives in `docs/DECISIONS.md`; design specs live in
 
 ## After the relaunch (`phase-c`, then released into `main`)
 
+### 2026-12-14 — Body contouring: Amy's own ATTIVA menu, and ATTIVA is bookable
+
+- The ATTIVA price table on /services/body-contouring is replaced by
+  Amy's own menu, exactly as her ATTIVA ad prints it: a Face & Eyes
+  table (five areas from $1,250 to $5,000, and the Glow Up Special for
+  face, neck and eyes at $8,000) and a Body table (four areas from
+  $2,500 to $6,500, two with her notes). The two tables sit side by
+  side on a computer and one under the other on a phone.
+- The seven areas of 2026-11-06 and the eye-area note are gone; the
+  note was dropped to match the ad, at the operator's choice.
+- ATTIVA can be booked now: the section's line reads "Now at Mobile
+  Aesthetics." (was "Coming soon to Mobile Aesthetics."). The film's
+  own heading still says "Coming to" until its edit, next.
+- Nothing else from the ad comes onto the site. The page's approval
+  flag reset with the edit; Amy reads it on the PR preview before the
+  operator flips it.
+- DECISIONS 2026-12-14.
+
 ### 2026-12-02 — Accessibility menu: its read-aloud tool no longer stops the page from working
 
 - A defect in the menu released that morning, found by the operator on

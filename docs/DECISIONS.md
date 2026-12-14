@@ -19351,3 +19351,162 @@ built stylesheets are byte for byte those of `phase-c`.
 exception); BUILD_SPEC §12; RUNBOOK (the menu's section, the pass, the
 troubleshooting entry); CHANGELOG; the headers of
 `public/js/a11y-menu.js` and `scripts/test-a11y-interaction.mjs`.
+
+**Addendum, 2026-12-14 — the shipped record.** Written in the next
+change's PR (the ATTIVA menu of 2026-12-14), as the faster release
+routine places it. Times are UTC.
+- **PR #315** merged into `phase-c` as `fbecc76` at 23:52:08 on
+  2026-12-02. **Release PR #316** merged into `main` at 23:52:54 as
+  `597493d` (`main` = `phase-c`), on the operator's "Merge and release".
+  The release also took #314's records to `main`.
+- **Production run 46998570663** on `597493d`: verify 23:53:01–00:05:59,
+  deploy and Front Door purge 00:06:02–00:12:41, success.
+- **The repaired file** (16,468 B) was served from 00:07:11 on
+  2026-12-03 (its Last-Modified).
+- **Checked on the live site** at 13:29–13:38 on 2026-12-03, not the
+  night before: the computer slept with the watcher mid-wait, so the
+  watcher's finish time is not the release's.
+  - The repaired file in 30 of 30 rounds.
+  - All 27 settings reopen the menu at phone size.
+  - The Screen Reader walk-through at desktop and phone size.
+  - Sequences A–D each ended "link: followed".
+  - The launch probe converged on six clean passes.
+  - Log: `C:\Amy\a11y-audit\results-2026-12-02\production-316-read-aloud.log`.
+- **Environments:** 316 was re-created by the release PR's own run and
+  deleted by name. On 2026-12-14 the list is production, 97 and 149.
+- **Not done:** no iPhone result for the reworked repair has been
+  reported, and the standing previews #97 and #149 were not refreshed
+  for #314–#316.
+
+## 2026-12-14 — body-contouring: Amy's own ATTIVA menu replaces the price table, and ATTIVA is bookable (operator decisions after the flag)
+
+**Context.** Amy is sending out an ATTIVA ad, her "Red Carpet ATTIVA
+Service Menu"; the operator pasted a picture of it on 2026-12-14. Its
+prices differ from the table the site had carried since 2026-11-06,
+built from a proposal slide with each price at the top of its range.
+The operator asked for the site's table to match the ad exactly. The
+ad ends with "Book Your ATTIVA Consultation", so the section's "Coming
+soon to Mobile Aesthetics." line and the film's burned-in "Coming to
+Mobile Aesthetics" heading are out of date.
+
+**The ad's menu, carried exactly.**
+- Face & Eyes: Face $5,000; Neck $3,000; Neck add-on $2,000; Eyes
+  $2,500; Upper OR lower eyes $1,250; and the Glow Up Special, Face,
+  Neck & Eyes, $8,000.
+- Body: Buttocks $6,500; Stomach $6,500, "Consultation required;
+  pricing based on size"; Arms $5,000; Small areas $2,500, "Armpits,
+  hands & more".
+- None of these strings trips a `lint:claims` pattern. They are
+  product pricing, with no count, interval, amount or duration.
+
+**Not carried from the ad:**
+- its title, which names the practice;
+- the "Meet your providers" heading and photo (two people; constraint 2);
+- its description line and tagline;
+- the maker's before/after photos and their credit line, which names
+  the device's maker, Aesthetic Management Partners (also the maker of
+  EXO|E and DE|RIVE). No site text names the maker;
+- its Book button.
+
+**Decisions (operator, 2026-12-14, in two dialogs).**
+1. **Bookable now.** The line becomes "Now at Mobile Aesthetics.", my
+   wording, to match the film's coming heading. The name is linked
+   through `PracticeLink` as before (constraint 2's seventh exception;
+   its list of mentions records the new wording).
+2. **The eye-area note is dropped**, to match the ad. Keeping it,
+   unstarred, under the Face & Eyes table was recommended: it was the
+   first menu's own caution for eye-area treatments. Suitability is
+   still routed by the lead line ("with the exact area defined at your
+   consultation"), the Stomach line's "Consultation required" and the
+   layout's medical disclaimer.
+3. **The film's heading becomes "Now at Mobile Aesthetics"** by a local
+   edit with no AI, the Re-Q handle-swap method of 2026-11-03.
+   Higgsfield's video tools redraw whole frames, faces and lettering
+   included, so they were recommended against. It ships separately.
+4. **The menu ships first**; the film follows in its own PR.
+
+**What was built.**
+- `body-contouring.mdx`:
+  - The line.
+  - The lead line, kept (my call; it is not in the ad).
+  - Two tables in a `.price-tables` row:
+    - "Face & Eyes" and "Body" in the ink header rows, beside "Price";
+    - a screen-reader caption each ("ATTIVA prices, Face & Eyes" and
+      "ATTIVA prices, Body");
+    - the two notes as sub-lines inside their row headers, so a screen
+      reader reads them with the price;
+    - the Glow Up Special as the Face & Eyes table's last row, an
+      ink-pink band with paper text (6.7:1).
+  - The asterisks and the eye note are gone.
+  - The film comment's "coming" sentence now says the line changed and
+    the heading waits for its edit.
+  - `clinicianApproved` resets (constraint 4).
+- `TreatmentLayout.astro`:
+  - The price-table block gains `.price-tables` and `.price-group`.
+    Each table is a flex item that keeps its own minimum width, so the
+    two stand side by side when both fit and stack when they don't.
+  - Also new: `.price-sub`, `.price-special`, `.price-special-name`,
+    and `overflow-wrap: anywhere` on the row headers.
+  - `.price-table-note` and the visible-caption rule go.
+- **Found while measuring.** The accessibility menu enlarges each text
+  element by the size it reads off it, so a span that only inherits its
+  size is enlarged twice, once through its cell. At 200% text the Glow
+  Up name came out at 68px. `.price-special-name` now sets its own
+  size, 1.0625rem, the body size. At 200% everything in the tables then
+  measures 34px, and the sub-lines 28px.
+
+**Measured** in headless Chrome, a fresh profile per run, with the menu
+text at 100% (nothing saved) and at 200% (the saved setting, as
+`test:a11y-interaction` sets it). Baseline: a build of `phase-c`
+(`597493d`).
+- **At 100%:** no sideways scroll at 320, 390, 768 or 1280 px. The
+  tables stand side by side (348 px each) at 768 and 1280 and stack at
+  320 and 390. Every word wraps at a space.
+- **At 200%:**
+  - The tables stay inside the page at every width. The old table
+    overflowed by 41 px at 320.
+  - At 320 a few words break inside themselves ("Buttocks", "Special")
+    rather than push the page sideways.
+  - The page still scrolls sideways at 320, 390 and 768 px (528, 459
+    and 212 px, the same before and after). The cause is the "Your
+    visit, step by step" list (`li.visit-steps__step`) on every
+    treatment page, not this change. Reported to the operator.
+- Both shared stylesheets are byte-identical to the baseline's.
+
+**Alternatives rejected.**
+- Keeping the eye note: recommended, declined.
+- One table with group rows: the ad has two panels.
+- A Higgsfield edit of the film.
+- Holding the menu for the film.
+
+**Consequences.**
+- Until the film's edit ships, its heading says "Coming to" beside a
+  line that says "Now at". The carousel's label for it ("ATTIVA is
+  coming to Amy's medspa") changes with the film.
+- The menu's prices are Amy's. A change to them is a content change:
+  Amy reads it, and the operator flips.
+- The page's practice links are unchanged (3).
+
+**Verification** (branch `content/attiva-menu`, local build).
+- `npm run verify` exit 0:
+  - `check:vendor`: the pinned builds;
+  - `astro check`: 0 errors;
+  - `lint:claims`, `lint:voice`, `lint:practice-link` (39 pages, 83
+    links) and `check:search-index`: green;
+  - pa11y: 52 of 52 URLs;
+  - Lighthouse assertions: 11 URLs, 33 runs;
+  - `test:search`: ok;
+  - `test:a11y-interaction`: ok, including no sideways scroll at 320 px
+    on 39 built pages and the menu's own checks.
+- The built page carries every price and label of the ad, two tables
+  with their captions, and the line linked. It has no asterisk and no
+  eye note.
+- `check:approvals` fails on body-contouring, as it must until the flip.
+
+**Records changed.**
+- CLAUDE.md: constraint 2's seventh exception (the list of mentions)
+  and constraint 3's ATTIVA paragraph.
+- BUILD_SPEC: the §7.11 brief and the §8.3 ATTIVA line.
+- CHANGELOG, and the sign-off sheet's body-contouring row.
+- The 2026-12-02 read-aloud entry gains its shipped record, above this
+  entry.

@@ -42,10 +42,11 @@ change lives in `docs/DECISIONS.md`; design specs live in
 - ATTIVA can be booked now: the section's line reads "Now at Mobile
   Aesthetics." (was "Coming soon to Mobile Aesthetics."). The film's
   own heading still says "Coming to" until its edit, next.
-- Nothing else from the ad comes onto the site. The page's approval
-  flag reset with the edit; Amy reads it on the PR preview before the
-  operator flips it.
-- DECISIONS 2026-12-14.
+- Nothing else from the ad comes onto the site.
+- The page's approval flag reset with the edit. Amy OK'd the menu and
+  the line, prices included, on the PR #317 preview, and the operator
+  flipped the flag in the same PR.
+- DECISIONS 2026-12-14 and its addendum.
 
 ### 2026-12-02 — Accessibility menu: its read-aloud tool no longer stops the page from working
 

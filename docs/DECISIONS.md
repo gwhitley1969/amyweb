@@ -19468,9 +19468,10 @@ text at 100% (nothing saved) and at 200% (the saved setting, as
   - At 320 a few words break inside themselves ("Buttocks", "Special")
     rather than push the page sideways.
   - The page still scrolls sideways at 320, 390 and 768 px (528, 459
-    and 212 px, the same before and after). The cause is the "Your
-    visit, step by step" list (`li.visit-steps__step`) on every
-    treatment page, not this change. Reported to the operator.
+    and 212 px, the same before and after), not because of this
+    change. The element that overflows is the "Your visit, step by
+    step" list (`li.visit-steps__step`); the cause is the menu's own
+    text sizing (the addendum below). Reported to the operator.
 - Both shared stylesheets are byte-identical to the baseline's.
 
 **Alternatives rejected.**
@@ -19510,3 +19511,24 @@ text at 100% (nothing saved) and at 200% (the saved setting, as
 - CHANGELOG, and the sign-off sheet's body-contouring row.
 - The 2026-12-02 read-aloud entry gains its shipped record, above this
   entry.
+
+**Addendum, 2026-12-15 — Amy's OK and the flip.** Amy read the menu
+and the "Now at" line on the PR #317 preview and OK'd them, prices
+included, relayed by the operator on 2026-12-15 ("Amy OK'd it").
+- The operator flipped `clinicianApproved` in the same PR (`c825dc5`,
+  constraint 4) with a one-line command, run beforehand against a
+  scratch copy of the file in a throwaway repo, with a stand-in word in
+  place of `true`. The commit changes that one line and keeps the
+  file's LF endings; `check:approvals` passes with 12 treatment files.
+- Corrected before merge: the measurements first named the "Your visit,
+  step by step" list as the cause of the sideways scroll at 200% text.
+  It is the element that overflows. The cause, traced on 2026-12-14 for
+  a repair, is the menu itself: when a page opens with a text size
+  saved, the widget reads each element's size after its parent has
+  already been enlarged, so text nested in other text grows once more
+  for each level. The trace found it at every saved size it tried, from
+  80% to 200%, and on every built page, not only those with the list.
+  The Glow Up name's 68 px above was the same defect. The gate's 320 px
+  check opens every page with nothing saved, so it does not see this.
+  A repair was drafted and is paused at the operator's word
+  (2026-12-15); the defect stays on the live site until one ships.

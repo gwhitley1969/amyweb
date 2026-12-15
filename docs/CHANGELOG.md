@@ -29,6 +29,18 @@ change lives in `docs/DECISIONS.md`; design specs live in
 
 ## After the relaunch (`phase-c`, then released into `main`)
 
+### 2026-12-15 — Body contouring: the ATTIVA price tables in a new order
+
+- The rows of both ATTIVA tables on /services/body-contouring run in a
+  new order, as the operator asked.
+- Face & Eyes: Upper OR lower eyes, Eyes, Neck add-on, Neck, Face, and
+  the Glow Up Special, still last and highlighted.
+- Body: Small areas, Arms, Stomach, Buttocks.
+- No price, name or note changed, and nothing else on the page did.
+- The page's approval flag reset with the edit. The order was OK'd on the
+  PR #319 preview, and the operator flipped the flag in the same PR.
+- DECISIONS 2026-12-15 and its addenda.
+
 ### 2026-12-15 — The ATTIVA film now says "Now at Mobile Aesthetics"
 
 - Amy's ATTIVA film, fifth in the home page's carousel and beside the

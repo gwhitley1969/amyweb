@@ -19532,3 +19532,45 @@ included, relayed by the operator on 2026-12-15 ("Amy OK'd it").
   check opens every page with nothing saved, so it does not see this.
   A repair was drafted and is paused at the operator's word
   (2026-12-15); the defect stays on the live site until one ships.
+
+## 2026-12-15 — body-contouring: the ATTIVA price tables' rows in the operator's order
+
+**Context.** The menu of 2026-12-14 went live on 2026-12-15 with its
+rows in the order Amy's ad prints them. The same morning the operator
+was asked to change the order in both tables, and gave it.
+
+**Decision (operator, 2026-12-15).**
+- Face & Eyes: Upper OR lower eyes, Eyes, Neck add-on, Neck, Face, Glow
+  Up Special. It was Face, Neck, Neck add-on, Eyes, Upper OR lower eyes,
+  Glow Up Special.
+- Body: Small areas, Arms, Stomach, Buttocks. It was Buttocks, Stomach,
+  Arms, Small areas.
+
+Both are the ad's order reversed, with the Glow Up Special kept last.
+
+**What was built.** In `body-contouring.mdx` each row moved whole, by a
+script that moves the markup and retypes none of it, so the prices, the
+names, the two notes and the screen-reader text are the approved ones.
+The comment above the tables says the order is the operator's.
+`clinicianApproved` resets (constraint 4). No style changed.
+
+**Alternatives rejected.** Holding this for the film's heading edit,
+which changes the same page: the two are independent, and this one is
+ready first.
+
+**Consequences.** The site's menu still carries the ad's words and
+prices, but no longer its order. The 2026-12-14 entry's "carried
+exactly" holds for the words and prices only.
+
+**Verification** (branch `content/attiva-price-order`, local build).
+- `npm run verify` exit 0: the fast gates, 52 of 52 pa11y URLs, the
+  Lighthouse assertions, `test:search` and `test:a11y-interaction`.
+- The built page read back row by row: both orders as above, each name
+  with its own price and note.
+- Looked at in headless Chrome at 1280 and 390 px; no sideways scroll.
+- Both shared stylesheets are byte-identical to the 2026-12-14 build's.
+- `check:approvals` fails on body-contouring, as it must until the flip.
+
+**Records changed.** BUILD_SPEC §7.11, CHANGELOG, the sign-off sheet's
+body-contouring row, and this entry. #317's shipped record is written
+with the film's heading edit, not here.

@@ -869,11 +869,15 @@ DECISIONS 2026-10-02.)*
     Beside it, the home carousel's ATTIVA reel (constraint 3's
     overrides, extended to this page). Under it, since 2026-12-14
     (operator direction — DECISIONS same date), Amy's own ATTIVA menu,
-    exactly as her ATTIVA ad prints it, after a lead line ("ATTIVA
+    in her ATTIVA ad's own words and prices, after a lead line ("ATTIVA
     prices: per treatment, with the exact area defined at your
     consultation."): a Face & Eyes table (five areas and the Glow Up
     Special for face, neck and eyes) and a Body table (four areas, two
-    with her own notes), side by side where both fit. It replaced the
+    with her own notes), side by side where both fit. Since 2026-12-15
+    (operator direction — DECISIONS same date) the rows run in the
+    operator's order, not the ad's: Upper OR lower eyes, Eyes, Neck
+    add-on, Neck, Face, Glow Up Special; and Small areas, Arms, Stomach,
+    Buttocks. The menu replaced the
     2026-11-06 table, which had carried the proposal slide's seven
     areas at the top of each range and an eye-area note routing those
     rows to Amy's suitability assessment; the note came off with it, to

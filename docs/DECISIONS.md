@@ -19664,6 +19664,18 @@ its new heading, relayed by the operator the same day ("Amy OK'd it").
 - The tables' new row order (gwhitley1969/amyweb#319) is a separate
   change with its own approval; this OK does not cover it.
 
+**Addendum, 2026-12-15 — the shipped record.** Written in the next pull
+request, the tables', as the faster release routine has it.
+- #320 merged into `phase-c` at 16:27:46 UTC as `a3805ae`. Release #321
+  merged into `main` at 16:27:54 as `ada9d57`, and `phase-c` was
+  fast-forwarded to it.
+- Production run 49589542541: verify 16:28:00–16:41:12, deploy
+  16:41:15–16:47:40, success. The live page still answered with the old
+  film at 16:41:43, and with the new one three times in a row at
+  16:42:48. The operator saw it live the same hour.
+- Not in hand when this was written: the launch probe's result after this
+  release. The film's own session was still running its checks.
+
 ## 2026-12-15 — body-contouring: the ATTIVA price tables' rows in the operator's order
 
 **Context.** The menu of 2026-12-14 went live on 2026-12-15 with its
@@ -19717,3 +19729,13 @@ merge.
 - On the merged tree: `npm run verify` exit 0, 52 of 52 pa11y URLs; the
   built page carries both the new film and the new order; both shared
   stylesheets unchanged; `check:approvals` fails on body-contouring only.
+
+**Addendum, 2026-12-15 — the OK and the flip.** The order was OK'd on the
+PR #319 preview, relayed by the operator the same day ("Yes, OK'd"), with
+the word to release it.
+- The preview was checked first: the new film and the new order together,
+  25 answers out of 25.
+- The operator flipped `clinicianApproved` in the same PR (`378e785`,
+  constraint 4) with a one-line command tested beforehand on a scratch
+  copy. The commit changes that one line; `check:approvals` passes with
+  12 treatment files.

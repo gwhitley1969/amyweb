@@ -368,7 +368,10 @@ To add or swap a film:
    `commercial-attiva.mp4`) is the first film made by this step
    itself: −4.3 dB to −18.0 LUFS, at `-crf 18` rather than 23, because
    a reel of mostly still slides came out at 1.96 MB and its slide text
-   needed the bits (2.9 MB at 18; DECISIONS same date). The Re-Q reel
+   needed the bits (2.9 MB at 18; DECISIONS same date). Since
+   2026-12-15 it is `commercial-attiva-now.mp4`, its burned-in heading
+   changed by a local edit (`C:\Amy\attiva-film`, README and scripts),
+   encoded with the same settings (DECISIONS same date). The Re-Q reel
    (2026-11-03, `commercial-req.mp4`) skips the picture encode: its
    master, the approved edit, is already H.264 High, yuv420p, BT.709 and
    faststart, so its picture is copied bit for bit (`-c:v copy`) and only
@@ -439,7 +442,8 @@ To add or swap a film:
 `commercial-<name>-sound.mp4` files as published, `build.sh`, which
 rebuilds them from the masters, `attiva\` with the ATTIVA reel's
 `commercial-attiva.mp4`, its poster and `build-attiva.sh` (since
-2026-10-29), `req\` with the Re-Q reel's `commercial-req.mp4`, its poster
+2026-10-29; `commercial-attiva-now.mp4` and its poster beside them since
+2026-12-15, built in `C:\Amy\attiva-film`), `req\` with the Re-Q reel's `commercial-req.mp4`, its poster
 and `build-req.sh` (since 2026-11-03), and the browser tests of the Sound and CC buttons. Two things those tests rely on. Test code must carry no
 user gesture, or a browser's refusal to start sound cannot be seen
 (Puppeteer's `page.evaluate` grants one; the Chrome runs use a CDP

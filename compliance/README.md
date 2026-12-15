@@ -107,7 +107,10 @@ page of its provider brochure, and the device's screen readouts, none
 of which its caption file carries (since 2026-11-06 the same rendition,
 poster and caption file also play in the ATTIVA section of
 /services/body-contouring, beside that page's ATTIVA prices, the film's
-second placement, under the same overrides — DECISIONS same date); and,
+second placement, under the same overrides — DECISIONS same date; since
+2026-12-15 the film is `commercial-attiva-now`, its burned-in heading
+changed by a local edit, and its caption file names the new heading —
+DECISIONS same date); and,
 since 2026-11-03, a Re-Q Health
 reel carried as edited — the maker's rep's handle replaced with Amy's,
 and constraint-3 overrides for its packaging, a brand the site's copy

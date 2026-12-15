@@ -19533,6 +19533,137 @@ included, relayed by the operator on 2026-12-15 ("Amy OK'd it").
   A repair was drafted and is paused at the operator's word
   (2026-12-15); the defect stays on the live site until one ships.
 
+**Addendum, 2026-12-15 — the shipped record.** Written in the next pull
+request, the film's, as the faster release routine has it.
+- #317 merged into `phase-c` at 14:27:56 UTC as `9a0a08c`, on the
+  operator's "Ship it"; its preview had redeployed with the flip and
+  answered seven requests in a row with the menu. Release #318 merged
+  into `main` at 14:28:25 as `accc72c`, and `phase-c` was
+  fast-forwarded to it.
+- Production run 49563253296: verify 14:28:30–14:42:07, deploy
+  14:42:09–14:48:08, success. The live page first answered with the menu
+  at 14:43:43, and by 14:44:12 had done so six times in a row
+  cache-busted and once plain.
+- The launch probe then passed six times in a row over its 22 routes,
+  finished at 14:55:18.
+- #318's preview deployed after its own close job had run, so
+  environment 318 was left behind. It was deleted by name; the list is
+  production, 97 and 149.
+
+## 2026-12-15 — The ATTIVA film's heading reads "Now at Mobile Aesthetics" (operator direction; a local edit, no AI)
+
+**Context.** ATTIVA can be booked since 2026-12-14, and the line beside
+the film says "Now at Mobile Aesthetics." The film itself, fifth in the
+home carousel and beside Amy's menu on /services/body-contouring, still
+said "Coming to Mobile Aesthetics" on every frame. On 2026-12-14 the
+operator asked for the words to be changed, perhaps with Higgsfield, and
+chose a local edit with no AI (recommended: AI video tools redraw whole
+frames, faces and lettering included). The operator approved the draft on
+2026-12-15 ("Approved, go ahead").
+
+**Decision.** The two words "Coming to" become "Now at". Everything else
+in the film stays as Amy made it.
+
+**The edit** (`C:\Amy\attiva-film`: README, scripts, draft).
+- Amy's master (`ATTIVA.mp4`, sha256 `81d2bb2e…`) was only read. The
+  work is done on the film's own brightness and colour planes, with no
+  conversion, so every byte outside a box of x 40–281, y 236–305 is
+  the master's until the web encode.
+- **Letters.** The o and the t are the old heading's own pixels. N, w and
+  a are drawn to the old letters' measured stroke, slant and curves, with
+  the outline and soft shadow fitted to the real ones. "Mobile
+  Aesthetics" is not touched.
+- **What the old words had covered** was repaired scene by scene:
+  - the black bands and the wall behind Amy and her guests, from what
+    surrounds them;
+  - the device's housing, its edge carried along its own line, and the
+    first tile of its badge, copied from the last (the same letter);
+  - the maker's logo on the brochure page, redrawn from the parts that
+    showed and from the same logo on the slides. Told to the operator
+    with the draft. No claim, readout or sentence was added or changed.
+- **The line sits 33 px right of the middle** of the 720 px frame, because
+  "Now at" is shorter. Moving the whole line was tried and rejected: it
+  uncovers the device's screen, and filling that in wiped out the
+  temperature digits. Told to the operator with the draft.
+
+**The web film.** `commercial-attiva-now.mp4`, a new name because the
+media host ignores query strings; same settings as its predecessor
+(CRF 18, −4.3 dB).
+- 2,924,666 B, sha256
+  `b84873a3faac7af6c661b2c7045ee0e92d0ea27b8cb145ed3ab40bb3c66d8ff1`;
+  966 frames, 32.2 s; −18.0 LUFS, peak −4.1 dBFS.
+- Its sound decodes to the same MD5 as the film it replaces. Outside the
+  box its picture measures 50.8 dB against the master (worst frame 44.8).
+- Uploaded 2026-12-15, 15:01 UTC. A range request answers 206 with the
+  right size, and the file downloaded back matches byte for byte.
+- The poster is the same moment, 0.2 s: `commercial-attiva-now-poster.jpg`,
+  66,256 B (67,899 B before).
+
+**On the site.**
+- The carousel's slide: the new film, poster and caption file, and the
+  label "ATTIVA is now at Amy's medspa" (was "ATTIVA is coming to Amy's
+  medspa").
+- The body-contouring player: the same three, and "announcing ATTIVA at
+  the medspa" in its label (was "as coming to the medspa").
+- The caption file's note names the new heading. Its two `[Music]` cues
+  are unchanged.
+- The old poster and caption file leave the repo. The old film stays on
+  the media host: the standing previews #97 and #149 still load it.
+- `clinicianApproved` resets on body-contouring (constraint 4).
+
+**What does not change.** Every override the film carries: the maker's
+slides and brochure, the readouts, the song, the two placements and their
+terms (DECISIONS 2026-10-29 and 2026-11-06). The edit adds no claim. The
+film is Amy's own, so the rule that maker films carry as-is does not
+govern it; the maker's logo and badge inside it were repaired to look as
+they do elsewhere in the film.
+
+**Alternatives rejected.**
+- An AI edit of the film.
+- A caption or banner over the old words.
+- Centring the line, for the reason above.
+- The same file name, replaced in place: the edge keeps a film for a day.
+
+**Consequences.**
+- The film, the page's line and the carousel's label now say the same.
+- A later change to the heading starts from `C:\Amy\attiva-film`.
+
+**Verification** (branch `feat/attiva-film-now`, local).
+- `npm run verify` exit 0:
+  - `astro check`: 0 errors; `lint:claims`, `lint:voice`,
+    `lint:practice-link` (39 pages, 83 links) and
+    `check:search-index`: green;
+  - pa11y: 52 of 52 URLs;
+  - Lighthouse: every assertion passed; the home page loads 353,379 B of
+    its 358,400 B budget;
+  - `test:search` and `test:a11y-interaction`: ok.
+- Both shared stylesheets are byte-identical to `phase-c`'s.
+- The carousel's own tests, on this build with the published films: all
+  seven hand-overs with Sound on, in Chrome; the Sound, CC and pause run
+  in Chrome and Firefox; no console errors.
+- `check:approvals` fails on body-contouring, as it must until the flip.
+- Not checked: Safari and an iPhone.
+
+**Records changed.** CLAUDE.md (constraint 3's three ATTIVA passages);
+BUILD_SPEC §7.11, §8 and §9's carousel paragraph; compliance/README;
+RUNBOOK; RELAUNCH's probe targets; CHANGELOG; the sign-off sheet's
+body-contouring row; and #317's shipped record, above this entry.
+
+**Addendum, 2026-12-15 — Amy's OK and the flip.** Amy OK'd the film with
+its new heading, relayed by the operator the same day ("Amy OK'd it").
+- She was given the PR #320 preview and the film's own address on the
+  media host. The preview had first dropped to Azure's 404 every few
+  minutes, even after 240 clean requests in a row; a rerun of its
+  deploy settled it, and the links went out after ten minutes without a
+  miss, 80 further clean loads, and the film playing on the page at
+  desktop and phone size.
+- The operator flipped `clinicianApproved` in the same PR (`dd55273`,
+  constraint 4) with a one-line command tested beforehand on a scratch
+  copy. The commit changes that one line; `check:approvals` passes with
+  12 treatment files.
+- The tables' new row order (gwhitley1969/amyweb#319) is a separate
+  change with its own approval; this OK does not cover it.
+
 ## 2026-12-15 — body-contouring: the ATTIVA price tables' rows in the operator's order
 
 **Context.** The menu of 2026-12-14 went live on 2026-12-15 with its
@@ -19574,3 +19705,15 @@ exactly" holds for the words and prices only.
 **Records changed.** BUILD_SPEC §7.11, CHANGELOG, the sign-off sheet's
 body-contouring row, and this entry. #317's shipped record is written
 with the film's heading edit, not here.
+
+**Addendum, 2026-12-15 — brought level with the film's release.** #320
+and its release #321 changed the same page after this branch was cut, so
+`phase-c` at `ada9d57` was merged in before this pull request's own
+merge.
+- The page file merged on its own. CHANGELOG, this log and the sign-off
+  sheet's body-contouring row were resolved by hand, both sides kept.
+- `clinicianApproved` stays `false`. Amy's OK on #320 was for the film
+  only; the order has its own.
+- On the merged tree: `npm run verify` exit 0, 52 of 52 pa11y URLs; the
+  built page carries both the new film and the new order; both shared
+  stylesheets unchanged; `check:approvals` fails on body-contouring only.

@@ -861,19 +861,28 @@ DECISIONS 2026-10-02.)*
     The heat is designed to tighten existing collagen and to support the
     skin's own production of new collagen and elastin." Design intent
     only: never an immediate result, a time frame, or fibroblast
-    activity. A line above it reads "Coming soon to Mobile Aesthetics."
-    (not yet bookable, operator, same date; the practice's name linked
-    through `PracticeLink`, constraint 2's seventh exception), and no
-    booking link sits in the section. Beside it, the home carousel's
-    ATTIVA reel (constraint 3's overrides, extended to this page). Under
-    it, a price table per treatment by area, each price the top of the
-    operator's proposed range: seven areas from the under-eye area to
-    the body; the two eye-area rows carry an asterisk whose note routes
-    them to Amy's suitability assessment at a consultation. No
-    regulatory status is ever stated for the device (none could be
-    confirmed, DECISIONS 2026-10-29); no session counts, intervals,
-    downtime or results timelines. Four of the seven areas are on the
-    face or around the eyes, on a page named for the body: the
+    activity. A line above it reads "Now at Mobile Aesthetics." (ATTIVA
+    bookable since 2026-12-14, operator; "Coming soon to Mobile
+    Aesthetics." before; the practice's name linked through
+    `PracticeLink`, constraint 2's seventh exception), and no booking
+    link sits in the section: the page's own Book buttons serve it.
+    Beside it, the home carousel's ATTIVA reel (constraint 3's
+    overrides, extended to this page). Under it, since 2026-12-14
+    (operator direction — DECISIONS same date), Amy's own ATTIVA menu,
+    exactly as her ATTIVA ad prints it, after a lead line ("ATTIVA
+    prices: per treatment, with the exact area defined at your
+    consultation."): a Face & Eyes table (five areas and the Glow Up
+    Special for face, neck and eyes) and a Body table (four areas, two
+    with her own notes), side by side where both fit. It replaced the
+    2026-11-06 table, which had carried the proposal slide's seven
+    areas at the top of each range and an eye-area note routing those
+    rows to Amy's suitability assessment; the note came off with it, to
+    match the ad, after the flag (keeping it was recommended). Nothing
+    else from the ad comes onto the site. No regulatory status is ever
+    stated for the device (none could be confirmed, DECISIONS
+    2026-10-29); no session counts, intervals, downtime or results
+    timelines. Five of the menu's areas, and the Glow Up Special, are on
+    the face or around the eyes, on a page named for the body: the
     operator's placement, recorded after the flag. The Evolve lines
     that had spoken for the whole page were scoped to Evolve: the deck
     opens "Evolve:", and "means one thing" became "starts with". The
@@ -1142,8 +1151,9 @@ DECISIONS 2026-10-02.)*
    decisions after the compliance flags, DECISIONS same date; the cut
    was recommended again for this page and declined) the same film
    also plays, whole, in the ATTIVA section of /services/body-contouring,
-   directly above that page's ATTIVA price table, so the maker's
-   results-comparison slides play beside prices; same terms.
+   directly above that page's ATTIVA price menu (Amy's own since
+   2026-12-14), so the maker's results-comparison slides play beside
+   prices; same terms.
    And a Re-Q Health reel of its skincare, the home carousel's fourth
    film since 2026-11-03 (`commercial-req`; operator overrides after the
    compliance flags, DECISIONS same date), carried as edited (the

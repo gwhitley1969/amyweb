@@ -142,8 +142,9 @@ silently following it. Known superseded points from earlier briefs:
    one sentence and one FAQ answer on /services/skincare, the
    home carousel's heading, (2026-09-30) the line above the home
    hero's "Harrisburg, NC · By appointment", and (2026-11-06) the
-   ATTIVA section's "Coming soon to Mobile Aesthetics." line on
-   /services/body-contouring. The destination was screened again that
+   ATTIVA section's line on /services/body-contouring ("Now at Mobile
+   Aesthetics." since 2026-12-14, when ATTIVA became bookable; "Coming
+   soon to Mobile Aesthetics." before). The destination was screened again that
    day and still lists the location's other providers. Fixed terms:
    the link text is the practice's name and nothing else; the
    destination is that one address; a new tab, `noopener`, the
@@ -773,11 +774,14 @@ silently following it. Known superseded points from earlier briefs:
      ATTIVA section of /services/body-contouring, autoplaying muted in
      view, sound one tap away (in-class for the autoplay rule: Amy's
      own film, music with no speech), with its captions showing. That
-     section sits directly above the page's ATTIVA price table, so the
-     maker's results-comparison slides now play beside prices. The
-     section's line says ATTIVA is coming soon, as the film's heading
-     does; once it has arrived both are out of date, and the line, the
-     table and the film are the operator's to change. Fixed terms: this
+     section sits directly above the page's ATTIVA price menu (since
+     2026-12-14 Amy's own, from her ATTIVA ad — DECISIONS same date), so
+     the maker's results-comparison slides play beside prices. ATTIVA is
+     bookable since 2026-12-14 (operator) and the section's line says
+     "Now at"; the film's heading still says the device is coming until
+     its local edit to "Now at Mobile Aesthetics" (no AI, the Re-Q
+     method; operator direction, same date) ships. The line, the menu and
+     the film are the operator's to change. Fixed terms: this
      film and its poster, in the carousel and in that section; no text
      from the slides, the brochure or the device's screens is ever
      restated in site text — copy, the slide's label, the player's

@@ -40,9 +40,10 @@ change lives in `docs/DECISIONS.md`; design specs live in
 - The film's name in the carousel reads "ATTIVA is now at Amy's medspa"
   (was "ATTIVA is coming to Amy's medspa"). Its description on
   /services/body-contouring and its caption file changed to match.
-- The body-contouring page's approval flag reset with the edit; Amy
-  looks at the film on the PR preview before the operator flips it.
-- DECISIONS 2026-12-15.
+- The body-contouring page's approval flag reset with the edit. Amy
+  OK'd the film for PR #320, and the operator flipped the flag in the
+  same PR.
+- DECISIONS 2026-12-15 and its addendum.
 
 ### 2026-12-14 — Body contouring: Amy's own ATTIVA menu, and ATTIVA is bookable
 

@@ -19648,3 +19648,18 @@ they do elsewhere in the film.
 BUILD_SPEC §7.11, §8 and §9's carousel paragraph; compliance/README;
 RUNBOOK; RELAUNCH's probe targets; CHANGELOG; the sign-off sheet's
 body-contouring row; and #317's shipped record, above this entry.
+
+**Addendum, 2026-12-15 — Amy's OK and the flip.** Amy OK'd the film with
+its new heading, relayed by the operator the same day ("Amy OK'd it").
+- She was given the PR #320 preview and the film's own address on the
+  media host. The preview had first dropped to Azure's 404 every few
+  minutes, even after 240 clean requests in a row; a rerun of its
+  deploy settled it, and the links went out after ten minutes without a
+  miss, 80 further clean loads, and the film playing on the page at
+  desktop and phone size.
+- The operator flipped `clinicianApproved` in the same PR (`dd55273`,
+  constraint 4) with a one-line command tested beforehand on a scratch
+  copy. The commit changes that one line; `check:approvals` passes with
+  12 treatment files.
+- The tables' new row order (gwhitley1969/amyweb#319) is a separate
+  change with its own approval; this OK does not cover it.

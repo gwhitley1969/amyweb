@@ -867,7 +867,9 @@ DECISIONS 2026-10-02.)*
     `PracticeLink`, constraint 2's seventh exception), and no booking
     link sits in the section: the page's own Book buttons serve it.
     Beside it, the home carousel's ATTIVA reel (constraint 3's
-    overrides, extended to this page). Under it, since 2026-12-14
+    overrides, extended to this page), its burned-in heading "Now at
+    Mobile Aesthetics" since 2026-12-15, as the line above says
+    (DECISIONS same date). Under it, since 2026-12-14
     (operator direction — DECISIONS same date), Amy's own ATTIVA menu,
     exactly as her ATTIVA ad prints it, after a lead line ("ATTIVA
     prices: per treatment, with the exact area defined at your
@@ -1018,8 +1020,8 @@ DECISIONS 2026-10-02.)*
    excluded); no label or packaging text from it is ever restated in
    site text, the slide's label and the captions file included; same
    terms. And the home carousel's fourth film from 2026-10-29, fifth
-   since 2026-11-03 (`commercial-attiva`,
-   DECISIONS 2026-10-29), Amy's ATTIVA reel, carried whole: the
+   since 2026-11-03 (`commercial-attiva-now` since 2026-12-15,
+   `commercial-attiva` before; DECISIONS 2026-10-29), Amy's ATTIVA reel, carried whole: the
    device's screen (in the opening shot and on the poster) and the
    maker's brochure page show thermal readouts with power, time,
    temperature and energy values (the console-readout class of the
@@ -1135,8 +1137,10 @@ DECISIONS 2026-10-02.)*
    else in site text.
    And Amy's own reel announcing the ATTIVA device, the home carousel's
    fourth film from 2026-10-29 and fifth since 2026-11-03
-   (`commercial-attiva`; operator overrides
-   after the compliance flags, DECISIONS same date; cutting the maker's
+   (`commercial-attiva-now` since 2026-12-15, its heading changed from
+   "Coming to" to "Now at Mobile Aesthetics" by a local edit with no
+   AI, DECISIONS that date; `commercial-attiva` before; operator
+   overrides after the compliance flags, DECISIONS 2026-10-29; cutting the maker's
    material was recommended and declined), carried whole: three of the
    maker's slides, each a results-comparison photo pair labelled as
    taken immediately after a treatment (eyes, neck, and a body area),
@@ -1404,7 +1408,8 @@ action.
   readouts — §8; its two guests released and not providers at the
   location — DECISIONS same date; since 2026-11-06 the same rendition,
   poster and caption file also play on /services/body-contouring,
-  DECISIONS same date); an Evolus co-op Jeuveau spot carried AS-IS
+  DECISIONS same date; since 2026-12-15 its heading reads "Now at
+  Mobile Aesthetics", a local edit, DECISIONS same date); an Evolus co-op Jeuveau spot carried AS-IS
   with complete FDA safety information (never trimmed or cropped;
   `object-fit: contain` is a compliance requirement); and the Mobile
   Aesthetics team film (2026-08-17: constraint-2 operator override
@@ -1422,8 +1427,9 @@ action.
   SOUND (2026-09-30, Amy's request — DECISIONS same date): the
   renditions carry each film's own sound (`commercial-<name>-sound.mp4`;
   the picture is the earlier silent file's, copied bit for bit; the
-  ATTIVA reel's `commercial-attiva.mp4`, added 2026-10-29, never had a
-  silent file and is encoded from its master with its sound; the Re-Q
+  ATTIVA reel, added 2026-10-29, never had a silent file:
+  `commercial-attiva-now.mp4` (since 2026-12-15) is encoded from the
+  heading's edit of its master, with the master's sound; the Re-Q
   reel's `commercial-req.mp4`, added 2026-11-03, never had one either:
   its picture is the approved edit's, copied bit for bit; one
   plain volume offset per film brings them to a common level) and

@@ -138,7 +138,8 @@ check will refuse it. On a branch off `main`:
   hormone-optimization Biote film `biote-why.mp4` (2026-10-02) + the
   laser page's IPL-session film `ipl-visit.mp4` (2026-10-02) + the
   skin-rejuvenation page's EXO|E reel `exoie-reel.mp4` (2026-11-05) + the
-  body-contouring page's ATTIVA reel `commercial-attiva.mp4` (2026-11-06;
+  body-contouring page's ATTIVA reel `commercial-attiva-now.mp4`
+  (2026-12-15, its heading edited; `commercial-attiva.mp4` from 2026-11-06;
   the carousel's own ATTIVA rendition, in a second placement — the
   carousel list above was not brought up to date for the ATTIVA film,
   and stays as it is) — the viewfinder film

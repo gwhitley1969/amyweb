@@ -29,6 +29,22 @@ change lives in `docs/DECISIONS.md`; design specs live in
 
 ## After the relaunch (`phase-c`, then released into `main`)
 
+### 2026-12-15 — The ATTIVA film now says "Now at Mobile Aesthetics"
+
+- Amy's ATTIVA film, fifth in the home page's carousel and beside the
+  ATTIVA menu on /services/body-contouring, said "Coming to Mobile
+  Aesthetics" in every shot. It now says "Now at Mobile Aesthetics".
+- Only those first two words changed, by a local edit with no AI.
+  The new letters are drawn to match the old ones. The length, the song
+  and the rest of the picture are the same.
+- The film's name in the carousel reads "ATTIVA is now at Amy's medspa"
+  (was "ATTIVA is coming to Amy's medspa"). Its description on
+  /services/body-contouring and its caption file changed to match.
+- The body-contouring page's approval flag reset with the edit. Amy
+  OK'd the film for PR #320, and the operator flipped the flag in the
+  same PR.
+- DECISIONS 2026-12-15 and its addendum.
+
 ### 2026-12-14 — Body contouring: Amy's own ATTIVA menu, and ATTIVA is bookable
 
 - The ATTIVA price table on /services/body-contouring is replaced by
@@ -41,12 +57,13 @@ change lives in `docs/DECISIONS.md`; design specs live in
   note was dropped to match the ad, at the operator's choice.
 - ATTIVA can be booked now: the section's line reads "Now at Mobile
   Aesthetics." (was "Coming soon to Mobile Aesthetics."). The film's
-  own heading still says "Coming to" until its edit, next.
+  own heading followed on 2026-12-15.
 - Nothing else from the ad comes onto the site.
 - The page's approval flag reset with the edit. Amy OK'd the menu and
   the line, prices included, on the PR #317 preview, and the operator
   flipped the flag in the same PR.
-- DECISIONS 2026-12-14 and its addendum.
+- Live since 2026-12-15, 14:43 UTC (9:43 a.m. in Harrisburg).
+- DECISIONS 2026-12-14 and its addenda.
 
 ### 2026-12-02 — Accessibility menu: its read-aloud tool no longer stops the page from working
 

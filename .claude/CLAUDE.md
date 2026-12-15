@@ -369,7 +369,9 @@ silently following it. Known superseded points from earlier briefs:
      *Thirteenth pixel-level override, the tenth under this bullet
      (operator override after the compliance flag — DECISIONS
      2026-10-29): the home carousel's fourth film from 2026-10-29 and
-     fifth since 2026-11-03 (`commercial-attiva`),
+     fifth since 2026-11-03 (`commercial-attiva-now` since 2026-12-15,
+     its heading edited — the claims bullet's clause;
+     `commercial-attiva` before),
      Amy's own reel announcing the ATTIVA device, carried whole. The
      device's screen — in the opening shot and on the film's poster —
      shows a thermal image with power, time and temperature readouts,
@@ -541,8 +543,8 @@ silently following it. Known superseded points from earlier briefs:
      bounded `[Music]` cues and never writes out their words. One more
      since 2026-10-29, by that route (DECISIONS same date): the
      Instagram-library song on the carousel's ATTIVA film
-     (`commercial-attiva`), which starts muted like every carousel
-     film, sound one tap away; its caption file marks it with bounded
+     (`commercial-attiva-now` since 2026-12-15, the same sound),
+     which starts muted like every carousel film, sound one tap away; its caption file marks it with bounded
      `[Music]` cues and never writes out any words. Since 2026-11-06,
      by that route (DECISIONS same date), the same rendition and its
      song play in a second placement, the ATTIVA section of
@@ -746,7 +748,8 @@ silently following it. Known superseded points from earlier briefs:
      collective voice, the voice convention's third.)
      And Amy's own reel announcing the ATTIVA device, the home
      carousel's fourth film from 2026-10-29 and fifth since 2026-11-03
-     (`commercial-attiva`;
+     (`commercial-attiva-now` since 2026-12-15, `commercial-attiva`
+     before;
      operator overrides after the compliance flags — DECISIONS same
      date; cutting the maker's material at 0:04–0:20 was recommended
      and declined), carried WHOLE: three of the maker's slides, each a
@@ -763,9 +766,14 @@ silently following it. Known superseded points from earlier briefs:
      not be confirmed from a primary source that day; the film states
      none, and no site text ever states one. The two guests on camera
      with Amy are released and are not providers at the location
-     (operator, same date). Its burned-in heading says the device is
-     coming to the practice; once it has arrived the film is out of
-     date, and swapping or retiring it is the operator's call. Its song
+     (operator, same date). Its burned-in heading reads "Now at Mobile
+     Aesthetics" since 2026-12-15 (operator direction 2026-12-14, the
+     draft approved 2026-12-15 — DECISIONS that date), changed from
+     "Coming to" by a local edit with no AI: only those two words, and
+     what they had covered, which took in part of the maker's logo on
+     the brochure page and one tile of the badge on the device, both
+     redrawn from the film's own pixels and shapes; nothing else in the
+     picture was edited. Its song
      plays under the music override above. Since 2026-11-06 (operator
      decisions after the compliance flags — DECISIONS same date; the
      16-second cut without the maker's slides and brochure was
@@ -778,9 +786,8 @@ silently following it. Known superseded points from earlier briefs:
      2026-12-14 Amy's own, from her ATTIVA ad — DECISIONS same date), so
      the maker's results-comparison slides play beside prices. ATTIVA is
      bookable since 2026-12-14 (operator) and the section's line says
-     "Now at"; the film's heading still says the device is coming until
-     its local edit to "Now at Mobile Aesthetics" (no AI, the Re-Q
-     method; operator direction, same date) ships. The line, the menu and
+     "Now at", as the film's heading does since 2026-12-15. The line, the
+     menu and
      the film are the operator's to change. Fixed terms: this
      film and its poster, in the carousel and in that section; no text
      from the slides, the brochure or the device's screens is ever

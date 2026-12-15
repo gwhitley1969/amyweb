@@ -19663,3 +19663,79 @@ its new heading, relayed by the operator the same day ("Amy OK'd it").
   12 treatment files.
 - The tables' new row order (gwhitley1969/amyweb#319) is a separate
   change with its own approval; this OK does not cover it.
+
+**Addendum, 2026-12-15 — the shipped record.** Written in the next pull
+request, the tables', as the faster release routine has it.
+- #320 merged into `phase-c` at 16:27:46 UTC as `a3805ae`. Release #321
+  merged into `main` at 16:27:54 as `ada9d57`, and `phase-c` was
+  fast-forwarded to it.
+- Production run 49589542541: verify 16:28:00–16:41:12, deploy
+  16:41:15–16:47:40, success. The live page still answered with the old
+  film at 16:41:43, and with the new one three times in a row at
+  16:42:48. The operator saw it live the same hour.
+- Not in hand when this was written: the launch probe's result after this
+  release. The film's own session was still running its checks.
+
+## 2026-12-15 — body-contouring: the ATTIVA price tables' rows in the operator's order
+
+**Context.** The menu of 2026-12-14 went live on 2026-12-15 with its
+rows in the order Amy's ad prints them. The same morning the operator
+was asked to change the order in both tables, and gave it.
+
+**Decision (operator, 2026-12-15).**
+- Face & Eyes: Upper OR lower eyes, Eyes, Neck add-on, Neck, Face, Glow
+  Up Special. It was Face, Neck, Neck add-on, Eyes, Upper OR lower eyes,
+  Glow Up Special.
+- Body: Small areas, Arms, Stomach, Buttocks. It was Buttocks, Stomach,
+  Arms, Small areas.
+
+Both are the ad's order reversed, with the Glow Up Special kept last.
+
+**What was built.** In `body-contouring.mdx` each row moved whole, by a
+script that moves the markup and retypes none of it, so the prices, the
+names, the two notes and the screen-reader text are the approved ones.
+The comment above the tables says the order is the operator's.
+`clinicianApproved` resets (constraint 4). No style changed.
+
+**Alternatives rejected.** Holding this for the film's heading edit,
+which changes the same page: the two are independent, and this one is
+ready first.
+
+**Consequences.** The site's menu still carries the ad's words and
+prices, but no longer its order. The 2026-12-14 entry's "carried
+exactly" holds for the words and prices only.
+
+**Verification** (branch `content/attiva-price-order`, local build).
+- `npm run verify` exit 0: the fast gates, 52 of 52 pa11y URLs, the
+  Lighthouse assertions, `test:search` and `test:a11y-interaction`.
+- The built page read back row by row: both orders as above, each name
+  with its own price and note.
+- Looked at in headless Chrome at 1280 and 390 px; no sideways scroll.
+- Both shared stylesheets are byte-identical to the 2026-12-14 build's.
+- `check:approvals` fails on body-contouring, as it must until the flip.
+
+**Records changed.** BUILD_SPEC §7.11, CHANGELOG, the sign-off sheet's
+body-contouring row, and this entry. #317's shipped record is written
+with the film's heading edit, not here.
+
+**Addendum, 2026-12-15 — brought level with the film's release.** #320
+and its release #321 changed the same page after this branch was cut, so
+`phase-c` at `ada9d57` was merged in before this pull request's own
+merge.
+- The page file merged on its own. CHANGELOG, this log and the sign-off
+  sheet's body-contouring row were resolved by hand, both sides kept.
+- `clinicianApproved` stays `false`. Amy's OK on #320 was for the film
+  only; the order has its own.
+- On the merged tree: `npm run verify` exit 0, 52 of 52 pa11y URLs; the
+  built page carries both the new film and the new order; both shared
+  stylesheets unchanged; `check:approvals` fails on body-contouring only.
+
+**Addendum, 2026-12-15 — the OK and the flip.** The order was OK'd on the
+PR #319 preview, relayed by the operator the same day ("Yes, OK'd"), with
+the word to release it.
+- The preview was checked first: the new film and the new order together,
+  25 answers out of 25.
+- The operator flipped `clinicianApproved` in the same PR (`378e785`,
+  constraint 4) with a one-line command tested beforehand on a scratch
+  copy. The commit changes that one line; `check:approvals` passes with
+  12 treatment files.

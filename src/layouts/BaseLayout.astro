@@ -3,6 +3,7 @@ import '@fontsource-variable/playfair-display';
 import playfairWoff2 from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import SeoHead from '../components/SeoHead.astro';
+import AccessibilityLauncher from '../components/AccessibilityLauncher.astro';
 import { localBusiness } from '../lib/schema';
 import { siteConfig } from '../lib/siteConfig';
 
@@ -16,6 +17,9 @@ import { siteConfig } from '../lib/siteConfig';
 // BUILT page for the script tag and admits plausible.io in
 // connect-src only when it actually shipped.
 const analyticsOn = siteConfig.analytics.enabled && siteConfig.analytics.provider === 'plausible';
+// The accessibility menu (DECISIONS 2026-12-01, part 2): one switch for
+// the corner control and the loader that turns it into a button.
+const a11yMenuOn = siteConfig.accessibilityMenu.enabled;
 
 interface Props {
   title: string;
@@ -99,6 +103,15 @@ const searchable = !(
         src="/js/plausible.js"
       ></script>
     )}
+    {/* The accessibility menu's loader (2026-12-01; DECISIONS same date).
+        Deferred, and placed BEFORE the head slot on purpose: deferred and
+        module scripts run in document order, so it runs ahead of the home
+        page's motion scripts and of every film script, and the
+        stop-animations flag it may set is already on <html> when they
+        start. It is 1.5KB; the widget itself is fetched only when a
+        visitor opens the menu or has a saved choice. A static
+        same-origin file like every script here (script-src 'self'). */}
+    {a11yMenuOn && <script is:inline defer src="/js/a11y-loader.js"></script>}
     {/* Page-supplied head content (2026-09-03): the home concept's script
         tags ride this slot — static same-origin files only (script-src
         'self'); no page other than home uses it today. */}
@@ -114,6 +127,9 @@ const searchable = !(
     >
       Skip to content
     </a>
+    {/* Second in the tab order, outside <main>: the search index reads
+        <main> only and never sees it. */}
+    {a11yMenuOn && <AccessibilityLauncher />}
     <header>
       <slot name="header" />
     </header>

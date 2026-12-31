@@ -142,8 +142,9 @@ silently following it. Known superseded points from earlier briefs:
    one sentence and one FAQ answer on /services/skincare, the
    home carousel's heading, (2026-09-30) the line above the home
    hero's "Harrisburg, NC · By appointment", and (2026-11-06) the
-   ATTIVA section's "Coming soon to Mobile Aesthetics." line on
-   /services/body-contouring. The destination was screened again that
+   ATTIVA section's line on /services/body-contouring ("Now at Mobile
+   Aesthetics." since 2026-12-14, when ATTIVA became bookable; "Coming
+   soon to Mobile Aesthetics." before). The destination was screened again that
    day and still lists the location's other providers. Fixed terms:
    the link text is the practice's name and nothing else; the
    destination is that one address; a new tab, `noopener`, the
@@ -214,14 +215,24 @@ silently following it. Known superseded points from earlier briefs:
    Amy's own practice. Screened that day: 22 services, Amy offered on
    every one; on the six laser and device services the provider step
    also offers three other people by name, two of whom the 2026-08-15
-   screening recorded among the location's other providers. Fixed
-   terms: that one address, never a link to a single service or to the
-   provider step; the labels the booking links already carry; the
-   site's text never names the three and never says they can be
-   booked — copy, alt text, comments, meta, OG, JSON-LD. The page is
-   screened again when its content is known to have changed, and a
-   link that offers only Amy, if one is supplied, replaces this one.
-   Any other use requires the human operator.*
+   screening recorded among the location's other providers. Screened
+   again 2026-12-02, its content having changed (operator decision
+   after the flag — DECISIONS same date: the links stay as they are):
+   the page opens on a choice of two locations, Harrisburg and
+   Ballantyne; Harrisburg lists 27 services, Amy offered on every one,
+   and three other people, under the same three titles as before and
+   two of them among the providers the 2026-08-15 screening recorded,
+   on eight of them (the six laser and device services, EXO|E facials
+   and DE|RIVE scalp care); Ballantyne lists 8, Amy only; and a staff
+   page, one click from where the links land, shows Amy and the three
+   by name and title, each with a button that selects them. Fixed
+   terms: that one address, never a link to a single service, to the
+   provider step or to the staff page; the labels the booking links
+   already carry; the site's text never names the three and never
+   says they can be booked — copy, alt text, comments, meta, OG,
+   JSON-LD. The page is screened again when its content is known to
+   have changed, and a link that offers only Amy, if one is supplied,
+   replaces this one. Any other use requires the human operator.*
    *Outside these ten exceptions the other providers are still never
    named or implied in any needlegirlie.com text, and adding any
    further film or mention, or any link outside the seventh and tenth
@@ -358,7 +369,9 @@ silently following it. Known superseded points from earlier briefs:
      *Thirteenth pixel-level override, the tenth under this bullet
      (operator override after the compliance flag — DECISIONS
      2026-10-29): the home carousel's fourth film from 2026-10-29 and
-     fifth since 2026-11-03 (`commercial-attiva`),
+     fifth since 2026-11-03 (`commercial-attiva-now` since 2026-12-15,
+     its heading edited — the claims bullet's clause;
+     `commercial-attiva` before),
      Amy's own reel announcing the ATTIVA device, carried whole. The
      device's screen — in the opening shot and on the film's poster —
      shows a thermal image with power, time and temperature readouts,
@@ -532,8 +545,8 @@ silently following it. Known superseded points from earlier briefs:
      bounded `[Music]` cues and never writes out their words. One more
      since 2026-10-29, by that route (DECISIONS same date): the
      Instagram-library song on the carousel's ATTIVA film
-     (`commercial-attiva`), which starts muted like every carousel
-     film, sound one tap away; its caption file marks it with bounded
+     (`commercial-attiva-now` since 2026-12-15, the same sound),
+     which starts muted like every carousel film, sound one tap away; its caption file marks it with bounded
      `[Music]` cues and never writes out any words. Since 2026-11-06,
      by that route (DECISIONS same date), the same rendition and its
      song play in a second placement, the ATTIVA section of
@@ -741,7 +754,8 @@ silently following it. Known superseded points from earlier briefs:
      collective voice, the voice convention's third.)
      And Amy's own reel announcing the ATTIVA device, the home
      carousel's fourth film from 2026-10-29 and fifth since 2026-11-03
-     (`commercial-attiva`;
+     (`commercial-attiva-now` since 2026-12-15, `commercial-attiva`
+     before;
      operator overrides after the compliance flags — DECISIONS same
      date; cutting the maker's material at 0:04–0:20 was recommended
      and declined), carried WHOLE: three of the maker's slides, each a
@@ -758,9 +772,14 @@ silently following it. Known superseded points from earlier briefs:
      not be confirmed from a primary source that day; the film states
      none, and no site text ever states one. The two guests on camera
      with Amy are released and are not providers at the location
-     (operator, same date). Its burned-in heading says the device is
-     coming to the practice; once it has arrived the film is out of
-     date, and swapping or retiring it is the operator's call. Its song
+     (operator, same date). Its burned-in heading reads "Now at Mobile
+     Aesthetics" since 2026-12-15 (operator direction 2026-12-14, the
+     draft approved 2026-12-15 — DECISIONS that date), changed from
+     "Coming to" by a local edit with no AI: only those two words, and
+     what they had covered, which took in part of the maker's logo on
+     the brochure page and one tile of the badge on the device, both
+     redrawn from the film's own pixels and shapes; nothing else in the
+     picture was edited. Its song
      plays under the music override above. Since 2026-11-06 (operator
      decisions after the compliance flags — DECISIONS same date; the
      16-second cut without the maker's slides and brochure was
@@ -769,11 +788,13 @@ silently following it. Known superseded points from earlier briefs:
      ATTIVA section of /services/body-contouring, autoplaying muted in
      view, sound one tap away (in-class for the autoplay rule: Amy's
      own film, music with no speech), with its captions showing. That
-     section sits directly above the page's ATTIVA price table, so the
-     maker's results-comparison slides now play beside prices. The
-     section's line says ATTIVA is coming soon, as the film's heading
-     does; once it has arrived both are out of date, and the line, the
-     table and the film are the operator's to change. Fixed terms: this
+     section sits directly above the page's ATTIVA price menu (since
+     2026-12-14 Amy's own, from her ATTIVA ad — DECISIONS same date), so
+     the maker's results-comparison slides play beside prices. ATTIVA is
+     bookable since 2026-12-14 (operator) and the section's line says
+     "Now at", as the film's heading does since 2026-12-15. The line, the
+     menu and
+     the film are the operator's to change. Fixed terms: this
      film and its poster, in the carousel and in that section; no text
      from the slides, the brochure or the device's screens is ever
      restated in site text — copy, the slide's label, the player's
@@ -1011,6 +1032,39 @@ silently following it. Known superseded points from earlier briefs:
      unchanged, and the phrase is not a restatement of it; no site text
      states a regulatory status for PRP; changing any of it requires the
      human operator.
+     And the wording of the accessibility menu (operator decision after
+     the compliance flag — DECISIONS 2026-12-01, accessibility part 2;
+     plain names in English only were offered and declined), carried
+     word for word inside the vendored widget
+     (`public/js/vendor/sienna/`, Sienna 2.1.0, fixed by the sha256
+     `scripts/vendor-sienna.mjs` checks): its six profile names —
+     "Seizure Safe Profile", "Blind Profile", "Visually Impaired
+     Profile", "ADHD Friendly Profile", "Cognitive & Learning Profile",
+     "Motor Impaired Profile" — their six description lines — "Stops
+     animations and reduces color saturation.", "Activates the screen
+     reader for auditory navigation.", "Enhances contrast and
+     readability for low vision.", "Reduces distractions for better
+     focus.", "Helpful tools for reading and comprehension.",
+     "Optimizes the site for keyboard-only navigation." — and the switch
+     "Dyslexia Font". They name conditions and say what a tool does for
+     a person who has one (BUILD_SPEC §8 governs every string in the
+     repo), in a file no linter reads, so a green linter never
+     authorizes them. The menu's other 52 languages ship unread by
+     anyone on this project. "Seizure Safe" is kept only together with
+     the test that the profile pauses every film on all four players
+     (`test:a11y-interaction`). With its "Screen Reader" switch on, the
+     widget speaks its maker's name aloud, and reads aloud whatever is
+     pressed; since 2026-12-02 (operator decision — DECISIONS same
+     date, the read-aloud entry) `public/js/a11y-menu.js` keeps that
+     tool from cancelling presses on links, buttons, controls and the
+     corner button, which as shipped that morning it did, and the same
+     gate holds it to that. Fixed terms: that file, that
+     version; those names and lines are never restated in `src/` (copy,
+     alt text, comments), meta descriptions, OG tags or JSON-LD (the
+     statement page describes the tools in plain words); they appear in
+     the test script and the records, which is where the test and the
+     decision live; another version, another widget, or naming a
+     profile in site text requires the human operator.
      Nothing else; extending any of these requires the human
      operator.*
      *Fourth scoped exception, and the only one that is not marketing
@@ -1126,6 +1180,17 @@ silently following it. Known superseded points from earlier briefs:
    ad/retargeting pixels, no third-party trackers. Cookieless analytics only
    (BUILD_SPEC §11). Video embeds use `youtube-nocookie.com`. Maps are
    link-outs, not embedded iframes.
+   *Scoped exception (operator decision after the flag — DECISIONS
+   2026-12-01, accessibility part 2): the accessibility menu keeps a
+   visitor's display choices on the visitor's own device, in
+   `localStorage` under one key (`asw-user-settings`), so that they
+   carry from page to page. It is the first thing this site keeps on a
+   device. It is never a cookie (the widget's cookie fallback is
+   removed from the vendored file, and `test:a11y-interaction` fails on
+   any cookie), it is never transmitted, and analytics never reads it.
+   /privacy says so in the same build. A saved choice can show a
+   display need to someone who shares the browser. Keeping anything
+   else on a visitor's device requires the human operator.*
 
 6. **Accessibility is a requirement, not a polish step.** WCAG 2.2 AA. Text
    contrast ≥ 4.5:1 — the brand hot pinks fail on white at body sizes; use
@@ -1137,6 +1202,14 @@ silently following it. Known superseded points from earlier briefs:
    with a pause control — the carousel's toggle and the native controls
    are WCAG 2.2.2's mechanism — not decoration; every decorative move
    (the reveals, the sign's breath, the crossfade) still stands down.
+   Record repair, 2026-12-01 (DECISIONS same date): the home hero film,
+   adopted the day after this exception, had no pause control until
+   that date; it has its own button now, shown when the film first
+   plays or autoplay is refused, and a film the visitor paused stays
+   paused. Since the same date's part 2, "Stop Animations" in the
+   accessibility menu is the visitor's own switch over this exception:
+   under it (`data-a11y-motion="off"` on `<html>`) no film starts by
+   itself, playing films are paused, and nothing animates.
    Widening this to anything that is not a film requires the human
    operator.*
 
@@ -1167,7 +1240,8 @@ silently following it. Known superseded points from earlier briefs:
   (target: mobile nav at most, CSS-first preferred). Budget: ≤ 30 KB total JS.
   First sanctioned consumer (2026-08-14, operator-directed): the home video
   carousel's static script (~3KB at first; 10,460 B raw, 3,781 B
-  compressed, since 2026-09-30) — served from `public/js/` because the CSP
+  compressed, since 2026-09-30; 11,246 B and 4,042 B since 2026-12-01,
+  with its stop-animations hooks) — served from `public/js/` because the CSP
   refuses inline scripts (DECISIONS 2026-08-14); since 2026-09-03 its films
   autoplay under prefers-reduced-motion too (operator decision — the films
   are content with a pause control; only the crossfade stands down) and a
@@ -1183,7 +1257,8 @@ silently following it. Known superseded points from earlier briefs:
   Plausible tracker (~3.6KB, `public/js/plausible.js`) — renders only
   after the operator's flip (BUILD_SPEC §11). Third
   sanctioned consumer (2026-08-21, operator-directed): the treatment-film
-  autoplay-in-view script (~3KB, `public/js/treatment-video.js`) —
+  autoplay-in-view script (~3KB, `public/js/treatment-video.js`; 4.6KB
+  raw since 2026-12-01, with its stop-animations hooks) —
   rendered only on pages whose `TreatmentVideo` players opt in with
   `autoplay="inview"` (muted, loop-in-view; DECISIONS 2026-08-21) —
   since 2026-09-03 its films autoplay under prefers-reduced-motion too
@@ -1251,11 +1326,15 @@ silently following it. Known superseded points from earlier briefs:
   portrait is a still under a slow camera drift, the turn and the smile
   gone, and her pink-scrubs portrait joins the stills — DECISIONS
   same date and its addendum), autoplaying
-  under reduced motion by the films policy.
+  under reduced motion by the films policy. Since 2026-12-01 the hero
+  film has a pause button (WCAG 2.2.2; a record repair — DECISIONS same
+  date): until then it was the one film on the site with no pause
+  control.
   Widening any of this to another page requires the human operator.
   Fifth sanctioned consumer (2026-09-25, operator-directed — DECISIONS
   same date): the home band's film player, `public/js/band-film.js`
-  (~5KB raw, ~2KB gzipped, inside the home row's 80KB), rendered only by
+  (~5KB raw, ~2KB gzipped, inside the home row's 80KB; 6.6KB and 2.5KB
+  since 2026-12-01, with its stop-animations hooks), rendered only by
   ConceptHome's band (the home page and its /styleguide/concept
   mirror). It builds the van-trip film's `<video>` on
   approach and only after a real user input, so the page's load (and
@@ -1286,9 +1365,32 @@ silently following it. Known superseded points from earlier briefs:
   restate scoped-exception text on /search). Gates: `check:search-index`
   and `test:search`. Widening it to another page requires the human
   operator.
+  Seventh sanctioned consumer (2026-12-01, operator-directed after the
+  flags — DECISIONS same date, accessibility part 2): the accessibility
+  menu. `public/js/a11y-loader.js` (3.7KB raw, 1.7KB compressed) runs
+  on EVERY page, the `/go/` landing pages included, which shipped no
+  script until then. It makes the corner link a button and, for a
+  first-time visitor, fetches nothing else. `public/js/a11y-menu.js`
+  and the self-hosted Sienna widget (2.1.0, the last MIT release; built
+  by `scripts/vendor-sienna.mjs` into `public/js/vendor/sienna/`, with
+  the OpenDyslexic font from its author's repository) load only when a
+  visitor opens the menu, or by themselves on later pages for a visitor
+  with a saved choice. No Lighthouse row changed, because Lighthouse
+  measures a first-time visitor; what it cannot see is that a visitor
+  with a saved choice carries the widget (64KB compressed) on every
+  page. The four film scripts and `public/js/motion-flag.js` obey the
+  menu's stop-animations flag. Gates: `check:vendor` and
+  `test:a11y-interaction`. Off switch:
+  `siteConfig.accessibilityMenu.enabled`. Sienna 2.2.0 and later ship a
+  proprietary licence: any other version, or any other widget, requires
+  the human operator.
   The 30KB budget stands for every page but the home URL.
 - **Self-hosted fonts** (@fontsource, WOFF2, `font-display: swap`), max 2
-  families.
+  families. *The second family, since 2026-12-01 (DECISIONS same date):
+  OpenDyslexic, for the accessibility menu's dyslexia font. It comes
+  from its author's repository, not @fontsource (the font's licence
+  reserves its name, and @fontsource ships a subset), and it is fetched
+  and applied only when a visitor switches that font on.*
 - **Images** through `astro:assets` (responsive, AVIF/WebP, lazy below fold).
 - **Deploy:** GitHub Actions → SWA (per-PR preview environments — public
   and noindexed; password protection removed at operator direction,
@@ -1325,8 +1427,15 @@ silently following it. Known superseded points from earlier briefs:
 - `npm run test:a11y` — accessibility checks against the built site
 - `npm run check:search-index` — the site-search index holds exactly the
   searchable pages and no caption text (runs in `verify:fast`)
+- `npm run check:vendor` — the vendored accessibility widget, its font
+  and both licence files are the pinned builds (self-test, then the
+  check; first in `verify:fast`)
 - `npm run test:search` — site search in headless Chrome under the
   generated SWA headers, CSP included (runs in `verify:slow`)
+- `npm run test:a11y-interaction` — the pages used, not read: keyboard
+  walks at two sizes, focus never left under a pinned bar, no sideways
+  scroll at 320px, the hero film's pause button; under the generated
+  SWA headers (self-test, then the run; in `verify:slow`)
 - `npm run verify` — everything above, in order (CI parity)
 
 ## Repo map

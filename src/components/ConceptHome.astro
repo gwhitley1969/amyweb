@@ -188,7 +188,10 @@ const CHEVRONS = [
         preview sign-off on her own likeness is the informed control.
         Nothing generated shows a treatment, a client, a product, or
         text. Reduced motion: the film still plays (films policy,
-        2026-09-03); only the choreography stands down. Phones: a
+        2026-09-03); only the choreography stands down. "Stop
+        animations" in the accessibility menu (2026-12-01) goes further:
+        the film does not start by itself, a playing film is paused, and
+        its own button still plays it. Phones: a
         refused play() retries on the first gesture. CAPTIONS (DECISIONS
         2026-09-20): the film has no audio, so its captions track ships
         with NO cues — a cue painted a box over this portrait on every
@@ -256,6 +259,32 @@ const CHEVRONS = [
           {CHEVRONS.map((d) => <path d={d} />)}
         </svg>
       </div>
+    </div>
+    {/* THE FILM'S PAUSE CONTROL (2026-12-01; DECISIONS same date). The
+        film moves for longer than five seconds, so the page carries a
+        way to pause it (WCAG 2.2.2); until this date it had none. It
+        sits outside the aria-hidden photo box so it is a real control.
+        It ships hidden: home-motion.js shows it when the film first
+        plays, or when the browser refuses autoplay, so with no script
+        and no film there is no dead button. The rail holds its place:
+        the photo's lower corner under 900px; from 900px the button is
+        sticky and stays near the top of the screen for as long as the
+        hero is on it (which is why the hero clips instead of hiding its
+        overflow there — see the style block). Its icons and their
+        state rules are this component's own: the carousel's are scoped
+        to the carousel. */}
+    <div class="nc-hero__pause-rail">
+      <button
+        class="nc-hero__pause"
+        type="button"
+        data-hero-pause
+        data-state="paused"
+        aria-label="Play the film"
+        hidden
+      >
+        <svg class="nc-ic-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" /></svg>
+        <svg class="nc-ic-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" /></svg>
+      </button>
     </div>
   </section>
 
@@ -580,7 +609,8 @@ const CHEVRONS = [
    * 900px nothing else clipped it, so the whole page panned sideways and
    * mobile Chrome widened its layout viewport. clip, not hidden: no
    * scroll container, and y stays visible, so nothing on screen changes.
-   * The >=900px overflow: hidden below still governs desktop. */
+   * The >=900px rule below governs desktop (overflow: clip there too,
+   * since 2026-12-01). */
   .nc-hero {
     display: grid;
     overflow-x: clip;
@@ -600,7 +630,51 @@ const CHEVRONS = [
   .nc-hero__copy {
     padding: 3rem 1.5rem 4rem;
   }
+  /* The film's pause control (2026-12-01). The rail carries the position
+   * and takes no clicks; the button is the carousel control's shape (44px,
+   * the paper hairline, 2px radius) on an OPAQUE noir plate, because it
+   * sits on a moving picture. No transition: it appears, it does not fade.
+   * Under 900px the rail is the photo box (58vh, like the media) and the
+   * button rides its lower corner, the last part of the photo to leave
+   * the screen. */
+  .nc-hero__pause-rail {
+    position: absolute;
+    top: 0;
+    right: 0.75rem;
+    z-index: 4;
+    width: 2.75rem;
+    height: 58vh;
+    pointer-events: none;
+  }
+  .nc-hero__pause {
+    position: absolute;
+    right: 0;
+    bottom: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--ng-paper) 55%, transparent);
+    border-radius: 2px;
+    background: var(--ng-noir);
+    color: var(--ng-paper);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .nc-hero__pause svg {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+  }
+  .nc-hero__pause[data-state='paused'] .nc-ic-pause,
+  .nc-hero__pause[data-state='playing'] .nc-ic-play {
+    display: none;
+  }
   @media (max-width: 899px) {
+    .nc-hero {
+      position: relative;
+    }
     .nc-hero__media {
       height: 58vh;
       /* photo melts into the noir text block below */
@@ -624,7 +698,32 @@ const CHEVRONS = [
       display: block;
       position: relative;
       min-height: 92vh;
+      /* clip, not hidden (2026-12-01): `hidden` makes the hero a scroll
+       * container, and the pause button's position: sticky would then
+       * stick to the hero instead of the screen and scroll out of sight
+       * while the film is still on it. `clip` cuts the same edges and
+       * moves nothing (measured at 900/1024/1280/1440/1920: hero and
+       * copy boxes, page width and height identical). The first line is
+       * for a browser without `clip`: it keeps today's `hidden`, and
+       * there the button simply scrolls with the page. */
       overflow: hidden;
+      overflow: clip;
+    }
+    /* From 900px the rail runs the hero's full height at its right edge
+     * and the button is sticky inside it: at the photo's upper corner on
+     * arrival, then 1rem below the top of the screen for as long as any
+     * of the hero is on it. */
+    .nc-hero__pause-rail {
+      right: 1.5rem;
+      bottom: 0;
+      height: auto;
+    }
+    .nc-hero__pause {
+      position: sticky;
+      top: 1rem;
+      right: auto;
+      bottom: auto;
+      margin-top: 1rem;
     }
     .nc-hero__copy {
       position: relative;

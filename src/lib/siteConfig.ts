@@ -34,8 +34,12 @@ export const siteConfig = {
     // OPERATOR DECISION scoped in CLAUDE.md constraint 2 (the tenth
     // exception): this address only, never a link to one service or to
     // the provider step. Screen the page again when its content is
-    // known to have changed. It answers 403 to non-browser clients, as
-    // Vagaro did, so reachability is checked in a browser.
+    // known to have changed. Screened again 2026-12-02 (DECISIONS same
+    // date; the operator kept the links as they are): two locations
+    // now, the three other people on eight services, and a staff page
+    // that shows them by name, which is never linked either. It
+    // answers 403 to non-browser clients, as Vagaro did, so
+    // reachability is checked in a browser.
     url: 'https://mobileaesthetics.myaestheticrecord.com/online-booking',
   },
   // {{SKINBETTER_URL}} resolved by operator 2026-07-23 (DECISIONS same
@@ -91,5 +95,18 @@ export const siteConfig = {
     // from making the flip a type error.)
     enabled: false as boolean,
     provider: 'none' as 'none' | 'plausible',
+  },
+  // The accessibility menu (DECISIONS 2026-12-01, accessibility part 2):
+  // the corner control on every page, the loader behind it, the menu's
+  // section on /accessibility and its item on /privacy. `false` takes
+  // all of that off the site in one build, and the pages read as they
+  // did after part 1. The film scripts keep their stop-animations
+  // hooks; with no loader on the page, nothing ever sets the flag they
+  // read. Switching it off also means deleting the two menu-open
+  // entries from .pa11yci.json in the same commit (they would have
+  // nothing to open); docs/RUNBOOK.md has the procedure. (The wide
+  // type keeps a flip from being a type error.)
+  accessibilityMenu: {
+    enabled: true as boolean,
   },
 } as const;

@@ -29,6 +29,169 @@ change lives in `docs/DECISIONS.md`; design specs live in
 
 ## After the relaunch (`phase-c`, then released into `main`)
 
+### 2026-12-15 — Body contouring: the ATTIVA price tables in a new order
+
+- The rows of both ATTIVA tables on /services/body-contouring run in a
+  new order, as the operator asked.
+- Face & Eyes: Upper OR lower eyes, Eyes, Neck add-on, Neck, Face, and
+  the Glow Up Special, still last and highlighted.
+- Body: Small areas, Arms, Stomach, Buttocks.
+- No price, name or note changed, and nothing else on the page did.
+- The page's approval flag reset with the edit. The order was OK'd on the
+  PR #319 preview, and the operator flipped the flag in the same PR.
+- DECISIONS 2026-12-15 and its addenda.
+
+### 2026-12-15 — The ATTIVA film now says "Now at Mobile Aesthetics"
+
+- Amy's ATTIVA film, fifth in the home page's carousel and beside the
+  ATTIVA menu on /services/body-contouring, said "Coming to Mobile
+  Aesthetics" in every shot. It now says "Now at Mobile Aesthetics".
+- Only those first two words changed, by a local edit with no AI.
+  The new letters are drawn to match the old ones. The length, the song
+  and the rest of the picture are the same.
+- The film's name in the carousel reads "ATTIVA is now at Amy's medspa"
+  (was "ATTIVA is coming to Amy's medspa"). Its description on
+  /services/body-contouring and its caption file changed to match.
+- The body-contouring page's approval flag reset with the edit. Amy
+  OK'd the film for PR #320, and the operator flipped the flag in the
+  same PR.
+- DECISIONS 2026-12-15 and its addendum.
+
+### 2026-12-14 — Body contouring: Amy's own ATTIVA menu, and ATTIVA is bookable
+
+- The ATTIVA price table on /services/body-contouring is replaced by
+  Amy's own menu, exactly as her ATTIVA ad prints it: a Face & Eyes
+  table (five areas from $1,250 to $5,000, and the Glow Up Special for
+  face, neck and eyes at $8,000) and a Body table (four areas from
+  $2,500 to $6,500, two with her notes). The two tables sit side by
+  side on a computer and one under the other on a phone.
+- The seven areas of 2026-11-06 and the eye-area note are gone; the
+  note was dropped to match the ad, at the operator's choice.
+- ATTIVA can be booked now: the section's line reads "Now at Mobile
+  Aesthetics." (was "Coming soon to Mobile Aesthetics."). The film's
+  own heading followed on 2026-12-15.
+- Nothing else from the ad comes onto the site.
+- The page's approval flag reset with the edit. Amy OK'd the menu and
+  the line, prices included, on the PR #317 preview, and the operator
+  flipped the flag in the same PR.
+- Live since 2026-12-15, 14:43 UTC (9:43 a.m. in Harrisburg).
+- DECISIONS 2026-12-14 and its addenda.
+
+### 2026-12-02 — Accessibility menu: its read-aloud tool no longer stops the page from working
+
+- A defect in the menu released that morning, found by the operator on
+  his iPhone that evening.
+- With the menu's "Screen Reader" switch on (or its "Blind Profile",
+  which includes it), the blue corner button no longer opened the menu,
+  and no link was followed: every press was read aloud instead. It
+  stayed that way on every page, because the choice is saved, so the
+  tool could not be switched off again. The other 25 settings were not
+  affected.
+- Now, while that tool is on, text that is pressed is still read aloud,
+  and links, buttons, FAQ questions and the corner button work as they
+  always do.
+- The checks every change has to pass now press the corner button again
+  after every single setting, and use the page with that tool on.
+- Nothing a visitor sees in the menu changed, and none of its wording.
+- The widget also piled up copies of that tool every time another
+  setting was pressed, and never removed the older ones. The operator's
+  iPhone test of a first repair showed it (links still dead after a
+  second setting). The tool can now exist only once, and switching it
+  off leaves nothing behind.
+- On an iPhone the tool speaks only while the phone's ringer is on.
+  That is the phone, not the site, and it was why the tool first seemed
+  not to speak at all on the operator's iPhone.
+- DECISIONS 2026-12-02, the read-aloud entry.
+
+### 2026-12-02 — The booking page was screened again; the links stay as they are
+
+- Nothing on the site changed.
+- The page every Book link opens belongs to another company, and no
+  check of this site can read it, so a person looks at it when it is
+  known to have changed. It had: it now opens on a choice of two
+  locations (Harrisburg and Ballantyne), lists more services, and has
+  a staff page that shows Amy and three other people by name.
+- Amy is still offered on every service at both locations. The three
+  other people are offered on eight services at Harrisburg, where it
+  was six.
+- This was flagged, and the operator kept the links as they are. The
+  site's own text still names nobody else.
+- The operator's rule, restated the same day: this site names nobody
+  else who performs a service, and gains no wording about anyone else.
+  What the practice's own booking page and site show is outside this
+  project.
+- DECISIONS 2026-12-02.
+
+### 2026-12-01 — Accessibility, part 2: the accessibility menu
+
+- Every page has a blue round button in its lower-left corner (a small
+  tab against the left edge on phones). It opens a menu of display
+  tools: larger text, contrast and colour modes, a dyslexia font, letter
+  and line spacing, a reading guide, a bigger cursor, a page outline,
+  a switch that stops animations, and six ready-made combinations.
+- The menu is the Sienna widget a peer practice uses, version 2.1.0,
+  the last one under a free licence. It is served from this site, not
+  from its maker's servers, and nothing in it contacts anyone.
+- It was repaired before it shipped. As its maker wrote it, it could
+  not be opened or closed from the keyboard, told screen readers every
+  switch was off, and its "stop animations" switch stopped nothing.
+  Here it works from the keyboard, reports its state, and "stop
+  animations" stops every animation and pauses every film.
+- A first-time visitor downloads none of it until they press the
+  button. A visitor who has chosen something gets it on every page, so
+  the choice carries from page to page.
+- Choices are kept in the visitor's own browser and sent nowhere. No
+  cookie. /privacy says so, and /accessibility describes the menu.
+- With scripts switched off the button is a link to /accessibility.
+- The menu is an extra. The site is built to work without it.
+- The menu's own wording is the widget's (six profiles named for
+  conditions). It ships as written, at the operator's direction.
+- One switch turns all of it off.
+- Amy read the menu, its wording, the new paragraph on /accessibility
+  and the new item on /privacy on the pull request's preview and OK'd
+  all of it, as the operator relayed on 2026-12-02. Both pages carry
+  that day's date, December 2, 2026.
+- Not yet tried on Safari or with a real screen reader: released
+  without that pass, at the operator's word.
+- Live since 2026-12-02, 13:16 UTC (8:16 a.m. in Harrisburg), together
+  with part 1. The live site was audited again that morning: no
+  failure on any measure.
+- DECISIONS 2026-12-01, part 2, and its addenda of 2026-12-02.
+
+### 2026-12-01 — Accessibility, part 1: a statement page, a pause button on the home film, and stronger checks
+
+- New page: /accessibility, linked from every page's footer. It says
+  how the site is built for accessibility, lists what is still missing
+  (the films have no audio description; booking opens on another
+  company's pages), and gives the phone number to call when something
+  does not work or the information is needed another way. It does not
+  claim that the site conforms to a standard.
+- The home page's film has a pause button. It appears when the film
+  starts, at the lower corner of the photo on phones and near the top
+  of the screen on wider screens, where it stays for as long as the
+  hero does. A film a visitor has paused stays paused. Until now this
+  was the one film on the site with no pause control.
+- On the ad landing pages on phones, a control reached with the
+  keyboard no longer comes to rest under the Book and Call bar.
+- The checks every change has to pass are stronger: the rule checker
+  now applies the touch-target rule and reads ten pages at a phone's
+  size, and a new test uses the pages with a keyboard at two sizes,
+  checks every built page at 320px, and tries the film's button.
+- Nothing else on any page changed.
+- Open, and said on the new page: descriptions of the films for people
+  who cannot see them (the operator's decision: not in this change),
+  and a person's own pass with a screen reader, for which RUNBOOK now
+  has a checklist.
+- Part 2 is the accessibility menu in the corner of every page.
+- Amy read the page and looked at the pause button on the pull
+  request's preview and OK'd all of it, as the operator relayed on
+  2026-12-02. The page's date is December 2, 2026, the day of the
+  release.
+- Released without the person's own screen-reader pass, at the
+  operator's word. It stays open.
+- Live since 2026-12-02, 13:16 UTC, together with part 2.
+- DECISIONS 2026-12-01 and its addenda of 2026-12-02.
+
 ### 2026-11-11 — Regenerative treatments: PRP under the eyes, PRP full face and neck, and DE|RIVE's price line
 
 - /services/regenerative has two more "What Amy offers" cards, between

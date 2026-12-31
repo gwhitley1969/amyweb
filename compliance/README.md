@@ -107,7 +107,10 @@ page of its provider brochure, and the device's screen readouts, none
 of which its caption file carries (since 2026-11-06 the same rendition,
 poster and caption file also play in the ATTIVA section of
 /services/body-contouring, beside that page's ATTIVA prices, the film's
-second placement, under the same overrides — DECISIONS same date); and,
+second placement, under the same overrides — DECISIONS same date; since
+2026-12-15 the film is `commercial-attiva-now`, its burned-in heading
+changed by a local edit, and its caption file names the new heading —
+DECISIONS same date); and,
 since 2026-11-03, a Re-Q Health
 reel carried as edited — the maker's rep's handle replaced with Amy's,
 and constraint-3 overrides for its packaging, a brand the site's copy
@@ -260,6 +263,15 @@ carry, nobody named in the site's text. No gate reads the booking
 page, so a change there is only ever seen by a person; it is screened
 again when its content is known to have changed.
 
+That happened once, on 2026-12-02. A live-site audit had noticed a
+second location on the page, so it was screened again: it now opens on
+a choice of two locations; Harrisburg lists 27 services with Amy on
+all of them and the three other people on eight; Ballantyne lists 8,
+Amy only; and a staff page one click from the landing shows Amy and
+the three by name and title. It was flagged, and the operator kept the
+links as they are (DECISIONS same date). The site's own text was not
+changed by it, and it still names nobody.
+
 **QR codes are both blindness classes at once** (first instance: the
 storefront QR on /services/skincare, 2026-08-25): the encoded URL is
 pixels no linter reads, AND it is an outbound destination in
@@ -271,6 +283,31 @@ and the rendered page's own screenshot decoded again as the end-to-end
 check. Changing an encoded URL is a regenerate-plus-reverify, never a
 hand-edit of the SVG — an edited QR that still scans is worse than one
 that doesn't, because it fails silently to the wrong place.
+
+## What the linter cannot see: text inside a vendored script
+
+Added 2026-12-01 (DECISIONS same date, accessibility part 2). The linter
+reads `src/`; `lint:voice` and `lint:practice-link` read the built
+HTML. None of them reads a script in `public/`, and one script there
+now carries words a visitor reads: the accessibility menu
+(`public/js/vendor/sienna/`), a third party's widget with its own menu
+text in 53 languages.
+
+- **What is in it.** Six profiles named for conditions, each with a
+  line saying what the tools do for a person who has one, and a switch
+  named for another. Under BUILD_SPEC §8 those are the site's strings
+  like any other. They ship by the operator's decision, as a scoped
+  exception whose exact strings are in CLAUDE.md constraint 3.
+- **What holds it still.** The file is accepted only by its sha256
+  (`npm run check:vendor`), so its words cannot change without a
+  commit that changes the hash on purpose. A new version is new text:
+  read its English strings before pinning it, and note that 52 other
+  languages come with it unread.
+- **What a green gate means here.** Nothing. No pattern can see the
+  file. The authorization is the record, not the linter.
+- **The line that stays.** Site text never uses the widget's profile
+  names: not copy, not alt text, not a comment in `src/`, not meta or
+  JSON-LD. The statement page describes the tools in plain words.
 
 ## Authorizations the registry does not hold
 

@@ -246,9 +246,9 @@ anything merged.)
 | `public/js/vendor/ScrollTrigger.min.js` | 44,575 | scroll choreography |
 | `public/js/vendor/SplitText.min.js` | 7,732 | word splitting (`aria: "auto"` — headings keep their text for assistive tech) |
 | `public/js/vendor/lenis.min.js` | 18,722 | Lenis 1.3.26 (MIT) — weighted scroll, pointer devices only, anchors kept |
-| `public/js/motion-flag.js` | 743 | sync, in the head: sets `html.motion` before first paint; self-cancels in 4s if the choreography never reports in |
-| `public/js/home-motion.js` | ~15.5K | the choreography, the reel facade, the cursor light |
-| `public/js/video-carousel.js` | 10,460 | the film band (phase-c file; the #180 fix; 6,331 until the 2026-09-30 Sound and captions buttons) |
+| `public/js/motion-flag.js` | 1,491 (743 until 2026-12-01) | sync, in the head: sets `html.motion` before first paint; self-cancels in 4s if the choreography never reports in; stands down for reduced motion and, since 2026-12-01, for a saved "stop animations" |
+| `public/js/home-motion.js` | ~24.7K (~15.5K at first) | the choreography, the reel facade, the cursor light; since 2026-12-01 the hero film's pause button and the answers to "stop animations" |
+| `public/js/video-carousel.js` | 11,246 | the film band (phase-c file; the #180 fix; 6,331 until the 2026-09-30 Sound and captions buttons; 10,460 until the 2026-12-01 stop-animations hooks) |
 
 All static same-origin files: `script-src 'self'` is untouched. GSAP
 and Lenis are also devDependencies, so the copies are reproducible.
@@ -262,6 +262,28 @@ are content): the hero film over the portrait (since 2026-09-17 one
 looping file; before that the reel with its dissolves and holds), and
 the carousel. **If any script fails:** the flag
 self-cancels and the page is the CSS-only home from commit `e119b87`.
+
+**The hero film's pause button (2026-12-01; DECISIONS same date).** The
+films policy calls a film "content with a pause control", and the hero
+film had none. It has a button now: in `ConceptHome.astro` beside the
+photo box, shipped with the `hidden` attribute and shown by
+`home-motion.js` when the film first plays or autoplay is refused. From
+900px it is pinned near the top of the screen while the hero is on it,
+and the hero's overflow is `clip` there for that reason. With no script,
+or no film, there is no button and nothing is moving.
+
+**"Stop animations" in the accessibility menu (2026-12-01, part 2;
+DECISIONS same date).** A third state beside "motion" and "reduced
+motion", and the visitor's own. The menu's loader puts
+`data-a11y-motion="off"` on `<html>` before any script here runs when
+the choice is saved; `motion-flag.js` reads the saved choice itself
+(it runs first) and does not set the flag for the choreography;
+`home-motion.js` then treats the page as it treats reduced motion,
+and also leaves the hero film unstarted. Thrown mid-visit, the switch
+lands every pending reveal at once, returns the hero to rest and stops
+it answering the scroll, removes the weighted scroll and the cursor
+light, and pauses the films. Switched back, the films resume; the
+scrub, the weighted scroll and the light return with the next page.
 
 ### 6. Tier 2, the CSS moves (in `global.css`, independent of the engines)
 

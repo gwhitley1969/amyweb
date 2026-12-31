@@ -18867,3 +18867,1188 @@ service failed minutes after the release was merged. Times are UTC.
   The list still held production, 97 and 149 that morning.
 - This record rides in the next PR, the Re-Q section's, per the
   routine.
+
+## 2026-12-01 — accessibility, part 1: a statement page, a pause button on the hero film, focus kept clear of the phone bar, and a gate that uses the pages (operator-approved plan, after the flags)
+
+**Context.** Amy forwarded a peer practice's site with an accessibility
+widget in its corner, and word that an injector had been sued for not
+having one. The operator asked first whether needlegirlie.com was
+covered, then for a plan to add the widget and to go past the standard,
+not just meet it. The audit that answered the first question
+(2026-12-01; scripts and dated results in `C:\Amy\a11y-audit`, outside
+the repo) ran the live site through axe on 36 pages in three passes,
+measured contrast by pixel where axe cannot, walked the pages with the
+keyboard and checked reflow at 320px. It found no rule failure and six
+real gaps. This entry closes the gaps that are the site's own and need
+no widget. The widget is part 2: its own PR and its own entry.
+
+**What the audit found open.**
+1. No accessibility statement, and no way named to report a barrier.
+   *Closed here.*
+2. The home hero film loops with no pause control, under reduced motion
+   too. WCAG 2.2.2 is Level A. *Closed here.* This is also a record
+   repair: the 2026-09-03 films exception (CLAUDE.md constraint 6) rests
+   on "they are content with a pause control". The carousel and the
+   treatment films had one. The hero film, adopted the next day, never
+   did, and no record said so.
+3. On the ad landing pages under 768px the Book and Call bar fully hid
+   the focused control (WCAG 2.4.11): 3 stops on /go/wrinkle-relaxers
+   and 4 on /go/skincare. The site had no scroll padding anywhere.
+   *Closed here.*
+4. The gate read each page once, at 1280px, and pa11y's axe tags stop at
+   WCAG 2.1, so the one automated WCAG 2.2 rule never ran. *Closed here.*
+5. The films have captions but no audio description. *Open:* the
+   operator decided on 2026-12-01 that written film descriptions are not
+   in this change. Each will need its own decision, because most film
+   exceptions say nothing from the film is restated in site text.
+6. BUILD_SPEC §16's manual keyboard and screen-reader pass. *Open:* the
+   checklist for it is now in RUNBOOK; the pass is the operator's.
+
+Two findings are not the site's to fix and went to Amy as they are: the
+booking page's location chooser cannot be worked from the keyboard, and
+the practice site's home page had 51 axe failures.
+
+**Flagged before the build, once each.**
+- *Not in the signed SOW.* A new page is a divergence, as site search
+  was. No change to the Azure run-rate.
+- *The page speaks for Amy.* It says that a barrier reported by phone
+  will be looked into, that the information will be given another way,
+  and that a description of any film can be had by phone. Her OK is
+  needed before this PR merges (CLINICIAN-SIGN-OFF, the not flag-gated
+  section for the page). It joins the legal pages awaiting counsel.
+- *No conformance claim.* The page says "designed and tested against
+  WCAG 2.2, Level AA" and lists what is still missing. Audio
+  description is a Level AA item, so "conforms" would be false.
+- *Scripts are edited in place.* RUNBOOK ("Manual cache purge") and
+  ARCHITECTURE §4.3 said a script is replaced under a new file name.
+  Practice was the opposite: ten commits to `home-motion.js`, five each
+  to the carousel's and the band film's scripts, each written to work
+  with a page up to five minutes old. Both passages now say what is
+  done, and why a script and its page are safe five minutes apart.
+- *The hero's overflow rule changes* from hidden to clip from 900px
+  (see the button, below). The home page's look is Amy's to approve;
+  the operator logs the presentation entry when she has seen the
+  preview.
+
+**Decisions.**
+1. **/accessibility**, on the legal-page template, linked from every
+   footer. It says how the site is built, lists its known limits, and
+   gives the phone number for a barrier or for the information in
+   another form. Its wording was checked against the repo before it was
+   written down: all 20 caption files belong to films with sound; the
+   gate lists every built page; the skip link reads "Skip to content".
+   It names no vendor.
+2. **A pause button on the hero film.** It ships hidden and appears when
+   the film first plays, or when the browser refuses autoplay; it reads
+   "Pause the film" or "Play the film", whichever a press will do; a
+   film the visitor paused stays paused through the scroll observer and
+   the first-gesture retry.
+   - *Where it sits.* Under 900px, at the photo's lower corner, the last
+     part of the photo to leave the screen. From 900px it is pinned 1rem
+     below the top of the screen for as long as any of the hero is on
+     it. The first draft put it at the photo's upper corner and left it
+     there; a reviewer pointed out, and measurement confirmed, that it
+     was out of sight after 250px of scroll with 93% of the photo still
+     showing. Pinning it needs the hero not to be a scroll container,
+     so its overflow goes from hidden to clip there. Measured at 900,
+     1024, 1280, 1440 and 1920 wide: hero and copy boxes, page width and
+     page height identical before and after. A browser without `clip`
+     keeps `hidden` and a button that scrolls with the page.
+   - *Its own icons.* The carousel's icon rules are scoped to the
+     carousel; the same two shapes are drawn here under this
+     component's own class names.
+   - *A phone that refuses autoplay.* The film's first-gesture retry
+     listens for any touch or key press. A press on the button would
+     have started the film in the retry and paused it in the button's
+     own handler: one tap, nothing seen. The retry now leaves a gesture
+     on the button to the button.
+   - *When it appears.* The plan said "when the film attaches". Built,
+     it appears a moment later, on the film's first play event or on a
+     refused autoplay, so that it never shows the wrong word while the
+     film is still loading.
+3. **Focus is never left under the phone bar.** The page's scroll
+   padding at the foot is `--ng-bottom-bar` plus 1rem; the bar's
+   component sets the variable to its own allowance (5.25rem plus the
+   safe area) under 768px. Any later component that pins something to
+   the foot of the screen sets the same variable.
+4. **The gate uses the pages.**
+   - pa11y runs axe's `target-size` rule (WCAG 2.5.8). BUILD_SPEC §12
+     has required 24 by 24 since the spec was written; nothing enforced
+     it. It also reads ten pages at 390 by 844.
+   - `npm run test:a11y-interaction`, in `verify:slow`: under the
+     headers production sends, it walks 11 pages with the keyboard at
+     two sizes (skip link, a focus indicator on every stop, no stop left
+     under a pinned bar, forwards and backwards), checks all 39 built
+     pages for sideways scroll at 320px, and puts the hero button
+     through its paces, axe included, once the button exists (pa11y
+     scans at load, five seconds before it does).
+   - It opens no film. Every film file is served from the media host,
+     so a test that let them load would leave the test server and lean
+     on the network. A stand-in replaces play, pause and load in the
+     page before any script runs and keeps a log of who was asked to
+     play or pause.
+
+**Measured.**
+- The new rule against the live pages, before anything was changed: 36
+  pages at 1280 by 1024, 10 at 390 by 844 and 5 at 768 by 1024, no
+  error, with a control (two 12px buttons 2px apart: 0 errors with the
+  old config, 2 with the rule) proving it fires.
+- The new gate: green on the build; with the two fixes taken out, red
+  in exactly the places expected (two stops left under the bar on each
+  landing page tested, the button out of view at three scroll positions
+  at 1280), green again with them back. Its `--self-test` proves the
+  other checks fire on fixture pages served from memory.
+- The reflow check compares the page's width with the width the test
+  set, never with the window's own: a phone browser answers content
+  that is too wide by zooming the layout out, the window's width grows
+  with it, and the difference reads as zero. The self-test caught this
+  in the check's first form.
+- The built stylesheet gained five rules, all of them written here: the
+  button's four and the `html` scroll padding. Nothing came in from a
+  script or a record (the stylesheet's two files were byte-identical
+  before and after the records were written).
+- Lighthouse on the finished build (medians of three): the home page
+  carries 74,231 B of script against its 81,920 (73,549 before; the
+  button's code is the 682 B), a 9,987 B stylesheet against 16,384, a
+  total of 345,040 B against 358,400, and no layout shift (0.0000), so
+  the hero's overflow change moved nothing in a real run either.
+  /accessibility: no script, 5,365 B of page, 1.00 in all four
+  categories. Part 2 has about 13 KB of total weight to spend on the
+  home page.
+- `npm run verify` end to end: green, 644 seconds on the operator's
+  machine (pa11y 50 of 50).
+
+**Rejected.**
+- Waiting for the widget to supply the pause. Its "Stop Animations"
+  switch writes invalid CSS and stops nothing (part 2 repairs it), and
+  a control the visitor has to find in a menu is not the mechanism
+  2.2.2 asks for.
+- A button pinned to the screen's corner at every scroll position. It
+  would sit on the header at the top of the page, and a second floating
+  control arrives with the widget.
+- "Conforms to WCAG 2.2 AA" on the page. Not true while the films have
+  no audio description.
+- Tabbing to the end of every page in one browser tab and carrying on.
+  In headless Firefox, tabbing past the last control hands focus to the
+  browser's toolbar; the page then reports it has no focus, and Enter
+  and Space stop activating buttons. It reads as a code defect and is
+  the test. Each check opens its own tab.
+
+**Consequences.**
+- pa11y's list goes from 39 entries to 50, Lighthouse's from 10 pages to
+  11, and `verify:slow` gains a fourth step.
+- The sitemap grows from 21 addresses to 22; the search index holds 22
+  pages. Neither needed an edit: both take the page by rule.
+- The page's effective date is the day this part goes live; the
+  operator names it, and the PR's last commit sets it.
+- Part 2 adds a section to this page (the menu) and one item to
+  /privacy, and both pages take a new date then.
+
+**Records.** CLAUDE.md (constraint 6's exception and the fourth
+sanctioned consumer both gain the hero-pause sentence; a key command);
+BUILD_SPEC §6, §12, §14, §16; RUNBOOK (the gate list, the hero film, the
+in-place rule, a screen-reader checklist, the sitemap count);
+ARCHITECTURE (§4.3, §11); CLINICIAN-SIGN-OFF (the page's section);
+README; HOME-CONCEPT; REDESIGN; CHANGELOG; the headers of
+`home-motion.js`, `ConceptHome.astro` and `StickyActions.astro`; the
+preview workflow's header.
+
+**Addendum, 2026-12-02 — Amy's OK, the release day, and what stays open.**
+- *Amy's OK.* The operator, 2026-12-02: "The preview links have been
+  viewed and we have to go ahead." Asked what the sign-off record should
+  say about Amy and the previews, he answered "Amy read and OK'd all of
+  it". On that statement the /accessibility text, its three phone
+  promises and the hero film's pause button are approved.
+  CLINICIAN-SIGN-OFF carries the entry in the page's section and a row
+  in the presentation-approval record. No approval flag moves: no
+  treatment file is touched.
+- *The release day.* Asked how far to go, the operator chose "Both live
+  today": both parts merge into `phase-c` and are released into `main`
+  on 2026-12-02. The page's date is set to December 2, 2026 in this
+  PR, in its own commit.
+- *Still open, by the operator's word.* His own screen-reader pass has
+  not been done (his answer: "Not yet"). It was to be the only test of
+  this work in Safari, on an iPhone and with a real screen reader, and
+  he was told so when asked. The release goes ahead without it.
+  BUILD_SPEC §16's box stays open, and RUNBOOK's checklist ("The manual
+  screen-reader pass") is how it gets closed.
+
+**Records.** CHANGELOG; CLINICIAN-SIGN-OFF (the page's section, the
+presentation-approval record).
+
+**Addendum, 2026-12-02 — the shipped record.** Part 1 went live with
+part 2 at 13:16 UTC on 2026-12-02. The record of that release, both
+parts together, is the last addendum of the next entry.
+
+## 2026-12-01 — accessibility, part 2: the accessibility menu (a third party's widget, vendored, repaired from outside, on every page) (operator decisions after the flags)
+
+**Context.** Part 1 (the entry above) closed the site's own gaps. This
+is what Amy asked for in the first place: the accessibility widget a
+peer practice installed on its counsel's advice, the one that sits in
+the lower-left corner (Sienna). The operator's brief was to add it and
+to go past the standard. No law requires a widget, and the widget does
+not make a site accessible; the site has to be accessible without it,
+which is what part 1 and the gates are for. The menu is an extra for
+visitors who want display tools the browser does not hand them.
+
+**The operator's decisions (2026-12-01, each after its flag).**
+1. *The button's look:* the widget's own blue (`#0848ca`), a white
+   figure, a white ring. Not a §5 token pair; chosen so that people
+   recognise the control they have met elsewhere.
+2. *The menu's wording:* kept as the widget ships it, all 53 languages,
+   recorded as a scoped exception (plain names in English only were
+   offered and declined).
+3. *Written descriptions of the films:* not in this change.
+4. *The version:* Sienna 2.1.0, the last release under the MIT licence.
+
+**Flagged, once each.**
+1. **Licence.** The package registry shows 13 versions. 2.1.0
+   (2026-03-23) is the only 2.1 release; its LICENSE file is the MIT
+   text, copyright Benny Luk, and so is its banner. From 2.2.0
+   (2026-04-07) the LICENSE file says proprietary (no copying, changing
+   or commercial use without a key per domain) while `package.json`
+   still says MIT, and the address that licence gives for buying a key
+   answers with a redirect to a domain-for-sale page. The peer's site
+   loads the current release from a public CDN. 2.1.0 gets no vendor
+   updates: one file is pinned and tested.
+2. **What 2.1.0 is not.** I told the operator it had the same menu and
+   tools as the release Amy saw. Measured side by side it has the same
+   six profiles, the same 53 languages and 20 of the current release's
+   21 switches. The one it lacks is "PDF Reader", which hands a PDF to
+   an outside service. It also has no built-in "Accessibility
+   Statement" link (ours is added) and no "learn more" links to the
+   vendor's site. The operator had this correction before approving.
+3. **The stock widget does not pass this site's gates.** Measured on
+   2.1.0:
+   - Space does not open it; Escape does not close it; its Close, Reset
+     and text-size controls ignore the keyboard, and the text-size
+     controls have no accessible name.
+   - It writes `aria-expanded` and `aria-pressed` once and never updates
+     them, so a screen reader hears every switch as off.
+   - Its menu sits outside every landmark (axe `region`, 10 nodes) and
+     its translations carry no `lang`.
+   - "Stop Animations" writes a rule with a doubled `!important`, which
+     the browser discards, so it stops nothing. Two profiles depend on
+     that switch.
+   - On load it writes an inline pixel font size on every text element
+     of the page (138 on the home page, 238 on a treatment page), at
+     100% too.
+   - Its dyslexia font loads from another host, which this site's
+     Content-Security-Policy refuses, and it falls back to a cookie when
+     browser storage is unavailable.
+   - It raises blocking `alert()` dialogs (three places, two messages);
+     on a touch device one profile raises one every time.
+   - Its own launcher and its credit line are links to the vendor's
+     site, and "Page Structure" is a second dialog whose rows are
+     mouse-only.
+   It ships **repaired**, from outside its own code (below).
+4. **The first thing kept on a visitor's device.** The menu saves
+   display choices in `localStorage` under one key. The 2026-09-30
+   carousel decision rested on "the site sets no cookie and keeps no
+   storage"; a search confirmed that no script of the site's own used
+   storage until now. Nothing is transmitted, and the cookie write is
+   removed from the served file. A saved choice can show a display need
+   to someone who shares the browser. /privacy says so, in the same
+   build.
+5. **Condition names in a file no linter reads.** BUILD_SPEC §8 governs
+   every string in the repo, and the six profiles are named for
+   conditions, each with a line saying what the tools do for a person
+   who has one. `lint:claims` reads `src/`; `lint:voice` reads the built
+   HTML; neither reads a script in `public/`. The other 52 languages
+   ship unread by anyone on this project. "Seizure Safe" is a promise:
+   it is kept only together with a test that the profile pauses every
+   film, on all four players. With "Screen Reader" on, the widget
+   speaks its maker's name aloud.
+6. **A second font family, and not from `@fontsource`.** BUILD_SPEC §5
+   said "never a second family" and §13 "Fonts: 1 family"; CLAUDE.md
+   allowed two and named `@fontsource` as the source. OpenDyslexic is
+   under the SIL Open Font Licence, which reserves the font's name, and
+   that licence's own FAQ treats a subset as a modified version that
+   may not keep a reserved name. `@fontsource` ships a re-built subset
+   (115,280 B, different bytes). The author's own compiled file
+   (103,336 B) carries no such question, so the file comes from the
+   author's repository at a pinned commit and is accepted only by its
+   sha256.
+7. **A seventh sanctioned script consumer, on every page.** The loader
+   is on every page, the ad landing pages included, which were zero-JS
+   until now (BUILD_SPEC §6). Lighthouse measures a first-time visitor,
+   and no budget row changes. What the gate cannot see: a visitor with a
+   saved choice loads the widget on every page (63,743 B gzipped, 51,540
+   as production sends it). The alternative is that saved choices stop
+   carrying from page to page. My call, flagged: accept and record.
+8. **A fixed corner control** is the persistent chrome rejected on
+   2026-07-08 for its "focus-not-obscured burden". The burden is
+   carried: the page's foot clearance rises to 5rem while the control
+   is on the page, and the gate walks every page type.
+9. **Not in the signed SOW**, like the page in part 1. No change to the
+   Azure run-rate.
+
+**What was built.**
+- *The vendored copy.* `sienna-accessibility@2.1.0` is a devDependency
+  pinned to the exact version (the gsap and lenis precedent).
+  `scripts/vendor-sienna.mjs` accepts the upstream file only by its
+  sha256 and changes exactly two things, each of which must be found
+  exactly once: the font rule now points at the copy beside it, and the
+  cookie write is gone. One cookie *read* remains and finds nothing.
+  `check:vendor`, first in `verify:fast`, rebuilds the file in memory
+  and compares it byte for byte with the committed one, and checks the
+  font and both licence texts against their hashes.
+- *The corner control* (`AccessibilityLauncher.astro`, in BaseLayout
+  after the skip link). In the HTML it is a link to /accessibility, so
+  with no script it still leads somewhere useful.
+- *The loader* (`public/js/a11y-loader.js`, every page, deferred, ahead
+  of every other script). It makes the link a button. It loads the menu
+  on a press, or by itself when the visitor has a saved choice. A
+  choice is a profile, or any state that is truthy and is not the
+  number 1: switched-off items stay in storage as `false` and text at
+  100% as `1`, and a saved language alone needs nothing loaded. A press
+  that has opened nothing after ten seconds, or fails, goes to
+  /accessibility.
+- *The bridge* (`public/js/a11y-menu.js`, on demand). It loads the
+  vendor file, hides the vendor's launcher and removes its address,
+  and repairs the menu: a dialog with a name, the rest of the page
+  inert while it is open, Escape and the keyboard for the four controls
+  that are not real buttons, names for them taken from the vendor's own
+  translated titles, `aria-pressed` kept equal to what is shown, the
+  chosen language's `lang` (and `dir`) on the menu and never on the
+  page, the credit as text without its link, a link to the site's own
+  statement, the `alert()` messages as a line of text in the menu, and
+  no inline font sizes while text is at 100%.
+- *"Page Structure".* The plan left one step open: putting keyboard
+  focus on the chosen heading. It is done by watching the vendor's one
+  scroll call, which names the element; the same watch drops its smooth
+  scroll when animations are stopped.
+- *"Stop Animations", made real.* The bridge mirrors the vendor's state
+  to `data-a11y-motion="off"` on `<html>` and announces a change as an
+  `ng:motion` event. `global.css` stops every animation and transition
+  under the flag. The four film scripts do not start a film by
+  themselves while it is on, pause what is playing when the switch is
+  thrown (not counted as the visitor's own pause) and resume when it is
+  switched back; the visitor's own press always plays. The loader sets
+  the flag at load for a saved choice, before any film script runs, and
+  the home page's pre-paint script reads the saved choice itself,
+  because it runs before the loader.
+- *The phone bar.* Two of the widget's own settings make the ad landing
+  pages' Book and Call bar taller than its declared allowance (79 px
+  becomes 102 with line height, 85 to 91 with text at 120%). While the
+  widget is loaded the bridge tells the page the bar's real height.
+- *The pages.* /accessibility gains "The accessibility menu";
+  /privacy gains one item on what is kept and where.
+- *The off switch.* `siteConfig.accessibilityMenu.enabled`. With it off
+  the build has no control, no loader, no menu section and no privacy
+  item, and the privacy page's date goes back.
+
+**The CSS build.** Tailwind reads every file in the project for class
+names, `public/js` included. Left in the scan, the vendor file added a
+rule to the site's stylesheet. `@source not` keeps that folder out. The
+stylesheet's rules were compared with part 1's: seven added, all written
+here.
+
+**Measured.**
+- The repaired menu, in the real build under the production headers:
+  no policy violation, no console error, no request to another host
+  across all 20 switches and 6 profiles; axe (pa11y's build, the
+  touch-target rule on) with the menu open, 0 violations at 1280 and
+  at 390; pa11y opens the menu by its own actions and reports 0 errors.
+- The whole gate, run by hand in Firefox 158 against the build: every
+  step passes, the menu's and the four film players' included (the one
+  check that needs a touch device is Chrome's alone). Its first Firefox
+  run failed one check of part 1's, the hero button's focus ring, and
+  the fault was the check: it focused the button by script, which
+  Firefox does not count as keyboard focus and draws no ring for. The
+  check now reaches the button with Tab, as a keyboard user does.
+- Each new check was shown to fail. The built copy was broken in
+  fourteen places (the four film scripts and the pre-paint script made
+  blind to the flag, the loader made to treat anything as a choice, six
+  repairs taken out of the bridge, the stylesheet's rule removed, the
+  font file removed) and the gate reported each by name; a fifteenth
+  break proved the "resumes" check.
+- The off switch: `verify:fast` green with it off, and nothing of the
+  menu on any built page.
+- Lighthouse on the finished build (medians of three). The loader costs
+  2,104 B on every page as Lighthouse counts it. Home page: 77,893 B of
+  script against its 81,920 (74,231 after part 1), a 10,277 B
+  stylesheet against 16,384, 349,131 B in all against 358,400, no
+  layout shift. Every other collected page: 2,104 to 5,046 B of script
+  against 30,720. All four scores 0.98 or better on all eleven pages.
+  **The home page has 4,027 B of script budget left**: the next thing
+  added to its scripts has to find room, or come with a flag.
+- The rule checker passes 52 of 52 entries, the two that open the menu
+  among them.
+
+**Rejected.**
+- The current release from the vendor's CDN, as the peer has it: the
+  licence; a host the policy refuses; every defect above, unrepaired.
+- Loading the widget for everyone on every page: 63 KB against about
+  6 KB of free script budget on the home page.
+- Editing the vendor's code beyond the two patches. A repair made from
+  outside can be read, tested and removed; a patched minified file
+  cannot.
+- A cookie as the fallback store.
+- Re-capturing font sizes when the window is resized. Two attempts made
+  sizes compound. Recorded as a known limit: after text has been
+  enlarged, resizing leaves sizes as captured until the next page load.
+
+**Consequences.**
+- Every page carries one more script and one more landmark; the ad
+  landing pages carry their first script.
+- A returning visitor with a saved choice downloads the widget on each
+  page. Lighthouse does not see it; this entry is where it is recorded.
+- The widget is frozen at 2.1.0. A fix upstream will not arrive by
+  itself, and any other version is the operator's decision.
+- Both /accessibility and /privacy take a new effective date on the day
+  this goes live.
+- Still untested by anyone: Safari, iOS, and a real screen reader. The
+  operator's pass from RUNBOOK's checklist is the cover for those.
+
+**Records.** CLAUDE.md (the seventh sanctioned consumer; constraint 3's
+exception for the widget's wording; constraint 5's first scoped
+exception; constraint 6; the fonts line; a key command); BUILD_SPEC §5,
+§6, §8, §11, §12, §13, §14; RUNBOOK; ARCHITECTURE; compliance/README;
+CLINICIAN-SIGN-OFF; README; HOME-CONCEPT; REDESIGN; CHANGELOG; the
+headers of the film scripts, `motion-flag.js`, `VideoCarousel.astro`,
+`TreatmentVideo.astro`, `ConceptHome.astro`, `LandingLayout.astro`,
+`privacy.astro`.
+
+**Addendum, 2026-12-02 — the stacked draft and its preview, Amy's OK, the release day, and what stays open.**
+- *The PR was opened stacked.* At the operator's word, draft PR #312
+  was opened on top of part 1's branch on 2026-12-02, so that the menu
+  had a preview before part 1 merged. Its pipeline was green (run
+  46877588443, 13 minutes 49 seconds). The preview was checked before
+  the link went out: sixteen addresses answered 200 on six passes in a
+  row; the menu's six files were byte for byte the committed ones; and
+  in headless Chrome, at 1280 wide on the home page and at phone size
+  on a landing page, the menu opened, switched, saved, carried to the
+  next page and closed with no console error, no security-policy
+  violation and no failed request.
+- *Amy's OK.* On the operator's statement of 2026-12-02 (his words are
+  in part 1's addendum: "Amy read and OK'd all of it"), Amy read
+  everything on that preview and OK'd it: the corner button, the menu
+  and its own wording, the menu section of /accessibility and the new
+  item on /privacy. CLINICIAN-SIGN-OFF carries the entry and a second
+  row in the presentation-approval record. No approval flag moves.
+- *The release day.* December 2, 2026, together with part 1 ("Both live
+  today"). Both pages print that date: /accessibility through part 1's
+  commit, /privacy through this PR's.
+- *Still open, by the operator's word.* His screen-reader pass has not
+  been done ("Not yet"), so Safari, an iPhone and a real screen reader
+  remain untested by anyone, and the release goes ahead on that
+  footing. If the menu misbehaves there, RUNBOOK's switch takes it off
+  the site in one release, and the corner control is then gone with it.
+
+**Records.** CHANGELOG; CLINICIAN-SIGN-OFF (part 2's paragraph, the
+presentation-approval record).
+
+**Addendum, 2026-12-02 — the shipped record, both parts.** Both parts
+went live at 13:16 UTC (8:16 a.m. in Harrisburg), 55 minutes after the
+operator's "we have to go ahead".
+- **Before the merges.** The full local verify ran on each part that
+  morning and ended `verify exit: 0` both times.
+- **PR #311 into `phase-c` (part 1):**
+  - It merged at 12:40 UTC as `39e61ed`, a tree identical to its dated
+    and recorded head (`38f0803`), without waiting for that head's
+    pipeline, by the faster routine. The pipeline (run 46883177421)
+    then finished green.
+- **PR #312 into `phase-c` (part 2):**
+  - It had been opened as a draft on top of part 1's branch. Once #311
+    had merged, its base became `phase-c`, and GitHub showed one
+    conflict, in this file, where both parts had added an entry. Both
+    entries were kept, and the branch took `phase-c` as merged
+    (`602e188`).
+  - It merged at 12:54 UTC as `e1b5d54`, a tree identical to that
+    head.
+  - That head's own run (46885791838) passed every gate. Its last
+    step, the preview deploy, failed with "Failure during content
+    distribution": the pull request had merged 42 seconds after the
+    run began, and its environment was already being removed. Nothing
+    is wrong with the change. This is what merging without waiting
+    looks like in the run list.
+- **Release PR #313** (`phase-c` into `main`), on the operator's choice
+  "Both live today":
+  - It merged at 12:55 UTC as `ce3a62e`, a tree identical to
+    `phase-c`'s, before its own pipeline finished. That pipeline (run
+    46885959177) then finished green.
+  - Production run 46886018411: verify with the approval check
+    12:55–13:08 UTC, deploy and Front Door purge 13:08–13:16 UTC.
+- **Checked on the live site** (13:17–13:23 UTC):
+  - The launch probe, which gained /accessibility and the menu's
+    markers that morning, converged: 22 routes, six clean passes in a
+    row.
+  - The menu test and the pause-button test passed against production
+    in headless Chrome, at 1280 wide and at phone size.
+  - axe on 37 pages in three passes each: 0 violations.
+- **Afterwards:**
+  - `phase-c` was fast-forwarded to `main` (`ce3a62e`).
+  - Preview environments 312 and 313 had been re-created by deploys
+    still running at the merges. Both were deleted by name
+    (`--environment-name`), and the list is production, 97 and 149.
+  - **Standing previews:** #97 was refreshed by `merge-tree`
+    (`f724bd9`) with no conflict. #149 had one, in
+    `src/lib/siteConfig.ts`, where its review switch and the menu's
+    switch sit side by side; both were kept (`2d15fe2`). Both runs
+    finished green.
+- **The audit, repeated on the live site** (15:04–15:17 UTC, at the
+  operator's word, "Yes, run both"; read-only):
+  - Keyboard walk, nine pages at desktop and phone size: the skip link
+    first and working, an indicator on every stop, no trap, nothing
+    fully covered. The four controls the phone bar covered on
+    /go/wrinkle-relaxers on 2026-12-01 are covered no longer.
+  - Tab reaches the home film's pause button at the eleventh stop, at
+    both sizes.
+  - Twelve walks past the bottom bars, the phone menu, the carousel's
+    three buttons, text spacing on nine page views, and search by
+    keyboard: all as they should be.
+  - Contrast over the gradient: 36 pages, 891 samples, the lowest
+    4.88:1 against the 4.5 needed, none below.
+  - Two readings are as they were on 2026-12-01 and are not failures:
+    one corner sample of the home page's "Call" link lies under another
+    layer, and one stop is off screen on the home page's backward walk
+    at desktop size.
+  - The results are in `C:\Amy\a11y-audit\results-2026-12-02`, outside
+    the repo, with both local verify logs.
+- **Still open:**
+  - The operator's screen-reader pass (RUNBOOK's checklist). Safari, an
+    iPhone and a real screen reader remain untested by anyone.
+  - Counsel's read of /accessibility, with the other legal pages.
+  - Whoever answers the phone at the medspa knowing what the page
+    promises callers.
+  - Film descriptions, set aside by the operator's decision.
+  - The booking page's own keyboard barrier and the practice site's
+    failures, which are not this site's to fix (the audit of
+    2026-12-01).
+
+## 2026-12-02 — The booking page, screened again: two locations, more services, a staff page; the links stay as they are (operator decision after the flag)
+
+**Context.** Constraint 2's tenth exception lets every booking link
+open the practice's Aesthetic Record page, and says the page is
+screened again when its content is known to have changed. The
+live-site audit of 2026-12-01 noticed a second location on it. On
+2026-12-02, after the accessibility release, the operator asked what a
+re-screen would do to production ("I want to be careful, not to break
+anything"), was told it reads a page that is not this site's and
+changes nothing, and said "Yes, run both" (the re-screen and the rest
+of the live audit).
+
+**How it was screened.** In a browser, as a visitor: a location was
+chosen, three of the menu's cards were opened, and the page's own
+public lists were read. Nothing was typed, no time was chosen, no
+account was used and nothing was booked.
+
+**What the page shows now** (against the record of 2026-10-05):
+- *The first screen* is a choice of two locations, Harrisburg and
+  Ballantyne, where it used to be the service menu. Ballantyne is
+  marked as open two to three mornings a week.
+- *Then a menu of five cards:* book an appointment, explore services,
+  memberships, gift cards, and the staff.
+- *Harrisburg:* 27 services in 11 categories (22 in 10 before). Amy is
+  offered on all 27.
+- *The other people.* Three, under the same three titles as before
+  (one Licensed Aesthetician, two Licensed Estheticians), two of them
+  among the five providers the 2026-08-15 screening of the practice
+  site recorded. They are offered on eight services where it was six:
+  the six laser and device services, and now EXO|E facials and DE|RIVE
+  scalp care as well.
+- *Ballantyne:* 8 services in 5 categories, Amy only.
+- *A staff page, new.* One click from where every booking link lands,
+  it shows four cards: Amy and the three, each with a name, a title, a
+  short text and a button that selects that person. Amy's card opens
+  with the home page's own line about one clinician and every
+  appointment.
+- *The "explore services" card* opens an empty list ("No categories
+  available"). Booking itself works. That is the vendor's side.
+- The memberships and gift-card cards were not opened.
+
+**What was flagged, once.**
+- The exception's record describes a page that no longer exists: it
+  says 22 services and six.
+- The exposure is higher than the one accepted on 2026-10-05. The
+  three were then met only at the provider step of six services. Now a
+  page that names them is one click from the landing, and they are
+  offered on two more services.
+- /services/skin-rejuvenation and /services/regenerative describe
+  EXO|E and DE|RIVE as Amy's and say nothing of anyone else. The laser
+  page stood there before its two lines were reworded on 2026-10-02.
+- The home page and /about still say one clinician, every appointment.
+  Those lines were left as they are by decision on 2026-10-02. The
+  booking page now contradicts them more visibly, and on Amy's own
+  card.
+
+**Decision (the operator, 2026-12-02: "Yes, keep and record").** The
+booking links stay exactly as they are, and this screening is recorded.
+The exception's terms are still met: one address, the labels the links
+already carry, nobody named and nobody said to be bookable anywhere in
+the site's text. The terms gain one clause, which only says aloud what
+"that one address" already meant: the staff page is never linked.
+
+**Not chosen.** Talking to Amy before recording anything.
+
+**Asked, and answered the same day.** Four things were put to the
+operator as open for Amy: whether the staff card stays on her booking
+page; whether "one clinician, every appointment" is still how the site
+should read; whether the EXO|E and DE|RIVE sections need a line about
+who performs them, as the laser page took on 2026-10-02; and the empty
+"explore services" card. His answer: "We aren't to name any other
+people servicing. The other site for Mobile Aesthetics does that but
+that is out of our scope."
+- needlegirlie.com names nobody else who performs a service, and gains
+  no wording about anyone else. No line about who performs them is
+  added to the EXO|E or DE|RIVE sections.
+- What the practice's own pages show is outside this project: the
+  booking page's staff card and its empty card, and the practice
+  site's list of providers. The booking page is screened, as the
+  exception requires, and nothing more is done about it.
+- The "one clinician, every appointment" lines stay as they were left
+  on 2026-10-02. He did not name those lines; this is how his answer
+  is read here.
+- Nothing on this entry is left open.
+
+**Consequences.**
+- No page, link or label changed, and no approval flag moves.
+- The next screening compares against the counts above.
+- The page still cannot be read by any gate, by `curl` or by headless
+  Chrome. A change there is seen only when a person looks.
+- A link that offers only Amy, if the vendor can supply one, would
+  still replace this one.
+
+**Records.** CLAUDE.md (the tenth exception's screening sentence, and
+"or to the staff page" in its terms); BUILD_SPEC §9; compliance/README;
+RUNBOOK (how to screen it now); the comment on `siteConfig.booking`;
+CHANGELOG.
+
+## 2026-12-02 — accessibility menu: with its read-aloud tool on, the corner button, links and buttons stopped answering; repaired from outside (found by the operator on his iPhone the day it shipped; operator decision)
+
+**Context.** The menu went live at 13:16 UTC on 2026-12-02 (the entry
+of 2026-12-01, part 2). That evening the operator tried it on his
+iPhone and wrote: "The voice over does not work on iOS / iPhones", and
+then: "if I tap the Accessibility blue icon and adjust some settings,
+then go back to the website then if I tap the blue icon again it does
+not respond with the menu. Nothing comes back up."
+
+**What was found, on the live site.** In headless Chrome, at desktop
+size and at phone size with touch, read-only:
+- With the widget's "Screen Reader" switch on, or its "Blind Profile",
+  which includes that switch, and the menu closed: the corner button no
+  longer opens the menu, by tap, by mouse or by the Enter key. It stays
+  so on every page and after a reload, because the choice is saved in
+  the browser.
+- In the same state no link is followed. Each press is read aloud
+  instead.
+- All 27 profiles, switches and the text-size control were tried one at
+  a time. Those two leave the button dead; after the other 25 it opens
+  the menu as before.
+
+**Cause.**
+- *The widget's design.* Its read-aloud tool keeps one click listener
+  on the document, ahead of everything else, that speaks what was
+  pressed and cancels the press. It spares its own launcher and its own
+  menu, and nothing else. On any site that uses it, a press is read and
+  not followed while the tool is on.
+- *This site's defect.* The site shows its own corner button and keeps
+  the widget's launcher out of sight (so that the page works with no
+  script and downloads nothing until the button is pressed). The tool
+  does not know that button, so it cancelled its presses too, and the
+  menu could not be opened to switch the tool off. Taking that one
+  listener off on a test visit made the button work again, which is the
+  proof.
+- *A second defect in the widget, found on the way.* Every press on
+  any setting makes the widget apply all its settings again, and with
+  the tool on that adds one more copy of the same listener. It only
+  ever removes the newest. So after "Blind Profile" and one more switch
+  there are two, after another three, and the older ones go on
+  cancelling presses even after the tool is switched off.
+- *Why the gate missed it.* It switched every setting on and checked
+  the menu's state, but it pressed the corner button a second time only
+  once, with nothing switched on. The deliberate breaks made for part 2
+  did not include this one.
+
+**Decision (the operator, 2026-12-02).** Asked "Build the fix, with
+links and buttons still working while Screen Reader is on?", with
+"Button only" as the other answer: "Yes, build it".
+
+**The first repair, and what the operator's iPhone showed.** The first
+version left the widget's listener on the page and took it off for the
+length of one press whenever that press was on something a visitor
+operates. It passed the gate and the preview in Chrome. On the
+operator's iPhone the corner button answered again, but links still did
+nothing, and nothing was spoken. The links were the second defect
+above: his sequence had more than one press in the menu, the first
+repair lifted only the newest copy, and the older ones cancelled the
+press. Reproduced in Chrome as "Blind Profile, then one more switch":
+link dead, corner button dead again.
+
+**The repair as it stands** (`public/js/a11y-menu.js`; the vendored
+file is not touched, and `check:vendor` is as it was):
+- The widget's listener never reaches the page. The widget names it in
+  a global of its own just before adding it to the document; that add
+  is caught, and the function is kept in this file, the newest
+  replacing the one before. The widget's own remove clears it. There
+  can be no older copies.
+- One listener of the site's own, on the window, gives a press to that
+  function only when the press is not on something a visitor operates
+  (a link, a button, a form control, an FAQ question, a film's
+  controls, anything else that takes keyboard focus). Those presses do
+  what they always did.
+- A press on anything else is still read aloud, by the widget's own
+  function, unchanged.
+- Switching the tool off leaves nothing behind, which the stock widget
+  does not manage once a second setting has been pressed.
+
+**The gate** (`test:a11y-interaction`, two new steps):
+- Every profile and switch, one at a time: on, close the menu, press
+  the corner button, and the menu has to open.
+- With the tool on, **and another switch pressed on and off after it**:
+  a heading that is pressed is read; the phone menu's button opens the
+  phone menu; an FAQ question opens; text is still read after those; a
+  link is followed; on the next page the saved choice switches the tool
+  on by itself and the corner button opens the menu, by press and by
+  Enter; switched off again, nothing is read and no press is cancelled.
+- Both steps were watched failing on the unrepaired build. The second,
+  with its extra presses, was then watched failing against the first
+  repair (the button, the question and the link), and passing against
+  this one.
+- The built copy was broken four ways, and each was reported:
+  everything counted as operated (nothing is read); the widget's
+  listener let through to the page again (the original failures); the
+  repair not installed (the same); the kept function not cleared when
+  the tool is switched off (still read, still cancelled).
+- Both steps pass in the installed Firefox as well, run by hand.
+
+**Measured.** The file goes from 13,767 B to 16,468 B (6,097 B
+compressed). It is loaded on demand, so no Lighthouse row sees it. The
+built stylesheets are byte for byte those of `phase-c`.
+
+**Rejected.**
+- *Button only.* The corner button would answer and nothing else: a
+  visitor who switched the tool on would still find every link dead,
+  which is what a broken site looks like.
+- *Taking the tool, and the profile that includes it, out of the menu.*
+  It changes the menu Amy read and OK'd, and nobody asked for it.
+- *Switching the whole menu off until the repair shipped.* That is a
+  release too, and the repair was about as quick.
+- *A third patch to the vendored file.* A repair from outside can be
+  read, tested and removed.
+- *Leaving the widget's listener on the page and lifting it for one
+  press.* That was the first repair. It cannot see the older copies.
+- *Wrapping the widget's handler through a property on the window.* The
+  widget deletes and re-creates that property, in one press when a
+  profile replaces a switch, and a wrapper would be lost there.
+
+**Not known, and said so.**
+- No iPhone and no Safari were available here. The operator's iPhone
+  is the only proof for iPhones, and his tries were on the first
+  repair. The reworked one has not been on an iPhone when this is
+  written.
+- **The silence on his iPhone was the phone's ringer.** He first
+  reported that the tool spoke nothing at all, not even the words the
+  widget says when it is switched on, and answered that the ring switch
+  was on. It was off. His words an hour later: "The ringer was off on
+  the iPhone and now it seems to work." With the ringer on, the tool
+  speaks on his iPhone. An iPhone whose ringer is off speaks nothing
+  from a web page, as reports on Apple's developer forum also say, and
+  nothing on a web page can change that. A test page for the phone had
+  been written to find the cause; it was not needed and was never
+  committed.
+- A visitor who switched the tool on between the release and this
+  repair is stuck until it ships. Their saved choice then stays on, the
+  corner button answers again, and they can switch it off. A stuck
+  browser is freed sooner by deleting the site's saved data.
+
+**Consequences.**
+- While the tool is on, text that is pressed is read, and links,
+  buttons and controls work and are not read.
+- Nothing a visitor sees in the menu changes, and none of its wording.
+- RUNBOOK's screen-reader pass gains this case, and its menu section
+  says what to tell a visitor whose pages stopped answering.
+
+**Records.** CLAUDE.md (one sentence beside the widget's wording
+exception); BUILD_SPEC §12; RUNBOOK (the menu's section, the pass, the
+troubleshooting entry); CHANGELOG; the headers of
+`public/js/a11y-menu.js` and `scripts/test-a11y-interaction.mjs`.
+
+**Addendum, 2026-12-14 — the shipped record.** Written in the next
+change's PR (the ATTIVA menu of 2026-12-14), as the faster release
+routine places it. Times are UTC.
+- **PR #315** merged into `phase-c` as `fbecc76` at 23:52:08 on
+  2026-12-02. **Release PR #316** merged into `main` at 23:52:54 as
+  `597493d` (`main` = `phase-c`), on the operator's "Merge and release".
+  The release also took #314's records to `main`.
+- **Production run 46998570663** on `597493d`: verify 23:53:01–00:05:59,
+  deploy and Front Door purge 00:06:02–00:12:41, success.
+- **The repaired file** (16,468 B) was served from 00:07:11 on
+  2026-12-03 (its Last-Modified).
+- **Checked on the live site** at 13:29–13:38 on 2026-12-03, not the
+  night before: the computer slept with the watcher mid-wait, so the
+  watcher's finish time is not the release's.
+  - The repaired file in 30 of 30 rounds.
+  - All 27 settings reopen the menu at phone size.
+  - The Screen Reader walk-through at desktop and phone size.
+  - Sequences A–D each ended "link: followed".
+  - The launch probe converged on six clean passes.
+  - Log: `C:\Amy\a11y-audit\results-2026-12-02\production-316-read-aloud.log`.
+- **Environments:** 316 was re-created by the release PR's own run and
+  deleted by name. On 2026-12-14 the list is production, 97 and 149.
+- **Not done:** no iPhone result for the reworked repair has been
+  reported, and the standing previews #97 and #149 were not refreshed
+  for #314–#316.
+
+## 2026-12-14 — body-contouring: Amy's own ATTIVA menu replaces the price table, and ATTIVA is bookable (operator decisions after the flag)
+
+**Context.** Amy is sending out an ATTIVA ad, her "Red Carpet ATTIVA
+Service Menu"; the operator pasted a picture of it on 2026-12-14. Its
+prices differ from the table the site had carried since 2026-11-06,
+built from a proposal slide with each price at the top of its range.
+The operator asked for the site's table to match the ad exactly. The
+ad ends with "Book Your ATTIVA Consultation", so the section's "Coming
+soon to Mobile Aesthetics." line and the film's burned-in "Coming to
+Mobile Aesthetics" heading are out of date.
+
+**The ad's menu, carried exactly.**
+- Face & Eyes: Face $5,000; Neck $3,000; Neck add-on $2,000; Eyes
+  $2,500; Upper OR lower eyes $1,250; and the Glow Up Special, Face,
+  Neck & Eyes, $8,000.
+- Body: Buttocks $6,500; Stomach $6,500, "Consultation required;
+  pricing based on size"; Arms $5,000; Small areas $2,500, "Armpits,
+  hands & more".
+- None of these strings trips a `lint:claims` pattern. They are
+  product pricing, with no count, interval, amount or duration.
+
+**Not carried from the ad:**
+- its title, which names the practice;
+- the "Meet your providers" heading and photo (two people; constraint 2);
+- its description line and tagline;
+- the maker's before/after photos and their credit line, which names
+  the device's maker, Aesthetic Management Partners (also the maker of
+  EXO|E and DE|RIVE). No site text names the maker;
+- its Book button.
+
+**Decisions (operator, 2026-12-14, in two dialogs).**
+1. **Bookable now.** The line becomes "Now at Mobile Aesthetics.", my
+   wording, to match the film's coming heading. The name is linked
+   through `PracticeLink` as before (constraint 2's seventh exception;
+   its list of mentions records the new wording).
+2. **The eye-area note is dropped**, to match the ad. Keeping it,
+   unstarred, under the Face & Eyes table was recommended: it was the
+   first menu's own caution for eye-area treatments. Suitability is
+   still routed by the lead line ("with the exact area defined at your
+   consultation"), the Stomach line's "Consultation required" and the
+   layout's medical disclaimer.
+3. **The film's heading becomes "Now at Mobile Aesthetics"** by a local
+   edit with no AI, the Re-Q handle-swap method of 2026-11-03.
+   Higgsfield's video tools redraw whole frames, faces and lettering
+   included, so they were recommended against. It ships separately.
+4. **The menu ships first**; the film follows in its own PR.
+
+**What was built.**
+- `body-contouring.mdx`:
+  - The line.
+  - The lead line, kept (my call; it is not in the ad).
+  - Two tables in a `.price-tables` row:
+    - "Face & Eyes" and "Body" in the ink header rows, beside "Price";
+    - a screen-reader caption each ("ATTIVA prices, Face & Eyes" and
+      "ATTIVA prices, Body");
+    - the two notes as sub-lines inside their row headers, so a screen
+      reader reads them with the price;
+    - the Glow Up Special as the Face & Eyes table's last row, an
+      ink-pink band with paper text (6.7:1).
+  - The asterisks and the eye note are gone.
+  - The film comment's "coming" sentence now says the line changed and
+    the heading waits for its edit.
+  - `clinicianApproved` resets (constraint 4).
+- `TreatmentLayout.astro`:
+  - The price-table block gains `.price-tables` and `.price-group`.
+    Each table is a flex item that keeps its own minimum width, so the
+    two stand side by side when both fit and stack when they don't.
+  - Also new: `.price-sub`, `.price-special`, `.price-special-name`,
+    and `overflow-wrap: anywhere` on the row headers.
+  - `.price-table-note` and the visible-caption rule go.
+- **Found while measuring.** The accessibility menu enlarges each text
+  element by the size it reads off it, so a span that only inherits its
+  size is enlarged twice, once through its cell. At 200% text the Glow
+  Up name came out at 68px. `.price-special-name` now sets its own
+  size, 1.0625rem, the body size. At 200% everything in the tables then
+  measures 34px, and the sub-lines 28px.
+
+**Measured** in headless Chrome, a fresh profile per run, with the menu
+text at 100% (nothing saved) and at 200% (the saved setting, as
+`test:a11y-interaction` sets it). Baseline: a build of `phase-c`
+(`597493d`).
+- **At 100%:** no sideways scroll at 320, 390, 768 or 1280 px. The
+  tables stand side by side (348 px each) at 768 and 1280 and stack at
+  320 and 390. Every word wraps at a space.
+- **At 200%:**
+  - The tables stay inside the page at every width. The old table
+    overflowed by 41 px at 320.
+  - At 320 a few words break inside themselves ("Buttocks", "Special")
+    rather than push the page sideways.
+  - The page still scrolls sideways at 320, 390 and 768 px (528, 459
+    and 212 px, the same before and after), not because of this
+    change. The element that overflows is the "Your visit, step by
+    step" list (`li.visit-steps__step`); the cause is the menu's own
+    text sizing (the addendum below). Reported to the operator.
+- Both shared stylesheets are byte-identical to the baseline's.
+
+**Alternatives rejected.**
+- Keeping the eye note: recommended, declined.
+- One table with group rows: the ad has two panels.
+- A Higgsfield edit of the film.
+- Holding the menu for the film.
+
+**Consequences.**
+- Until the film's edit ships, its heading says "Coming to" beside a
+  line that says "Now at". The carousel's label for it ("ATTIVA is
+  coming to Amy's medspa") changes with the film.
+- The menu's prices are Amy's. A change to them is a content change:
+  Amy reads it, and the operator flips.
+- The page's practice links are unchanged (3).
+
+**Verification** (branch `content/attiva-menu`, local build).
+- `npm run verify` exit 0:
+  - `check:vendor`: the pinned builds;
+  - `astro check`: 0 errors;
+  - `lint:claims`, `lint:voice`, `lint:practice-link` (39 pages, 83
+    links) and `check:search-index`: green;
+  - pa11y: 52 of 52 URLs;
+  - Lighthouse assertions: 11 URLs, 33 runs;
+  - `test:search`: ok;
+  - `test:a11y-interaction`: ok, including no sideways scroll at 320 px
+    on 39 built pages and the menu's own checks.
+- The built page carries every price and label of the ad, two tables
+  with their captions, and the line linked. It has no asterisk and no
+  eye note.
+- `check:approvals` fails on body-contouring, as it must until the flip.
+
+**Records changed.**
+- CLAUDE.md: constraint 2's seventh exception (the list of mentions)
+  and constraint 3's ATTIVA paragraph.
+- BUILD_SPEC: the §7.11 brief and the §8.3 ATTIVA line.
+- CHANGELOG, and the sign-off sheet's body-contouring row.
+- The 2026-12-02 read-aloud entry gains its shipped record, above this
+  entry.
+
+**Addendum, 2026-12-15 — Amy's OK and the flip.** Amy read the menu
+and the "Now at" line on the PR #317 preview and OK'd them, prices
+included, relayed by the operator on 2026-12-15 ("Amy OK'd it").
+- The operator flipped `clinicianApproved` in the same PR (`c825dc5`,
+  constraint 4) with a one-line command, run beforehand against a
+  scratch copy of the file in a throwaway repo, with a stand-in word in
+  place of `true`. The commit changes that one line and keeps the
+  file's LF endings; `check:approvals` passes with 12 treatment files.
+- Corrected before merge: the measurements first named the "Your visit,
+  step by step" list as the cause of the sideways scroll at 200% text.
+  It is the element that overflows. The cause, traced on 2026-12-14 for
+  a repair, is the menu itself: when a page opens with a text size
+  saved, the widget reads each element's size after its parent has
+  already been enlarged, so text nested in other text grows once more
+  for each level. The trace found it at every saved size it tried, from
+  80% to 200%, and on every built page, not only those with the list.
+  The Glow Up name's 68 px above was the same defect. The gate's 320 px
+  check opens every page with nothing saved, so it does not see this.
+  A repair was drafted and is paused at the operator's word
+  (2026-12-15); the defect stays on the live site until one ships.
+
+**Addendum, 2026-12-15 — the shipped record.** Written in the next pull
+request, the film's, as the faster release routine has it.
+- #317 merged into `phase-c` at 14:27:56 UTC as `9a0a08c`, on the
+  operator's "Ship it"; its preview had redeployed with the flip and
+  answered seven requests in a row with the menu. Release #318 merged
+  into `main` at 14:28:25 as `accc72c`, and `phase-c` was
+  fast-forwarded to it.
+- Production run 49563253296: verify 14:28:30–14:42:07, deploy
+  14:42:09–14:48:08, success. The live page first answered with the menu
+  at 14:43:43, and by 14:44:12 had done so six times in a row
+  cache-busted and once plain.
+- The launch probe then passed six times in a row over its 22 routes,
+  finished at 14:55:18.
+- #318's preview deployed after its own close job had run, so
+  environment 318 was left behind. It was deleted by name; the list is
+  production, 97 and 149.
+
+## 2026-12-15 — The ATTIVA film's heading reads "Now at Mobile Aesthetics" (operator direction; a local edit, no AI)
+
+**Context.** ATTIVA can be booked since 2026-12-14, and the line beside
+the film says "Now at Mobile Aesthetics." The film itself, fifth in the
+home carousel and beside Amy's menu on /services/body-contouring, still
+said "Coming to Mobile Aesthetics" on every frame. On 2026-12-14 the
+operator asked for the words to be changed, perhaps with Higgsfield, and
+chose a local edit with no AI (recommended: AI video tools redraw whole
+frames, faces and lettering included). The operator approved the draft on
+2026-12-15 ("Approved, go ahead").
+
+**Decision.** The two words "Coming to" become "Now at". Everything else
+in the film stays as Amy made it.
+
+**The edit** (`C:\Amy\attiva-film`: README, scripts, draft).
+- Amy's master (`ATTIVA.mp4`, sha256 `81d2bb2e…`) was only read. The
+  work is done on the film's own brightness and colour planes, with no
+  conversion, so every byte outside a box of x 40–281, y 236–305 is
+  the master's until the web encode.
+- **Letters.** The o and the t are the old heading's own pixels. N, w and
+  a are drawn to the old letters' measured stroke, slant and curves, with
+  the outline and soft shadow fitted to the real ones. "Mobile
+  Aesthetics" is not touched.
+- **What the old words had covered** was repaired scene by scene:
+  - the black bands and the wall behind Amy and her guests, from what
+    surrounds them;
+  - the device's housing, its edge carried along its own line, and the
+    first tile of its badge, copied from the last (the same letter);
+  - the maker's logo on the brochure page, redrawn from the parts that
+    showed and from the same logo on the slides. Told to the operator
+    with the draft. No claim, readout or sentence was added or changed.
+- **The line sits 33 px right of the middle** of the 720 px frame, because
+  "Now at" is shorter. Moving the whole line was tried and rejected: it
+  uncovers the device's screen, and filling that in wiped out the
+  temperature digits. Told to the operator with the draft.
+
+**The web film.** `commercial-attiva-now.mp4`, a new name because the
+media host ignores query strings; same settings as its predecessor
+(CRF 18, −4.3 dB).
+- 2,924,666 B, sha256
+  `b84873a3faac7af6c661b2c7045ee0e92d0ea27b8cb145ed3ab40bb3c66d8ff1`;
+  966 frames, 32.2 s; −18.0 LUFS, peak −4.1 dBFS.
+- Its sound decodes to the same MD5 as the film it replaces. Outside the
+  box its picture measures 50.8 dB against the master (worst frame 44.8).
+- Uploaded 2026-12-15, 15:01 UTC. A range request answers 206 with the
+  right size, and the file downloaded back matches byte for byte.
+- The poster is the same moment, 0.2 s: `commercial-attiva-now-poster.jpg`,
+  66,256 B (67,899 B before).
+
+**On the site.**
+- The carousel's slide: the new film, poster and caption file, and the
+  label "ATTIVA is now at Amy's medspa" (was "ATTIVA is coming to Amy's
+  medspa").
+- The body-contouring player: the same three, and "announcing ATTIVA at
+  the medspa" in its label (was "as coming to the medspa").
+- The caption file's note names the new heading. Its two `[Music]` cues
+  are unchanged.
+- The old poster and caption file leave the repo. The old film stays on
+  the media host: the standing previews #97 and #149 still load it.
+- `clinicianApproved` resets on body-contouring (constraint 4).
+
+**What does not change.** Every override the film carries: the maker's
+slides and brochure, the readouts, the song, the two placements and their
+terms (DECISIONS 2026-10-29 and 2026-11-06). The edit adds no claim. The
+film is Amy's own, so the rule that maker films carry as-is does not
+govern it; the maker's logo and badge inside it were repaired to look as
+they do elsewhere in the film.
+
+**Alternatives rejected.**
+- An AI edit of the film.
+- A caption or banner over the old words.
+- Centring the line, for the reason above.
+- The same file name, replaced in place: the edge keeps a film for a day.
+
+**Consequences.**
+- The film, the page's line and the carousel's label now say the same.
+- A later change to the heading starts from `C:\Amy\attiva-film`.
+
+**Verification** (branch `feat/attiva-film-now`, local).
+- `npm run verify` exit 0:
+  - `astro check`: 0 errors; `lint:claims`, `lint:voice`,
+    `lint:practice-link` (39 pages, 83 links) and
+    `check:search-index`: green;
+  - pa11y: 52 of 52 URLs;
+  - Lighthouse: every assertion passed; the home page loads 353,379 B of
+    its 358,400 B budget;
+  - `test:search` and `test:a11y-interaction`: ok.
+- Both shared stylesheets are byte-identical to `phase-c`'s.
+- The carousel's own tests, on this build with the published films: all
+  seven hand-overs with Sound on, in Chrome; the Sound, CC and pause run
+  in Chrome and Firefox; no console errors.
+- `check:approvals` fails on body-contouring, as it must until the flip.
+- Not checked: Safari and an iPhone.
+
+**Records changed.** CLAUDE.md (constraint 3's three ATTIVA passages);
+BUILD_SPEC §7.11, §8 and §9's carousel paragraph; compliance/README;
+RUNBOOK; RELAUNCH's probe targets; CHANGELOG; the sign-off sheet's
+body-contouring row; and #317's shipped record, above this entry.
+
+**Addendum, 2026-12-15 — Amy's OK and the flip.** Amy OK'd the film with
+its new heading, relayed by the operator the same day ("Amy OK'd it").
+- She was given the PR #320 preview and the film's own address on the
+  media host. The preview had first dropped to Azure's 404 every few
+  minutes, even after 240 clean requests in a row; a rerun of its
+  deploy settled it, and the links went out after ten minutes without a
+  miss, 80 further clean loads, and the film playing on the page at
+  desktop and phone size.
+- The operator flipped `clinicianApproved` in the same PR (`dd55273`,
+  constraint 4) with a one-line command tested beforehand on a scratch
+  copy. The commit changes that one line; `check:approvals` passes with
+  12 treatment files.
+- The tables' new row order (gwhitley1969/amyweb#319) is a separate
+  change with its own approval; this OK does not cover it.
+
+**Addendum, 2026-12-15 — the shipped record.** Written in the next pull
+request, the tables', as the faster release routine has it.
+- #320 merged into `phase-c` at 16:27:46 UTC as `a3805ae`. Release #321
+  merged into `main` at 16:27:54 as `ada9d57`, and `phase-c` was
+  fast-forwarded to it.
+- Production run 49589542541: verify 16:28:00–16:41:12, deploy
+  16:41:15–16:47:40, success. The live page still answered with the old
+  film at 16:41:43, and with the new one three times in a row at
+  16:42:48. The operator saw it live the same hour.
+- Not in hand when this was written: the launch probe's result after this
+  release. The film's own session was still running its checks.
+
+## 2026-12-15 — body-contouring: the ATTIVA price tables' rows in the operator's order
+
+**Context.** The menu of 2026-12-14 went live on 2026-12-15 with its
+rows in the order Amy's ad prints them. The same morning the operator
+was asked to change the order in both tables, and gave it.
+
+**Decision (operator, 2026-12-15).**
+- Face & Eyes: Upper OR lower eyes, Eyes, Neck add-on, Neck, Face, Glow
+  Up Special. It was Face, Neck, Neck add-on, Eyes, Upper OR lower eyes,
+  Glow Up Special.
+- Body: Small areas, Arms, Stomach, Buttocks. It was Buttocks, Stomach,
+  Arms, Small areas.
+
+Both are the ad's order reversed, with the Glow Up Special kept last.
+
+**What was built.** In `body-contouring.mdx` each row moved whole, by a
+script that moves the markup and retypes none of it, so the prices, the
+names, the two notes and the screen-reader text are the approved ones.
+The comment above the tables says the order is the operator's.
+`clinicianApproved` resets (constraint 4). No style changed.
+
+**Alternatives rejected.** Holding this for the film's heading edit,
+which changes the same page: the two are independent, and this one is
+ready first.
+
+**Consequences.** The site's menu still carries the ad's words and
+prices, but no longer its order. The 2026-12-14 entry's "carried
+exactly" holds for the words and prices only.
+
+**Verification** (branch `content/attiva-price-order`, local build).
+- `npm run verify` exit 0: the fast gates, 52 of 52 pa11y URLs, the
+  Lighthouse assertions, `test:search` and `test:a11y-interaction`.
+- The built page read back row by row: both orders as above, each name
+  with its own price and note.
+- Looked at in headless Chrome at 1280 and 390 px; no sideways scroll.
+- Both shared stylesheets are byte-identical to the 2026-12-14 build's.
+- `check:approvals` fails on body-contouring, as it must until the flip.
+
+**Records changed.** BUILD_SPEC §7.11, CHANGELOG, the sign-off sheet's
+body-contouring row, and this entry. #317's shipped record is written
+with the film's heading edit, not here.
+
+**Addendum, 2026-12-15 — brought level with the film's release.** #320
+and its release #321 changed the same page after this branch was cut, so
+`phase-c` at `ada9d57` was merged in before this pull request's own
+merge.
+- The page file merged on its own. CHANGELOG, this log and the sign-off
+  sheet's body-contouring row were resolved by hand, both sides kept.
+- `clinicianApproved` stays `false`. Amy's OK on #320 was for the film
+  only; the order has its own.
+- On the merged tree: `npm run verify` exit 0, 52 of 52 pa11y URLs; the
+  built page carries both the new film and the new order; both shared
+  stylesheets unchanged; `check:approvals` fails on body-contouring only.
+
+**Addendum, 2026-12-15 — the OK and the flip.** The order was OK'd on the
+PR #319 preview, relayed by the operator the same day ("Yes, OK'd"), with
+the word to release it.
+- The preview was checked first: the new film and the new order together,
+  25 answers out of 25.
+- The operator flipped `clinicianApproved` in the same PR (`378e785`,
+  constraint 4) with a one-line command tested beforehand on a scratch
+  copy. The commit changes that one line; `check:approvals` passes with
+  12 treatment files.

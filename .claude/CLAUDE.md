@@ -395,10 +395,12 @@ silently following it. Known superseded points from earlier briefs:
      the tilted shots and on the film's poster: package size, not a
      dose, filed with the quantity classes as the Evolysse cartons'
      fill volume was. Fixed terms: this film and its poster, in the
-     carousel; the value is never restated in site text — copy, the
-     slide's label, the captions file, comments, meta, OG, JSON-LD;
-     changing any of it requires the human operator. (Its claims
-     content is the claims bullet's clause for this film.)*
+     carousel and, since 2026-11-06 (operator decision after the flag —
+     DECISIONS same date), in the Re-Q section of /services/skincare;
+     the value is never restated in site text — copy, the
+     slide's label, the player's label, the captions file, comments,
+     meta, OG, JSON-LD; changing any of it requires the human operator.
+     (Its claims content is the claims bullet's clause for this film.)*
      *Fifteenth pixel-level override, the twelfth under this bullet
      (operator decision after the compliance flag — DECISIONS
      2026-11-05, DE|RIVE): AMP's DE|RIVE award graphic
@@ -554,7 +556,11 @@ silently following it. Known superseded points from earlier briefs:
      recommended and declined): the music on the carousel's Re-Q film
      (`commercial-req`), with no words, which starts muted like every
      carousel film, sound one tap away; its caption file marks it with
-     bounded `[Music]` cues. One more since 2026-11-05, by that route
+     bounded `[Music]` cues. Since 2026-11-06, by that route (DECISIONS
+     same date), the same rendition and its music play in a second
+     placement, the Re-Q section of /services/skincare, autoplaying
+     muted in view, sound one tap away: no new song, a second
+     placement of this one. One more since 2026-11-05, by that route
      (DECISIONS same date; a silent, tap-to-play copy was recommended
      and declined): the music of EXO|E's reel (`exoie-reel`) on
      /services/skin-rejuvenation, with no words (the operator's ear),
@@ -810,19 +816,31 @@ silently following it. Known superseded points from earlier briefs:
      word that implies a result — and its net-contents line are legible.
      It names a brand the site's copy had never named: Amy sells Re-Q
      Health skincare at the medspa (operator, same date), so the slide's
-     label names the brand; Skinbetter Science stays the skincare page's
-     brand. No people are on camera. Its music plays under the music
-     override above. Fixed terms: this film and its poster, in the
-     carousel; the brand's name appears only in this slide's label, the
-     component comment, the caption file's NOTE and the records, and
-     naming it anywhere else — the skincare page, any other copy, meta,
-     OG, JSON-LD — requires the human operator; no other text from the
-     bottle, the product's name included, is ever restated in site text
-     — copy, the slide's label, the captions file, comments, meta, OG,
-     JSON-LD; if Amy stops carrying the brand, the label and the film
-     are the operator's to change; changing any of it requires the
-     human operator. (Its net-contents line is the dosing bullet's
-     fourteenth pixel-level override.)
+     label names the brand. No people are on camera. Its music plays
+     under the music override above. Since 2026-11-06 (operator
+     decisions after the compliance flags — DECISIONS same date) the
+     same rendition, poster and caption file also play in a second
+     placement: the Re-Q section of /services/skincare, after the
+     Skinbetter storefront plate, autoplaying muted in view, sound one
+     tap away (the autoplay rule's seventh scoped exception), in the
+     player's default mat. Skinbetter Science stays the page's main
+     brand: none of its lead, search description, JSON-LD, product
+     cards or /go/skincare names Re-Q. The section's text is Amy's, in
+     the house form the operator chose over her own wording (her
+     mechanism and result sentences were flagged and the house-style
+     rewrite was picked); it needs no claims entry of its own. Fixed
+     terms: this film and its poster, in the carousel and in that
+     section; the brand's name appears only in the slide's label, that
+     section's heading, text and player label, the component comments,
+     the caption file's NOTE and the records, and naming it anywhere
+     else — another section or page, any other copy, meta, OG, JSON-LD
+     — requires the human operator; no other text from the bottle, the
+     product's name included, is ever restated in site text — copy, the
+     slide's label, the player's label, the captions file, comments,
+     meta, OG, JSON-LD; if Amy stops carrying the brand, the label, the
+     section and the film are the operator's to change; changing any of
+     it requires the human operator. (Its net-contents line is the
+     dosing bullet's fourteenth pixel-level override.)
      And the indication lists of the three peel cards under "Chemical
      peels" on /services/skin-rejuvenation (operator decision after the
      compliance flag — DECISIONS 2026-10-30; appearance wording was
@@ -1276,7 +1294,11 @@ silently following it. Known superseded points from earlier briefs:
   same date), and /services/skin-rejuvenation (2026-11-05, EXO|E's
   reel, a manufacturer film carried as edited, with music and no
   speech — the autoplay rule's sixth scoped exception, after the flag;
-  muted in view, sound one tap away; DECISIONS same date). /mobile was on this list from
+  muted in view, sound one tap away; DECISIONS same date), and
+  /services/skincare (2026-11-06, the carousel's Re-Q reel in a second
+  placement, a manufacturer film carried as edited, with music and no
+  speech — the autoplay rule's seventh scoped exception, after the
+  flag; muted in view, sound one tap away; DECISIONS same date). /mobile was on this list from
   2026-09-02 (Amy's own van clip in a MUTED rendition — no audio track,
   so in-contract, no exception; DECISIONS same date, the film entry)
   until 2026-09-26, when the page and its film retired, replaced by

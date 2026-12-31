@@ -115,7 +115,10 @@ since 2026-11-03, a Re-Q Health
 reel carried as edited — the maker's rep's handle replaced with Amy's,
 and constraint-3 overrides for its packaging, a brand the site's copy
 had never named and its net-contents line, none of which its caption
-file restates beyond the brand's name) ship under
+file restates beyond the brand's name; since 2026-11-06 the same
+rendition, poster and caption file also play in the Re-Q section of
+/services/skincare, the film's second placement, under the same
+overrides — DECISIONS same date) ship under
 exactly this regime. Since 2026-09-30 the carousel films (five then;
 six since 2026-10-29; seven since 2026-11-03) carry their own SOUND, one tap away on the carousel's Sound button
 (DECISIONS same date), so the regime covers what is heard as well:

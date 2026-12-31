@@ -215,6 +215,25 @@ change lives in `docs/DECISIONS.md`; design specs live in
   flipped the flag in the same PR.
 - DECISIONS 2026-11-11 and its addenda.
 
+### 2026-11-06 — Skincare: a Re-Q Health section with the Re-Q film
+
+- /services/skincare has a new "Re-Q Health" section after the
+  Skinbetter storefront plate. It plays the same Re-Q film the home
+  carousel plays fourth, muted when scrolled to, with its music one tap
+  away.
+- The text is Amy's, rewritten in the site's usual "designed to / the
+  appearance of" form at the operator's choice: "Available at the
+  medspa.", fibroblasts and collagen in design-intent wording, the three
+  supporting ingredients, and the appearance line.
+- The page's lead, search description and /go/skincare are unchanged.
+  The film, its poster and its captions are the carousel's own files;
+  nothing new was uploaded.
+- The page's approval flag reset with the edit. Amy reads the section
+  on the PR preview before the operator flips it.
+- Built 2026-11-06; the pull request opened 2026-12-31, on top of the
+  December releases. Amy's OK came through the operator that day.
+- DECISIONS 2026-11-06 and its addenda.
+
 ### 2026-11-06 — Body contouring: an ATTIVA section with the ATTIVA film and prices
 
 - /services/body-contouring has a new "ATTIVA" section after "Two ways

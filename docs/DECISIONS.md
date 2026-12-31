@@ -18385,6 +18385,316 @@ beforehand on a scratch copy with a stand-in word. The commit changes
 that one line and keeps the file's LF endings; `check:approvals` passes
 with 12 treatment files.
 
+**Addendum, 2026-11-06 — the shipped record.** The section went from
+plan to live the same day, under the faster release routine (one full
+local verify per change; merges without waiting for the preview deploy
+or the release PR's own pipeline).
+- **PR #307 into `phase-c`:** nine commits, the operator's flip
+  (`5bd5c23`) among them. `npm run verify` exited 0 locally on each of
+  the three content changes. It merged on the operator's word ("Ship
+  it") as `f7b47eb`, a tree identical to the verified head `8dfbb2e`.
+  Before Amy's OK, six consecutive passes of its preview served the
+  final page.
+- **Release PR #308** (`phase-c` into `main`): merged at once as
+  `ca520b1`, a tree identical to `phase-c`'s. Production run
+  42290808281: verify succeeded; its deploy job was still purging when
+  the live page converged.
+- **Checked on the live site:** /services/body-contouring served the
+  section ("Coming soon to Mobile Aesthetics." linked, the micro-cannula
+  paragraph, the price table and `commercial-attiva.mp4`) on six
+  consecutive cache-busted passes, and to a plain request. The film
+  answers 206 `video/mp4` from the media host; the caption file answers
+  200 with the second-placement NOTE (served as
+  `application/octet-stream`, as every caption file is today); the home
+  page and /go/body-contouring answer 200.
+- **Afterwards:** `phase-c` was fast-forwarded to `main` (`ca520b1`).
+  The environment list held two leftovers, 306 (the morning's release
+  PR) and 308 (this one): a release PR merged before its preview run
+  finishes re-creates its environment. Both were deleted with
+  `--environment-name`. What remains: production, 97 and 149.
+- This record rides in the next PR, the Re-Q section's, per the routine.
+
+## 2026-11-06 — skincare: a Re-Q Health section with the carousel's Re-Q reel, in house-style text (operator decisions after the compliance flags)
+
+**Context.** The operator asked for the Re-Q Health reel, the home
+carousel's fourth film since 2026-11-03, in a new section on
+/services/skincare, with this text (sent in two messages, quoted here
+as given):
+
+> Rather than just treating surface wrinkles, RE-Q gives overworked,
+> "exhausted" fibroblasts a temporary cellular "rest" or reset. This
+> allows them to recover, repair, and more effectively produce collagen
+> and elastin.
+>
+> Supporting Ingredients: Purified turmeric root extract, a
+> resveratrol-derived antioxidant, and Swiss garden cress sprouts
+> extract. Benefits: Improves firmness, elasticity, texture, radiance,
+> and overall skin barrier resilience.
+
+**Flagged before the choices, once each.**
+- **The film's own terms.** The 2026-11-03 entry and CLAUDE.md fixed the
+  film to the carousel, said Skinbetter Science stays the skincare
+  page's brand, and reserved naming Re-Q on that page for the human
+  operator. A second placement also carries the film's net-contents
+  pixels (the dosing bullet's fourteenth pixel-level override) and its
+  unlicensed music to a second place.
+- **The autoplay rule** bars maker films; EXO|E's reel is its sixth
+  scoped exception.
+- **The text.** None of the 52 `lint:claims` patterns matches it (tested
+  before the plan), so no green linter could authorize it. It states a
+  mechanism and its results as fact ("recover, repair, and more
+  effectively produce collagen and elastin"; "Improves firmness…"),
+  without the appearance hedge (BUILD_SPEC §8 rules 2–3, §7's bar on
+  mechanism hype). "Repair" sits in the healing class, and "treating" in
+  the treat-verb class (the linter sees only "treats"). "Rather than just
+  treating surface wrinkles" implies a comparison with other products
+  (§8.4). The SOW promises treatments described without promising
+  specific results.
+- **The SOW** names Skinbetter Science as the skincare line; a second
+  brand on this page widens a departure the home carousel began.
+- **The approval flag** resets with the edit (constraint 4).
+
+**The film**, checked against the text: the bottle reads "Re-Q HEALTH"
+over a product name that implies a result, and its net-contents line.
+The text restates neither. No people are on camera, so constraint 2 is
+not engaged. The rendition, poster and caption cues are the carousel's,
+unchanged: `commercial-req.mp4` (sha256 `5e46fa25…ebeba`, 3,447,110 B,
+already on the media host), `commercial-req-poster.jpg` (sha256
+`2fcf481f…1b1a`) and the two bounded `[Music]` cues. Nothing was
+uploaded, re-encoded or re-cut.
+
+**Decision.** Three questions were put to the operator, with the plan:
+1. **The text.** Choices: a house-style rewrite (recommended), the
+   operator's words with three fixes, or the text exactly. Answer: **the
+   house-style rewrite**, as previewed:
+   - "Re-Q Health's skincare looks past surface lines to fibroblasts, the
+     skin cells that make collagen and elastin. Its formulas are designed
+     to support those cells and the skin's own collagen and elastin
+     production."
+   - "**Supporting ingredients:** purified turmeric root extract, a
+     resveratrol-derived antioxidant, and Swiss garden cress sprouts
+     extract."
+   - "Designed for the appearance of firmness, elasticity, texture and
+     radiance, and to support the skin's barrier."
+
+   This is the page family's house form (PiXel8-RF's "designed to prompt
+   the skin's own collagen and elastin production" is the model), so it
+   needs no claims entry of its own.
+2. **Where did the text come from?** Answer: **"Amy wrote it"**, so
+   constraint 8 is not engaged.
+3. **Playback.** Answer: **like the EXO|E film** (recommended, the
+   operator's choice of the day before for the same film class): muted
+   in view, sound one tap away. It is the autoplay rule's seventh scoped
+   exception.
+
+The plan shown with the questions, and built as shown:
+- **Placement:** a two-column row after the Skinbetter storefront plate
+  and before "Which products suit your skin", so the page's consultation
+  route reads after both brands. Film left, text right; stacked on
+  phones.
+- **The heading** "Re-Q Health", and one line of mine, "Available at the
+  medspa." It rests on the operator's 2026-11-03 answer that Amy sells
+  Re-Q at the medspa. It is there because the page's shop button opens
+  the Skinbetter storefront, and a visitor should not read that as the
+  way to buy Re-Q.
+- **The brand written "Re-Q"**, as on the bottle and in the carousel's
+  label (the operator typed "RE-Q").
+- **Unchanged:** the page's lead, search description, JSON-LD, product
+  cards and /go/skincare (which renders no body) name only Skinbetter.
+
+**What was built** (branch `content/skincare-req`).
+- **`skincare.mdx`:** the row (`TreatmentVideo` with
+  `autoplay="inview"`, the carousel's poster and caption file, the
+  player's default mat as for EXO|E's reel), and `clinicianApproved`
+  reset to false.
+- **The player's label:** "Re-Q Health's short film of its skincare, a
+  bottle in water and bubbles, with music and no words, ending on Amy's
+  Instagram handle." It names nothing from the bottle beyond the brand.
+- **The caption file** gains one NOTE sentence on the second placement.
+  Its cues are unchanged. On this player the track shows by default, so
+  the two `[Music]` cues are seen as well as in the carousel's CC.
+- **Code comments only:** the headers of `TreatmentVideo.astro` (the film
+  classes and the seventh exception) and `VideoCarousel.astro` (the
+  second placement: a change to the rendition, poster or caption file
+  changes both).
+- The page's poster is the 720 px WebP derivative (20,544 B); the page
+  now loads `/js/treatment-video.js` (3,648 B). The film loads only when
+  scrolled to.
+
+**Alternatives rejected.**
+- The three-fix version and the text exactly (point 1).
+- Tap to play (point 3).
+- A separate caption file, a new rendition or a re-encode: the cues and
+  the approved pixels are the same.
+- Naming Re-Q in the lead, search description or /go/skincare: it would
+  change the ad page and the search line for one body section.
+
+**Consequences.**
+- **A second brand on the skincare page**, in one section only. The SOW's
+  skincare line is Skinbetter Science; the amendment is the operator's.
+- **The music** is no new song. It is a second placement of the Re-Q
+  reel's music, under the music override.
+- **The page's approval flag is reset.** Amy reads the section and the
+  film on the PR preview, and the operator flips the flag in the same PR
+  before it merges. `phase-c` never holds the page unapproved.
+- **No gate keeps the brand on this section.** CLAUDE.md and this record
+  do.
+- **If Amy stops carrying Re-Q**, the section, the carousel slide and the
+  film are the operator's to change.
+
+**Records changed.**
+- **CLAUDE.md:** constraint 3's Re-Q clause, the dosing bullet's
+  fourteenth pixel-level override, the music clause, and the opted-in
+  pages list.
+- **BUILD_SPEC:** the §6 sitemap row, §7.9, §8 rules 1 and 3, the §9
+  autoplay list and the script-page list.
+- **RUNBOOK:** the autoplay override list (six overrides).
+- **RELAUNCH:** the film list and the probe page list, with the player
+  count (twelve on ten pages). Its carousel line was not brought up to
+  date for the ATTIVA and Re-Q films, and stays as it is.
+- **compliance/README:** the film paragraph.
+- **REDESIGN:** the music-licences item.
+- **CHANGELOG.**
+- **CLINICIAN-SIGN-OFF:** the skincare row.
+
+**Left as they are.** HOME-CONCEPT (the carousel is unchanged), the
+2026-11-03 entry (history), and the page's deck, FAQ and two photo rows.
+
+**Verification** (branch `content/skincare-req`, local build).
+- **`npm run verify` exits 0:**
+  - `astro check` 0 errors, 0 warnings, 0 hints;
+  - `lint:claims`, `lint:voice`, `lint:practice-link` (38 pages, 80
+    links) and `check:search-index`;
+  - a11y, 39 of 39 URLs with 0 errors, /services/skincare and
+    /go/skincare included;
+  - Lighthouse assertions on 10 URLs (30 runs);
+  - `test:search` ok.
+- `check:approvals` fails on `skincare.mdx`, as it must until the flip.
+- **Built HTML:** the page carries the section and the player
+  (`data-autoplay="inview"`, `loop`, the source at
+  https://media.needlegirlie.com/commercial-req.mp4, the vtt track,
+  `default`) and loads `/js/treatment-video.js`. The meta description
+  and JSON-LD description are unchanged.
+- **A text and metadata diff** of all 38 built pages against a build of
+  `phase-c` (`03baadc`) changes one: /services/skincare.
+- **Stylesheets:** identical to `phase-c`'s after the content change and
+  after the records (Tailwind scans docs/).
+- **In a browser** (local `astro preview`): at 1280 px the film sits left
+  of the text; at 375 px above it, with no sideways scroll. With no tap
+  (`userActivation.hasBeenActive` false), the film started muted and
+  looping when scrolled to, its captions track showing.
+- The in-view players now number twelve on ten pages (eleven on nine
+  before).
+
+**Addendum, 2026-11-06 — merged with the ATTIVA release.** While this
+branch waited unpushed, `phase-c` moved: the ATTIVA section on
+/services/body-contouring shipped (PR #307, release #308, the entry
+above this one). At the operator's word ("Yes, merge it in") the release
+was merged into this branch.
+- **Conflicts:** four record files (CHANGELOG, DECISIONS, REDESIGN,
+  RELAUNCH), resolved keep-both by a script that refused to write unless
+  each file held the expected conflict blocks. In CHANGELOG this entry
+  sits on top, as it ships second; in DECISIONS the ATTIVA entry comes
+  first. CLAUDE.md, BUILD_SPEC, compliance/README, the sign-off sheet
+  and the `VideoCarousel.astro` header merged on their own; each side's
+  passages are intact.
+- **Duplicate check:** 289 headings (287 on the common base plus one
+  per side), and the diff against `phase-c` is this branch's own: 172
+  lines of DECISIONS and the same files as before the merge.
+- **Counts renumbered:** RELAUNCH now reads thirteen in-view players on
+  ten pages (two on body-contouring, one on skincare). This entry's
+  "twelve on ten pages" and the verification's "80 links" above were
+  measured before the merge and stand as history; the ATTIVA line added
+  the 81st practice link. The autoplay rule's numbering is unchanged:
+  the ATTIVA placement is in-class, so the Re-Q placement stays its
+  seventh scoped exception.
+- **Shipped record:** the ATTIVA entry's shipped-record addendum rides
+  in this PR, per the faster release routine.
+- **Verification on the merged tree:** `npm run verify` exit 0 (`astro check` 0 errors; `lint:claims`, `lint:voice`, `lint:practice-link` with 38 pages and 81 links, and `check:search-index` green; pa11y 39 of 39 URLs; Lighthouse assertions on 10 URLs, 30 runs; `test:search` ok). Both shared stylesheets are byte-identical to those on `phase-c`, and the build has thirteen `data-autoplay="inview"` players on ten pages.
+
+**Addendum, 2026-11-12 — merged with the PRP release.** `phase-c` moved
+again while this branch waited unpushed: the two PRP area cards and
+DE|RIVE's new price line on /services/regenerative shipped (PR #309,
+release #310, the entry below this one). At the operator's word ("Now
+merge phase-c into the Re-Q skincare branch") `phase-c` (`480f0cf`) was
+merged into this branch as `757ebb5`.
+- **Conflicts:** two record files (CHANGELOG, DECISIONS), one block
+  each, resolved keep-both by a script that refused to write unless each
+  file held exactly one conflict. Both files stay in date order: in
+  CHANGELOG the PRP entry (2026-11-11) sits above this one, and in
+  DECISIONS this entry comes first. CLAUDE.md, BUILD_SPEC,
+  compliance/README and the sign-off sheet merged on their own; each
+  side's change is intact, and the two sides touch different passages.
+- **Duplicate check:** 290 headings (288 on the common base plus one
+  per side). The merged DECISIONS is this branch's file, line for line,
+  followed by `phase-c`'s 170 added lines. The diff against `phase-c`
+  is this branch's own: 227 lines of DECISIONS and the same thirteen
+  files as before the merge.
+- **Counts:** nothing to renumber. The PRP release adds no film, no
+  practice link and no numbered exception: 38 pages, 81 practice links
+  and thirteen in-view players on ten pages, as before.
+- **Approval flags:** `regenerative.mdx` arrives approved, the
+  operator's flip of 2026-11-11 (`0acb8e8`) carried by the merge.
+  `skincare.mdx` is still false, so `check:approvals` fails on that one
+  file, as it must until Amy has read the section and the operator
+  flips it.
+- **Shipped record:** the PRP entry's shipped-record addendum rides in
+  this PR, per the faster release routine.
+- **Verification on the merged tree:** `npm run verify` exit 0 on the
+  second run (`astro check` 0 errors; `lint:claims`, `lint:voice`,
+  `lint:practice-link` with 38 pages and 81 links, and
+  `check:search-index` green; pa11y 39 of 39 URLs; Lighthouse assertions
+  on 10 URLs, 30 runs; `test:search` ok). The first run exited 1 and
+  nothing was committed on it: every gate up to pa11y had passed, then
+  the performance test stopped on its sixth URL when Chrome's launcher
+  could not delete its own temporary profile folder (`EPERM`, after
+  that audit had finished). No assertion had failed, and no file
+  changed between the two runs. Both stylesheets keep their names. In
+  the build, /services/regenerative and /go/regenerative each show five
+  cards and /services/skincare carries the Re-Q section and its film.
+
+**Addendum, 2026-12-31 — merged with the December releases, and the pull
+request.** The branch had waited unpushed since 2026-11-12 and existed on
+one computer only. Meanwhile accessibility parts 1 and 2 and the menu's
+repair (#311, #312, #315), the booking page's second screening (#314),
+Amy's ATTIVA menu (#317), the price tables' order (#319) and the ATTIVA
+film's heading (#320) all shipped. The operator looked at the section in a
+local preview and gave the word ("Yes, open the PR"); `phase-c`
+(`b6280b4`) was merged into this branch as `b91b3ff`.
+- **Conflicts:** three record files, one block each. DECISIONS keeps both
+  sides, oldest first. BUILD_SPEC takes this branch's skincare row and
+  `phase-c`'s /go/ row. RELAUNCH's film list names the ATTIVA film under
+  its December file name and the Re-Q film after it. The other files
+  merged on their own.
+- **Duplicate check:** 297 headings, one more than `phase-c`, and none
+  repeated. The diff against `phase-c` is this branch's own thirteen
+  files.
+- **Counts:** nothing to renumber. The December changes add no in-view
+  player and no numbered exception of the autoplay rule: thirteen players
+  on ten pages, counted again on this build, and the Re-Q placement stays
+  the rule's seventh.
+- **The accessibility menu and this film.** The Re-Q film uses the same
+  player as the other treatment films, whose response to the menu's "Stop
+  Animations" switch `test:a11y-interaction` checks. The check does not
+  open /services/skincare itself.
+- **Verification on the merged tree:** every step of `npm run verify`
+  passed, run in parts rather than as one command. The seven fast gates
+  passed, `astro check` with 0 errors. pa11y passed 52 of 52 URLs, its
+  list split four ways under the repo's own config. `test:search` and
+  `test:a11y-interaction` passed, and `test:perf` passed, run by itself.
+  `check:approvals` fails on `skincare.mdx` only, as it must until the
+  flip.
+- **Amy's OK.** Asked on 2026-12-31 whether Amy had read the section and
+  OK'd it, with the ingredients and "Available at the medspa." named as the
+  points to confirm, the operator answered "Yes, she OK'd it". That was
+  before the pull request had a preview. The operator's word to publish
+  came the same day ("I think we're ready to publish to the production
+  site"); the flag is the operator's to flip in the same PR.
+- **Against the live site:** the visible text, title, meta description and
+  JSON-LD of the 35 public pages were compared with production the same
+  day. One page differs, /services/skincare, by this section. The shared
+  stylesheet is the one production serves.
+
 ## 2026-11-11 — regenerative: two more PRP cards, under the eyes and full face and neck (operator decisions after the compliance flags)
 
 **Context.** The operator asked for two more "What Amy offers" cards on
@@ -18554,6 +18864,51 @@ the operator the same afternoon ("Amy OK'd it").
   beforehand against a scratch copy of the file in a throwaway repo.
   The commit changes that one line and keeps the file's LF endings;
   `check:approvals` passes with 12 treatment files.
+
+**Addendum, 2026-11-11 — the shipped record.** The cards went live the
+same day, about an hour later than they should have: GitHub's Actions
+service failed minutes after the release was merged. Times are UTC.
+- **PR #309 into `phase-c`:** six commits, the operator's flip
+  (`0acb8e8`) among them. `npm run verify` exited 0 locally on each of
+  the two content changes. It merged on the operator's word ("Merge and
+  release") at 20:33 as `39ba1f0`, pinned to the verified head
+  `31f942f`.
+- **Release PR #310** (`phase-c` into `main`): merged at 20:34 as
+  `480f0cf`. Both merge commits carry the verified head's tree.
+- **GitHub's outage.** The seven runs created from 20:32 to 20:36
+  froze: "queued", with no job, refusing cancel and re-run alike. The
+  Production run the release's push created (43096853223) was one of
+  them, so nothing deployed. GitHub's status page showed a Webhooks
+  incident at 20:22–20:26, then a major outage of Actions from 20:48,
+  recovering at 21:07. Nothing was started during the outage. Once the
+  status page had shown Actions working for twelve minutes and the
+  frozen runs were still frozen, Production was started by hand on
+  `main` (`workflow_dispatch`, run 43102104658): verify
+  21:20:00–21:27:54 and deploy 21:27:57–21:34:58, both green, the
+  approval gate passing in each job.
+- **Checked on the live site:** /services/regenerative and
+  /go/regenerative answered 64 requests in a row, plain and
+  cache-busted, with five cards and the new text. Both pages were then
+  read for the exact card lines, the prices and DE|RIVE's price line.
+  The award graphic still comes directly after the cards on the landing
+  page, which stays noindex; the stylesheet is the same file as before;
+  the 21 main routes answer 200.
+- **Afterwards:** `phase-c` was fast-forwarded to `main` (`480f0cf`).
+  The two standing previews were refreshed by merge (#97 `bb740e6`,
+  #149 `a6f1407`) and, their build runs being frozen too, each given an
+  empty commit to start a new one (`a701389`, `79807a0`). Both then
+  served the released page on four clean rounds of twelve requests
+  each. PR #309's preview environment, whose teardown run was frozen,
+  was deleted with `--environment-name`. What remains: production, 97
+  and 149.
+- **Still open on 2026-11-12:** the seven frozen runs are still
+  "queued": the Production run, two preview runs each for #309 and
+  #310, and one each for #97 and #149. If GitHub ever starts them,
+  Production redeploys the same commit, which is harmless, and
+  environments 309 or 310 may be re-created and need deleting by name.
+  The list still held production, 97 and 149 that morning.
+- This record rides in the next PR, the Re-Q section's, per the
+  routine.
 
 ## 2026-12-01 — accessibility, part 1: a statement page, a pause button on the hero film, focus kept clear of the phone bar, and a gate that uses the pages (operator-approved plan, after the flags)
 
@@ -19739,3 +20094,11 @@ the word to release it.
   constraint 4) with a one-line command tested beforehand on a scratch
   copy. The commit changes that one line; `check:approvals` passes with
   12 treatment files.
+
+**Addendum, 2026-12-31 — the shipped record.** Written in the next pull
+request, the Re-Q section's, per the routine. Times are UTC.
+- PR #319 merged into `phase-c` at 16:53 on 2026-12-15 as `c73ee3d`, and
+  release PR #322 into `main` at 16:54 as `b6280b4`. The Production run
+  for that commit (49595305668) finished green at 17:14.
+- Read again on 2026-12-31: the live /services/body-contouring carries the
+  same text, in the same order, as a build of this tree.

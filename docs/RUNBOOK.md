@@ -501,16 +501,18 @@ of it is on screen, via the static `public/js/treatment-video.js`
 2026-09-03 the films play under reduced motion too and a refused
 play() retries inside the first gesture — the carousel's phone policy,
 DECISIONS same date) — opt in ONLY for Amy's own speech-free films,
-never a manufacturer film or one with narration (five scoped operator
+never a manufacturer film or one with narration (six scoped operator
 overrides: the ICON film on /about — DECISIONS 2026-08-25 — Amy's
 Biote film on /services/hormone-optimization, which speaks throughout,
 and her IPL-session film on /services/laser-treatments, a film with
 speech whose captions show while it plays muted — both DECISIONS
 2026-10-02 — the IV lounge film on /services/iv-therapy, a song with
 sung words (DECISIONS 2026-10-02, its addendum; added to this list
-2026-11-05), and EXO|E's reel on /services/skin-rejuvenation, a maker
+2026-11-05), EXO|E's reel on /services/skin-rejuvenation, a maker
 film carried as edited, with music and no words — DECISIONS
-2026-11-05; the /about team film needs no override, being
+2026-11-05 — and the carousel's Re-Q reel in its second placement, on
+/services/skincare, a maker film carried as edited, with music and no
+words — DECISIONS 2026-11-06; the /about team film needs no override, being
 site-authored and speech-free). A film can sit directly above "What
 Amy offers" through the treatment frontmatter's optional `film` field
 (TreatmentVideo's props; the layout renders it), since 2026-10-02; a

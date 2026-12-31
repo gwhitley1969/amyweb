@@ -234,7 +234,10 @@ pink."** Seven gaps, each a test every design decision must move:
   placement, the ATTIVA section of /services/body-contouring,
   autoplaying muted in view — DECISIONS same date) and, since
   2026-11-03, the carousel's Re-Q reel's
-  music (a silent copy recommended and declined; DECISIONS same date)
+  music (a silent copy recommended and declined; DECISIONS same date;
+  since 2026-11-06 the same music in a second placement, the Re-Q
+  section of /services/skincare, autoplaying muted in view — DECISIONS
+  same date)
   and, since 2026-11-05, the music of EXO|E's reel on
   /services/skin-rejuvenation (a silent, tap-to-play copy recommended
   and declined; DECISIONS same date);

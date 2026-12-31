@@ -230,7 +230,9 @@ change lives in `docs/DECISIONS.md`; design specs live in
   nothing new was uploaded.
 - The page's approval flag reset with the edit. Amy reads the section
   on the PR preview before the operator flips it.
-- DECISIONS 2026-11-06.
+- Built 2026-11-06; the pull request opened 2026-12-31, on top of the
+  December releases. Amy's OK came through the operator that day.
+- DECISIONS 2026-11-06 and its addenda.
 
 ### 2026-11-06 — Body contouring: an ATTIVA section with the ATTIVA film and prices
 

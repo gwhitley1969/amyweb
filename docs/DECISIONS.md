@@ -18653,6 +18653,48 @@ merged into this branch as `757ebb5`.
   the build, /services/regenerative and /go/regenerative each show five
   cards and /services/skincare carries the Re-Q section and its film.
 
+**Addendum, 2026-12-31 — merged with the December releases, and the pull
+request.** The branch had waited unpushed since 2026-11-12 and existed on
+one computer only. Meanwhile accessibility parts 1 and 2 and the menu's
+repair (#311, #312, #315), the booking page's second screening (#314),
+Amy's ATTIVA menu (#317), the price tables' order (#319) and the ATTIVA
+film's heading (#320) all shipped. The operator looked at the section in a
+local preview and gave the word ("Yes, open the PR"); `phase-c`
+(`b6280b4`) was merged into this branch as `b91b3ff`.
+- **Conflicts:** three record files, one block each. DECISIONS keeps both
+  sides, oldest first. BUILD_SPEC takes this branch's skincare row and
+  `phase-c`'s /go/ row. RELAUNCH's film list names the ATTIVA film under
+  its December file name and the Re-Q film after it. The other files
+  merged on their own.
+- **Duplicate check:** 297 headings, one more than `phase-c`, and none
+  repeated. The diff against `phase-c` is this branch's own thirteen
+  files.
+- **Counts:** nothing to renumber. The December changes add no in-view
+  player and no numbered exception of the autoplay rule: thirteen players
+  on ten pages, counted again on this build, and the Re-Q placement stays
+  the rule's seventh.
+- **The accessibility menu and this film.** The Re-Q film uses the same
+  player as the other treatment films, whose response to the menu's "Stop
+  Animations" switch `test:a11y-interaction` checks. The check does not
+  open /services/skincare itself.
+- **Verification on the merged tree:** every step of `npm run verify`
+  passed, run in parts rather than as one command. The seven fast gates
+  passed, `astro check` with 0 errors. pa11y passed 52 of 52 URLs, its
+  list split four ways under the repo's own config. `test:search` and
+  `test:a11y-interaction` passed, and `test:perf` passed, run by itself.
+  `check:approvals` fails on `skincare.mdx` only, as it must until the
+  flip.
+- **Amy's OK.** Asked on 2026-12-31 whether Amy had read the section and
+  OK'd it, with the ingredients and "Available at the medspa." named as the
+  points to confirm, the operator answered "Yes, she OK'd it". That was
+  before the pull request had a preview. The operator's word to publish
+  came the same day ("I think we're ready to publish to the production
+  site"); the flag is the operator's to flip in the same PR.
+- **Against the live site:** the visible text, title, meta description and
+  JSON-LD of the 35 public pages were compared with production the same
+  day. One page differs, /services/skincare, by this section. The shared
+  stylesheet is the one production serves.
+
 ## 2026-11-11 — regenerative: two more PRP cards, under the eyes and full face and neck (operator decisions after the compliance flags)
 
 **Context.** The operator asked for two more "What Amy offers" cards on
@@ -20052,3 +20094,11 @@ the word to release it.
   constraint 4) with a one-line command tested beforehand on a scratch
   copy. The commit changes that one line; `check:approvals` passes with
   12 treatment files.
+
+**Addendum, 2026-12-31 — the shipped record.** Written in the next pull
+request, the Re-Q section's, per the routine. Times are UTC.
+- PR #319 merged into `phase-c` at 16:53 on 2026-12-15 as `c73ee3d`, and
+  release PR #322 into `main` at 16:54 as `b6280b4`. The Production run
+  for that commit (49595305668) finished green at 17:14.
+- Read again on 2026-12-31: the live /services/body-contouring carries the
+  same text, in the same order, as a build of this tree.
